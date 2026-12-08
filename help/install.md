@@ -1,0 +1,54 @@
+# Install and update
+
+[← Guide](README.md)
+
+## What you need
+
+- A Mac with Apple silicon (M1 or later)
+- macOS 11 or later
+
+There is no Intel Mac or Windows download yet.
+
+## Install
+
+1. Download `VectorCraft-vX.Y.Z-macOS.zip` from the
+   [latest release](https://github.com/jgoodliffe/VectorCraft-releases/releases/latest).
+2. Double-click the zip to unpack it, then drag **VectorCraft** into **Applications**.
+3. Open VectorCraft.
+
+## The first launch
+
+VectorCraft is not yet notarised by Apple, so macOS stops it the first time with a
+message that it can't check the app.
+
+1. Click **Done** on the message.
+2. Open **System Settings ▸ Privacy & Security** and scroll down to Security.
+3. Next to the line about VectorCraft, click **Open Anyway**, then confirm.
+
+On macOS 14 and earlier you can instead right-click the app in Finder and choose **Open**.
+
+You do this once. Later launches and updates open normally.
+
+## Updates
+
+VectorCraft checks for new versions by itself and offers to install them.
+
+- **VectorCraft ▸ Check for Updates…** checks now.
+- **VectorCraft ▸ Preferences ▸ Session** sets how often it checks.
+
+Updates are signed, and the app refuses one whose signature doesn't match.
+
+> **Updating from 0.5.0 or earlier:** version 0.6.0 uses a new update signing key, so
+> older copies can't install it by themselves. Download 0.6.0 by hand once and replace
+> the app in Applications. Updates work normally from then on.
+
+## Your settings
+
+Preferences, workspaces and custom shortcuts are kept in
+`~/Library/Application Support/VectorCraft/`. Deleting that folder returns the app to
+its defaults. Your drawings are not stored there.
+
+## Uninstall
+
+Drag VectorCraft from Applications to the Trash, and delete the folder above if you want
+the settings gone too.

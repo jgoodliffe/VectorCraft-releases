@@ -1,10 +1,163 @@
-# VectorCraft releases
+# VectorCraft
 
-Builds of VectorCraft for macOS and Windows are published on the
-[Releases](https://github.com/jgoodliffe/VectorCraft-releases/releases) page.
+A native CAD app for entertainment and lighting design: light plots, rigging, scenery,
+sound, power and video, with the paperwork that goes with them. It is built to feel
+familiar to Vectorworks Spotlight users, down to the menus and keyboard shortcuts, and it
+reads and writes `.vwx`, DWG, MVR and GDTF.
 
-`appcast.xml` is the update feed the macOS app reads (through Sparkle) to offer
-new versions. Each update is signed; the app checks the signature before it
-installs anything.
+![A light plot in Top/Plan](images/plan.png)
 
-VectorCraft is an independent product, not affiliated with Vectorworks, Inc.
+**[Download the latest version](https://github.com/jgoodliffe/VectorCraft-releases/releases/latest)** ·
+**[Read the guide](help/README.md)** ·
+[Release notes](https://github.com/jgoodliffe/VectorCraft-releases/releases) ·
+[Report a problem](https://github.com/jgoodliffe/VectorCraft-releases/issues)
+
+> **Status: 0.6.0, early and under heavy development.** A lot works, and a lot is still
+> rough or missing ([Known limits](#known-limits)). Keep copies of anything that matters.
+
+## Install
+
+VectorCraft runs on Macs with Apple silicon, macOS 11 or later.
+
+1. Download `VectorCraft-vX.Y.Z-macOS.zip` from the
+   [latest release](https://github.com/jgoodliffe/VectorCraft-releases/releases/latest) and unzip it.
+2. Drag **VectorCraft** into your Applications folder.
+3. Open it. The app is not yet notarised by Apple, so macOS blocks it the first time:
+   open **System Settings ▸ Privacy & Security**, scroll down to the message about
+   VectorCraft, and click **Open Anyway**. You only do this once.
+
+After that the app keeps itself up to date (**VectorCraft ▸ Check for Updates…**).
+More in [Install and update](help/install.md).
+
+To look around, choose **File ▸ Open Sample Lighting Plot**.
+
+## What it does
+
+### A workspace you already know
+
+Tool sets on the left, Object Info, Attributes, Navigation and the Resource Manager on the
+right, the View bar on top. Palettes float, dock and collapse, and a workspace saves the
+layout together with your keyboard shortcuts.
+
+![Floating Attributes and Snapping palettes, tools shown as a list](images/palettes.png)
+
+The Resource Browser shows everything in the file and in the libraries as thumbnails:
+symbols, hatches, gradients, line types, materials, text styles, wall styles and more.
+The built-in library has 681 lighting fixtures plus truss, hoists, loudspeakers, LED tiles
+and projectors.
+
+![The Resource Browser](images/resource-browser.png)
+
+### Lighting design
+
+- **Lighting devices on hanging positions** (pipe, truss, boom). Devices take the
+  position's name and trim height and travel with it.
+- **Focus points**, label legends, and numbering of channels, units, dimmers, circuits
+  and DMX addresses, with a patch conflict check.
+- **Paperwork**: instrument schedule, channel and dimmer hookups, colour and gobo pulls,
+  key to instrumentation and focus chart. Reports can be placed on a sheet and follow the
+  plot as it changes.
+- **Photometrics** in lux or footcandles, from IES or EULUMDAT files or a beam estimate.
+- **Data Visualization**: colour the plot by purpose, class, layer or any data field.
+
+![Data Visualization colouring devices by purpose](images/dataviz.png)
+
+![The Instrument Schedule and Instrument Summary](images/schedule.png)
+
+### Rigging, scenery, sound, power and video
+
+- **Truss and rigging**: box, triangle and ladder truss, chain hoists with load
+  estimates, fly-system linesets, a Rigging Report and a Truss Inventory.
+- **Scenery and audience**: soft goods, stage decks with stairs and ramps, seating
+  layouts with sightline checks.
+- **Sound**: point sources, line arrays, subs and wedges, with SPL coverage maps.
+- **Power and cables**: distributors and dimmer racks with phase balancing, cable runs
+  with stock lengths, and Power and Cable reports.
+- **Video**: projection screens with their projectors, LED walls and monitors.
+
+![The Power Report: the rig across a three-phase distributor](images/power.png)
+
+### 3D
+
+A GPU 3D view with wireframe, hidden line, shaded and lit modes, a view cube, a clip cube
+and section viewports. The drawing splits into two or four panes, each with its own view
+and render mode.
+
+![Four view panes: plan, front, and two isometrics](images/panes.png)
+
+![Perspective, shaded with edges, with the ground grid](images/view3d.png)
+
+In **Lit (Showcase)** mode every lighting device is a live spotlight with its colour,
+level, beam and gobo. Cues set levels, and live DMX over sACN or Art-Net drives the rig
+from a console.
+
+![Lit (Showcase) mode](images/showcase.png)
+
+![Dark appearance](images/dark.png)
+
+### Sheets and printing
+
+Sheet layers at paper size hold viewports at any scale, title blocks and paperwork.
+Section viewports cut the model along a section line. Print, or export one vector PDF
+page per sheet.
+
+![A sheet layer with a 1:50 viewport and title block](images/sheet.png)
+
+![Hookup, colour pull, key and cable inventory on a sheet](images/paperwork.png)
+
+![A section viewport](images/section.png)
+
+### File formats
+
+| Format | Open / import | Save / export | Notes |
+|---|---|---|---|
+| VectorCraft `.vcd` | ✅ | ✅ | The app's own format; older files keep opening |
+| Vectorworks `.vwx` | ✅ | ✅ | Layers, classes, symbols, 2D and 3D geometry, records, sheets, viewports, Spotlight objects. Not yet: walls, hatches, label legends |
+| DWG | ✅ | ✅ | Reads AutoCAD 2000 to current; writes AutoCAD 2004 |
+| DXF | ✅ | ✅ | |
+| MVR | ✅ | ✅ | Fixtures, focus points, positions, hoists, screens; MVR-xchange on the local network |
+| GDTF | ✅ | in MVR | Fixture types with DMX modes, wheels and 3D geometry |
+| Lightwright XML | ✅ | ✅ | Two-way data exchange |
+| Console patch | ✅ | ✅ | ETC Eos CSV, USITT ASCII, grandMA CSV |
+| CSV | ✅ | ✅ | Instrument data and worksheets |
+| OBJ, STL | ✅ | ✅ | |
+| glTF | | ✅ | |
+| PDF, PNG, JPEG | ✅ | ✅ | |
+| SVG | | ✅ | |
+| IFC4 | | ✅ | |
+| Excel `.xlsx` | | ✅ | Worksheets |
+
+![Export options for DWG](images/export.png)
+
+## Known limits
+
+- **Apple silicon Macs only** for now. There is no Intel Mac or Windows download yet.
+- **Not notarised**, so the first launch needs the Open Anyway step above.
+- **Vectorworks files**: walls, hatches and label legends do not come across yet, and
+  complex files may open with pieces missing. Check an imported drawing before relying on it.
+- **Photometric, load, power and SPL figures are planning estimates**, not measurements
+  or engineering calculations.
+- **With several view panes, tools draw in the active pane** (the one outlined in blue);
+  click another pane to make it active.
+- Not here yet: rich text within a text object, text along a path, menu editing in
+  workspaces, and plenty more. Each release's notes say what changed.
+
+## Help and feedback
+
+- **[The guide](help/README.md)** covers installing, the workspace, drawing, lighting,
+  sheets, 3D, file formats and shortcuts.
+- In the app: **Help ▸ VectorCraft Help** and **Help ▸ Keyboard Shortcuts**.
+- Found a bug or missing something?
+  [Open an issue](https://github.com/jgoodliffe/VectorCraft-releases/issues). It helps to
+  say what you did, what you expected, and the version from **VectorCraft ▸ About**.
+  Please don't attach drawings you aren't free to share.
+
+## About this repository
+
+This repository holds the builds (on the
+[Releases page](https://github.com/jgoodliffe/VectorCraft-releases/releases)), this
+guide, and `appcast.xml`, the feed the app reads to update itself.
+
+VectorCraft is an independent project. It is not affiliated with or endorsed by
+Vectorworks, Inc. "Vectorworks" and "Spotlight" are trademarks of their owners and are
+used here only to describe compatibility. No Vectorworks code or assets are used.
