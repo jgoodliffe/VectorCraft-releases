@@ -18,16 +18,16 @@ There is no Intel Mac or Windows download yet.
 
 ## The first launch
 
-VectorCraft is not yet notarised by Apple, so macOS stops it the first time with a
-message that it can't check the app.
+From version 0.7.2 VectorCraft is signed and notarised by Apple. The first time, macOS
+asks whether to open an app downloaded from the internet: click **Open**.
+
+Versions 0.7.1 and earlier were not notarised, and macOS stops them with a message that
+it can't check the app. If you have one of those, the simplest fix is to download the
+latest version. Otherwise:
 
 1. Click **Done** on the message.
 2. Open **System Settings ▸ Privacy & Security** and scroll down to Security.
 3. Next to the line about VectorCraft, click **Open Anyway**, then confirm.
-
-On macOS 14 and earlier you can instead right-click the app in Finder and choose **Open**.
-
-You do this once. Later launches and updates open normally.
 
 ## Updates
 

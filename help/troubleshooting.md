@@ -4,9 +4,10 @@
 
 ## macOS says it can't open VectorCraft
 
-The app isn't notarised yet. Open **System Settings ▸ Privacy & Security**, scroll to
-the message about VectorCraft and click **Open Anyway**. Full steps:
-[Install and update](install.md).
+Versions before 0.7.2 weren't notarised. Download the
+[latest version](https://github.com/jgoodliffe/VectorCraft-releases/releases/latest),
+which is, or open **System Settings ▸ Privacy & Security**, scroll to the message about
+VectorCraft and click **Open Anyway**. Full steps: [Install and update](install.md).
 
 ## It says the app is damaged, or won't run at all
 

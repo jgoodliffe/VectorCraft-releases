@@ -12,7 +12,7 @@ reads and writes `.vwx`, DWG, MVR and GDTF.
 [Release notes](https://github.com/jgoodliffe/VectorCraft-releases/releases) ·
 [Report a problem](https://github.com/jgoodliffe/VectorCraft-releases/issues)
 
-> **Status: 0.7.1, early and under heavy development.** A lot works, and a lot is still
+> **Status: 0.7.2, early and under heavy development.** A lot works, and a lot is still
 > rough or missing ([Known limits](#known-limits)). Keep copies of anything that matters.
 
 ## Install
@@ -22,9 +22,8 @@ VectorCraft runs on Macs with Apple silicon, macOS 11 or later.
 1. Download `VectorCraft-vX.Y.Z-macOS.zip` from the
    [latest release](https://github.com/jgoodliffe/VectorCraft-releases/releases/latest) and unzip it.
 2. Drag **VectorCraft** into your Applications folder.
-3. Open it. The app is not yet notarised by Apple, so macOS blocks it the first time:
-   open **System Settings ▸ Privacy & Security**, scroll down to the message about
-   VectorCraft, and click **Open Anyway**. You only do this once.
+3. Open it. From 0.7.2 the app is signed and notarised by Apple, so macOS only asks you
+   to confirm opening an app downloaded from the internet.
 
 After that the app keeps itself up to date (**VectorCraft ▸ Check for Updates…**).
 More in [Install and update](help/install.md).
@@ -141,7 +140,6 @@ page per sheet.
 ## Known limits
 
 - **Apple silicon Macs only** for now. There is no Intel Mac or Windows download yet.
-- **Not notarised**, so the first launch needs the Open Anyway step above.
 - **Vectorworks files**: walls, hatches and label legends do not come across yet, and
   complex files may open with pieces missing. Check an imported drawing before relying on it.
 - **Photometric, load, power and SPL figures are planning estimates**, not measurements
