@@ -42,10 +42,6 @@ lists every one, including any you have changed.
 | `Esc` | Cancel |
 | `` ` `` (hold) | No snapping for a moment |
 
-## Snapping
-
-`A` grid · `Q` objects · `W` intersections · `D` smart points · `E` distance · `R` tangent
-
 ## View
 
 | Key | Does |
@@ -59,7 +55,8 @@ lists every one, including any you have changed.
 | Arrow keys | Pan |
 | `⌘↑` / `⌘↓` | Layer up / down |
 | `⌘←` / `⌘→` | Previous / next class |
-| `⌥⌘3` `⌥⌘4` `⌥⌘8` | Layer options |
+| `⌥⌘3` `⌥⌘4` `⌥⌘9` | Layer options |
+| `⌘3` | Normal scale |
 
 Pan with space-drag, middle-drag or a two-finger scroll. Zoom with a pinch, ⌘-scroll or
 a mouse wheel.
@@ -70,6 +67,7 @@ a mouse wheel.
 |---|---|
 | `⌘Z` / `⌘Y` | Undo / redo |
 | `⌘D` | Duplicate |
+| `R` | Repeat last command |
 | `⌥⌘V` | Paste in place |
 | `⌘M` | Move |
 | `⌘G` / `⌘U` | Group / ungroup |

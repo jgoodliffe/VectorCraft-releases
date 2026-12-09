@@ -6,7 +6,7 @@
 
 ## Around the window
 
-- **Menu bar**: File, Edit, View, Modify, Model, Spotlight, Tools, Window, Help.
+- **Menu bar**: File, Edit, View, Text, Modify, Model, Spotlight, Tools, Window, Help.
 - **View bar** (top): the active layer and class, layer options, zoom, snapping, the
   current view and render mode, and Data Visualization.
 - **Mode bar** (under the View bar): the active tool's modes and settings, with a hint
@@ -48,9 +48,12 @@ Positions, sizes and collapsed state are remembered.
   and **Delete**. Right-click for the same commands plus rename.
 - Drag a symbol from the grid onto the plan to place it.
 
-The built-in libraries hold 681 lighting fixtures (from the Open Fixture Library, plus
-theatre conventionals), truss, chain hoists, loudspeakers, LED tiles, projectors and
-generic plan symbols. Library data is for planning; check the maker's own figures before
+![The lighting fixture library](../images/library.png)
+
+The built-in libraries hold 2,426 lighting fixtures (from the Open Fixture Library, QLC+
+and makers' specification sheets), 1,148 colour filters, 96 truss types, 58 chain hoists,
+stage decks, 227 loudspeakers, 93 LED tiles, 59 projectors and generic plan symbols. The
+library browser keeps favourites and recent items, and sorts and filters by type. Library data is for planning; check the maker's own figures before
 relying on a weight or a wattage.
 
 ## Workspaces

@@ -23,17 +23,11 @@ The cursor snaps to what it is near and says what it found: endpoint, midpoint, 
 quadrant, vertex, intersection, grid, perpendicular, tangent, smart points, or a set
 distance along an edge.
 
-| Key | Snap |
-|---|---|
-| `A` | Grid |
-| `Q` | Objects |
-| `W` | Intersections |
-| `D` | Smart points and extension lines |
-| `E` | Distance |
-| `R` | Tangent |
+Turn the main snaps on and off with the **Snap** buttons on the View bar (Grid, Object,
+Intersect, Smart). The **Snapping** palette (**Window ▸ Palettes**) has every option,
+including which object points snap.
 
-Hold `` ` `` to draw without snapping for a moment. The **Snapping** palette
-(**Window ▸ Palettes**) has every option, including which object points snap.
+Hold `` ` `` to draw without snapping for a moment.
 
 ## Selecting and moving
 
@@ -45,7 +39,7 @@ Hold `` ` `` to draw without snapping for a moment. The **Snapping** palette
 - **⌘M** moves by typed distances. **⌘D** duplicates.
 
 **Edit ▸ Select Similar** and **Custom Selection** pick objects by type, class, layer or
-data.
+data. **R** repeats the last editing command.
 
 ## Editing tools
 
@@ -61,6 +55,12 @@ intersects surfaces.
 The **Attributes** palette sets pen and fill colour, opacity, line weight, line style
 and end markers. Fills can be solid, a hatch or a gradient. Objects can take their
 attributes from their class instead, so changing the class restyles everything in it.
+
+## Text
+
+The Text tool (`1`) types on the drawing. The **Text** menu sets the font, size, style
+(plain, bold, italic, underline) and alignment of the selected text, and text styles are
+resources you can reuse.
 
 ## Dimensions and notes
 

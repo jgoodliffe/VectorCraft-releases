@@ -38,9 +38,9 @@ VectorCraft checks for new versions by itself and offers to install them.
 
 Updates are signed, and the app refuses one whose signature doesn't match.
 
-> **Updating from 0.5.0 or earlier:** version 0.6.0 uses a new update signing key, so
-> older copies can't install it by themselves. Download 0.6.0 by hand once and replace
-> the app in Applications. Updates work normally from then on.
+> **Updating from 0.5.0 or earlier:** versions from 0.6.0 use a new update signing key,
+> so older copies can't install them by themselves. Download the latest version by hand
+> once and replace the app in Applications. Updates work normally from then on.
 
 ## Your settings
 

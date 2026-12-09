@@ -12,14 +12,19 @@ Devices hung on a position take its name and height, and move with it when it mo
 ## Lighting devices
 
 1. Choose a fixture type: **Resource Manager ▸ Libraries**, or the Resource Browser,
-   lists 681 fixtures. Search by name or maker.
+   lists 2,426 fixtures. Search by name or maker.
 2. Click on a position to hang a device. A whole row can be placed along a position in
    one step.
 3. Fill in its data in Object Info: channel, address, dimmer, circuit, purpose, colour,
    gobo and so on.
 
-For a fixture that isn't in the library, **File ▸ Import ▸ GDTF** reads the maker's GDTF
-file, with its DMX modes, wheels and 3D shape.
+For a fixture that isn't in the library, **GDTF Share…** in the Resource Manager signs in
+to gdtf-share.com with your own account and adds fixture types from there, and
+**File ▸ Import ▸ GDTF** reads a GDTF file you already have, with its DMX modes, wheels
+and 3D shape.
+
+The Lighting Device tool also has Rotational and Distributed modes, for a ring of devices
+or a row spread evenly.
 
 Any symbol can become a device with **Convert to Lighting Device**, and **Replace**
 swaps one fixture type for another while keeping the data.
@@ -36,7 +41,17 @@ and in 3D, and the Focus Chart lists them.
 DMX addresses, either from a dialog or by clicking devices in order. DMX numbering
 respects each fixture's footprint.
 
-The **Instrument Summary** checks the patch and flags overlapping addresses.
+Hanging positions can number their own units (**Auto Number Positions**).
+
+## Patching
+
+The **DMX Patch** dialog lists every device with its universe and address. Tick some
+devices and patch them in one go from a start address, or unpatch them. Overlaps show in
+red, and the map shows what each universe holds.
+
+![The DMX Patch dialog](../images/patch.png)
+
+The **Instrument Summary** also checks the patch and flags overlapping addresses.
 
 ## Labels
 
@@ -76,8 +91,14 @@ account. These are planning estimates, not measurements.
 - **Truss**: box, triangle and ladder, counted in stock sections with corner blocks.
 - **Chain hoists** with load estimates, and fly-system linesets with arbor balance.
 - **Rigging Report** and **Truss Inventory**.
+- **Load Overview**: every flown load, summed by position or listed one by one, with
+  the ones that need attention flagged. Insert Load adds a load to a pipe or truss, and
+  it counts on the hoists.
+- **Change Trim Height of System** moves a truss and everything on it.
 - **Schematic views** draw a boom, tower or raked truss flat in 2D while staying linked
   to the 3D rig.
+
+![The Load Overview](../images/loads.png)
 
 Load figures are estimates for planning. They don't replace a rigger's or an engineer's
 calculation.
@@ -108,4 +129,5 @@ calculation.
 - Patch files: ETC Eos CSV, USITT ASCII and grandMA CSV.
 - **Lightwright**: two-way data exchange.
 - **Live DMX**: in Lit (Showcase) mode the 3D view follows a console over sACN or
-  Art-Net ([3D](3d.md)).
+  Art-Net ([3D](3d.md)). **DMX Recording** records what the console sends and plays the
+  show back.

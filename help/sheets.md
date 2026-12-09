@@ -26,7 +26,8 @@ active class.
 
 The menu on the View bar decides what you see and can touch outside the active layer:
 active only, grey others, show others, show and snap, or show, snap and modify.
-**⌥⌘3**, **⌥⌘4** and **⌥⌘8** switch between the common ones.
+**⌥⌘3**, **⌥⌘4** and **⌥⌘9** switch between the common ones. Class Options, next to it,
+does the same for classes.
 
 ## Saved views
 

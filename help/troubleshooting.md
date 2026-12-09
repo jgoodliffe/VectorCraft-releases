@@ -17,7 +17,7 @@ the message about VectorCraft and click **Open Anyway**. Full steps:
 
 ## Check for Updates finds nothing, or the update fails
 
-Copies of 0.5.0 and earlier can't install 0.6.0 by themselves, because the update
+Copies of 0.5.0 and earlier can't install later versions by themselves, because the update
 signing key changed. Download the
 [latest release](https://github.com/jgoodliffe/VectorCraft-releases/releases/latest)
 by hand once.

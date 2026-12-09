@@ -35,8 +35,8 @@ you work (**VectorCraft ▸ Preferences ▸ Autosave**).
 
 ## Coming from Vectorworks
 
-- The menus are in the same order: File, Edit, View, Modify, Model, Spotlight, Tools,
-  Window, Help.
+- The menus are in the same order: File, Edit, View, Text, Modify, Model, Spotlight,
+  Tools, Window, Help.
 - The keys are Vectorworks' defaults: `X` selects, `2` draws a line, `4` a rectangle,
   ⌘I shows Object Info. [All shortcuts](shortcuts.md).
 - **File ▸ Import ▸ Vectorworks** opens a `.vwx` file directly. See

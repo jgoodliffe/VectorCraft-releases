@@ -12,7 +12,7 @@ reads and writes `.vwx`, DWG, MVR and GDTF.
 [Release notes](https://github.com/jgoodliffe/VectorCraft-releases/releases) ·
 [Report a problem](https://github.com/jgoodliffe/VectorCraft-releases/issues)
 
-> **Status: 0.6.0, early and under heavy development.** A lot works, and a lot is still
+> **Status: 0.7.1, early and under heavy development.** A lot works, and a lot is still
 > rough or missing ([Known limits](#known-limits)). Keep copies of anything that matters.
 
 ## Install
@@ -43,17 +43,21 @@ layout together with your keyboard shortcuts.
 
 The Resource Browser shows everything in the file and in the libraries as thumbnails:
 symbols, hatches, gradients, line types, materials, text styles, wall styles and more.
-The built-in library has 681 lighting fixtures plus truss, hoists, loudspeakers, LED tiles
-and projectors.
+The built-in libraries have 2,426 lighting fixtures, 1,148 colour filters, 96 truss types,
+58 chain hoists, stage decks, 227 loudspeakers, 93 LED tiles and 59 projectors.
 
 ![The Resource Browser](images/resource-browser.png)
+
+![The lighting fixture library](images/library.png)
 
 ### Lighting design
 
 - **Lighting devices on hanging positions** (pipe, truss, boom). Devices take the
   position's name and trim height and travel with it.
 - **Focus points**, label legends, and numbering of channels, units, dimmers, circuits
-  and DMX addresses, with a patch conflict check.
+  and DMX addresses. The **DMX Patch** dialog patches in batches, shows conflicts and
+  maps each universe.
+- **GDTF Share** built in: sign in, search and add manufacturers' fixture types.
 - **Paperwork**: instrument schedule, channel and dimmer hookups, colour and gobo pulls,
   key to instrumentation and focus chart. Reports can be placed on a sheet and follow the
   plot as it changes.
@@ -64,16 +68,21 @@ and projectors.
 
 ![The Instrument Schedule and Instrument Summary](images/schedule.png)
 
+![The DMX Patch dialog with its universe map](images/patch.png)
+
 ### Rigging, scenery, sound, power and video
 
 - **Truss and rigging**: box, triangle and ladder truss, chain hoists with load
-  estimates, fly-system linesets, a Rigging Report and a Truss Inventory.
+  estimates, fly-system linesets, a Rigging Report and a Truss Inventory. The **Load
+  Overview** sums every flown load by position.
 - **Scenery and audience**: soft goods, stage decks with stairs and ramps, seating
   layouts with sightline checks.
 - **Sound**: point sources, line arrays, subs and wedges, with SPL coverage maps.
 - **Power and cables**: distributors and dimmer racks with phase balancing, cable runs
   with stock lengths, and Power and Cable reports.
 - **Video**: projection screens with their projectors, LED walls and monitors.
+
+![The Load Overview](images/loads.png)
 
 ![The Power Report: the rig across a three-phase distributor](images/power.png)
 
@@ -88,8 +97,8 @@ and render mode.
 ![Perspective, shaded with edges, with the ground grid](images/view3d.png)
 
 In **Lit (Showcase)** mode every lighting device is a live spotlight with its colour,
-level, beam and gobo. Cues set levels, and live DMX over sACN or Art-Net drives the rig
-from a console.
+level, beam and gobo. Cues set levels, live DMX over sACN or Art-Net drives the rig
+from a console, and **DMX Recording** records the console and plays the show back.
 
 ![Lit (Showcase) mode](images/showcase.png)
 
@@ -139,7 +148,7 @@ page per sheet.
   or engineering calculations.
 - **With several view panes, tools draw in the active pane** (the one outlined in blue);
   click another pane to make it active.
-- Not here yet: rich text within a text object, text along a path, menu editing in
+- Not here yet: mixed styles within one text object, text along a path, menu editing in
   workspaces, and plenty more. Each release's notes say what changed.
 
 ## Help and feedback

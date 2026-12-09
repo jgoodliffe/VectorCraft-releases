@@ -1,6 +1,6 @@
 # VectorCraft guide
 
-A short guide to VectorCraft 0.6. Menu paths are written **Menu ▸ Command**.
+A short guide to VectorCraft 0.7. Menu paths are written **Menu ▸ Command**.
 
 1. [Install and update](install.md)
 2. [Getting started](getting-started.md): your first plot in ten minutes
