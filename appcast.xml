@@ -6,6 +6,16 @@
     <description>VectorCraft updates</description>
     <language>en</language>
     <item>
+      <title>Version 0.8.5</title>
+      <pubDate>Thu, 10 Dec 2026 11:43:58 GMT</pubDate>
+      <sparkle:version>0.8.5</sparkle:version>
+      <sparkle:shortVersionString>0.8.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.8.5</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.8.5/VectorCraft-v0.8.5-macOS.zip" length="28804623" type="application/octet-stream"
+                 sparkle:edSignature="5QeQ0AkWDNbG70Gs10WH+z7IgEcKQ00uPSwVTpUN2XuZBbIJXfhA3Hj4qg23rgAalfFJy1WwRQQvYxHeKeqgCg=="/>
+    </item>
+    <item>
       <title>Version 0.8.0</title>
       <pubDate>Wed, 09 Dec 2026 17:56:04 GMT</pubDate>
       <sparkle:version>0.8.0</sparkle:version>
