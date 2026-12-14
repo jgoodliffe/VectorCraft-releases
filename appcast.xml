@@ -1,10 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
   <channel>
     <title>VectorCraft</title>
     <link>https://github.com/jgoodliffe/VectorCraft-releases</link>
     <description>VectorCraft updates</description>
     <language>en</language>
+    <item>
+      <title>Version 0.9.7</title>
+      <pubDate>Mon, 14 Dec 2026 23:25:46 GMT</pubDate>
+      <sparkle:version>0.9.7</sparkle:version>
+      <sparkle:shortVersionString>0.9.7</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.9.7</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.7/VectorCraft-v0.9.7-macOS.zip" length="37212155" type="application/octet-stream" sparkle:edSignature="90a75OexLbaAC7jt/Y7++JQU3l2RN7ZiBmJzniKqZM3uZqV7H5gHA0LmntD+nhFuVmwc/taZydlB+fRlPCSlAA=="></enclosure>
+    </item>
     <item>
       <title>Version 0.9.5</title>
       <pubDate>Mon, 14 Dec 2026 20:03:28 GMT</pubDate>
@@ -12,8 +22,7 @@
       <sparkle:shortVersionString>0.9.5</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.9.5</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.5/VectorCraft-v0.9.5-macOS.zip" length="36645556" type="application/octet-stream"
-                 sparkle:edSignature="9X+Vu/4UmbbDzdCT/AiaiAcK4Khyuv/hFYEgWVMX3ek7vaAj5pKhkVHyFFTpIKHK/W3xw1F/AfQwKH9o31jbBQ=="/>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.5/VectorCraft-v0.9.5-macOS.zip" length="36645556" type="application/octet-stream" sparkle:edSignature="9X+Vu/4UmbbDzdCT/AiaiAcK4Khyuv/hFYEgWVMX3ek7vaAj5pKhkVHyFFTpIKHK/W3xw1F/AfQwKH9o31jbBQ=="></enclosure>
     </item>
     <item>
       <title>Version 0.9.4</title>
@@ -22,8 +31,7 @@
       <sparkle:shortVersionString>0.9.4</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.9.4</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.4/VectorCraft-v0.9.4-macOS.zip" length="36274895" type="application/octet-stream"
-                 sparkle:edSignature="MWoZHFC0vrVtxRzjv/ZGnkLMwIWdD4L8trq2PRAadHFO7Dl7VE9C0yC9JRVbUtj2CUBrfwLoOFHNxCoVP88CAw=="/>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.4/VectorCraft-v0.9.4-macOS.zip" length="36274895" type="application/octet-stream" sparkle:edSignature="MWoZHFC0vrVtxRzjv/ZGnkLMwIWdD4L8trq2PRAadHFO7Dl7VE9C0yC9JRVbUtj2CUBrfwLoOFHNxCoVP88CAw=="></enclosure>
     </item>
     <item>
       <title>Version 0.9.3</title>
@@ -32,8 +40,7 @@
       <sparkle:shortVersionString>0.9.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.9.3</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.3/VectorCraft-v0.9.3-macOS.zip" length="36362797" type="application/octet-stream"
-                 sparkle:edSignature="sSd85IdslYolo4Dhvl0LoWAWGnmafE2r4k/1Y2CcYIHWZWohmHDIk6NzyInXxPAfTcI84DfeL5Iuu/BdvjgtBw=="/>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.3/VectorCraft-v0.9.3-macOS.zip" length="36362797" type="application/octet-stream" sparkle:edSignature="sSd85IdslYolo4Dhvl0LoWAWGnmafE2r4k/1Y2CcYIHWZWohmHDIk6NzyInXxPAfTcI84DfeL5Iuu/BdvjgtBw=="></enclosure>
     </item>
     <item>
       <title>Version 0.9.2</title>
@@ -42,8 +49,7 @@
       <sparkle:shortVersionString>0.9.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.9.2</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.2/VectorCraft-v0.9.2-macOS.zip" length="34896139" type="application/octet-stream"
-                 sparkle:edSignature="dgjh4PLYUy4TQez9GT709At/aGZV/7Zi0VEwByoR9Q0mifgoWobFZ0FfSo7lKCPYqniq/vxwjd4a5EOUnHuPAg=="/>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.2/VectorCraft-v0.9.2-macOS.zip" length="34896139" type="application/octet-stream" sparkle:edSignature="dgjh4PLYUy4TQez9GT709At/aGZV/7Zi0VEwByoR9Q0mifgoWobFZ0FfSo7lKCPYqniq/vxwjd4a5EOUnHuPAg=="></enclosure>
     </item>
     <item>
       <title>Version 0.9.1</title>
@@ -52,8 +58,7 @@
       <sparkle:shortVersionString>0.9.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.9.1</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.1/VectorCraft-v0.9.1-macOS.zip" length="31363592" type="application/octet-stream"
-                 sparkle:edSignature="P6DuBViiPo0QzjX3SOR51wn4UEUdgT65jqYc27SaN8DYGTFl2EArufIjoDBKcS14Gy75v/s06Zy7toarhVajDg=="/>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.1/VectorCraft-v0.9.1-macOS.zip" length="31363592" type="application/octet-stream" sparkle:edSignature="P6DuBViiPo0QzjX3SOR51wn4UEUdgT65jqYc27SaN8DYGTFl2EArufIjoDBKcS14Gy75v/s06Zy7toarhVajDg=="></enclosure>
     </item>
     <item>
       <title>Version 0.8.5</title>
@@ -62,8 +67,7 @@
       <sparkle:shortVersionString>0.8.5</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.8.5</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.8.5/VectorCraft-v0.8.5-macOS.zip" length="28804623" type="application/octet-stream"
-                 sparkle:edSignature="5QeQ0AkWDNbG70Gs10WH+z7IgEcKQ00uPSwVTpUN2XuZBbIJXfhA3Hj4qg23rgAalfFJy1WwRQQvYxHeKeqgCg=="/>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.8.5/VectorCraft-v0.8.5-macOS.zip" length="28804623" type="application/octet-stream" sparkle:edSignature="5QeQ0AkWDNbG70Gs10WH+z7IgEcKQ00uPSwVTpUN2XuZBbIJXfhA3Hj4qg23rgAalfFJy1WwRQQvYxHeKeqgCg=="></enclosure>
     </item>
     <item>
       <title>Version 0.8.0</title>
@@ -72,8 +76,7 @@
       <sparkle:shortVersionString>0.8.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.8.0</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.8.0/VectorCraft-v0.8.0-macOS.zip" length="14512471" type="application/octet-stream"
-                 sparkle:edSignature="m4URFc6jwYTv1v6G15o27o9yYgHPsE3gcpMiqGL8ejpL2h9OGYrOwxTv1LpaMTUM7xz1NgxKdR70cf2mIlHFBw=="/>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.8.0/VectorCraft-v0.8.0-macOS.zip" length="14512471" type="application/octet-stream" sparkle:edSignature="m4URFc6jwYTv1v6G15o27o9yYgHPsE3gcpMiqGL8ejpL2h9OGYrOwxTv1LpaMTUM7xz1NgxKdR70cf2mIlHFBw=="></enclosure>
     </item>
     <item>
       <title>Version 0.7.2</title>
@@ -82,8 +85,7 @@
       <sparkle:shortVersionString>0.7.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.7.2</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.7.2/VectorCraft-v0.7.2-macOS.zip" length="14245589" type="application/octet-stream"
-                 sparkle:edSignature="vajOUMkgFwa4PqWHiGQCksOdz+z0FNn1paNe5nhYQkIvNlR6/lpOCQcuxnrTJNF27oZ8x0Vka6aEQAxENEA9Dw=="/>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.7.2/VectorCraft-v0.7.2-macOS.zip" length="14245589" type="application/octet-stream" sparkle:edSignature="vajOUMkgFwa4PqWHiGQCksOdz+z0FNn1paNe5nhYQkIvNlR6/lpOCQcuxnrTJNF27oZ8x0Vka6aEQAxENEA9Dw=="></enclosure>
     </item>
     <item>
       <title>Version 0.7.1</title>
@@ -92,8 +94,7 @@
       <sparkle:shortVersionString>0.7.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.7.1</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.7.1/VectorCraft-v0.7.1-macOS.zip" length="14176694" type="application/octet-stream"
-                 sparkle:edSignature="CVNPUW473m8YGXyiEN5w7ECgzTizKU/Kx2Nx+agY1vEOfDWsAAu1ezDjBivRtYMAPqnOYJnffBmQs/u62pJ+Ag=="/>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.7.1/VectorCraft-v0.7.1-macOS.zip" length="14176694" type="application/octet-stream" sparkle:edSignature="CVNPUW473m8YGXyiEN5w7ECgzTizKU/Kx2Nx+agY1vEOfDWsAAu1ezDjBivRtYMAPqnOYJnffBmQs/u62pJ+Ag=="></enclosure>
     </item>
     <item>
       <title>Version 0.6.0</title>
@@ -102,8 +103,10 @@
       <sparkle:shortVersionString>0.6.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.6.0</sparkle:releaseNotesLink>
-      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.6.0/VectorCraft-v0.6.0-macOS.zip" length="13690844" type="application/octet-stream"
-                 sparkle:edSignature="sJrpDEuSBa0wQt+d+XUsyGUWr+cXcV2GdmEq2UHyXV5W4eLu+6HaG4pxbUi+mLXfXoLGACY8iTGhfKYvwQxLDQ=="/>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.6.0/VectorCraft-v0.6.0-macOS.zip" length="13690844" type="application/octet-stream" sparkle:edSignature="sJrpDEuSBa0wQt+d+XUsyGUWr+cXcV2GdmEq2UHyXV5W4eLu+6HaG4pxbUi+mLXfXoLGACY8iTGhfKYvwQxLDQ=="></enclosure>
     </item>
   </channel>
-</rss>
+</rss><!-- sparkle-signatures:
+edSignature: 21IcJsxkO2l+Xdi1wild1n3m0uUYpC4ov1BzVhF9PmfDmNa7IgUtHtOImvdQA5mLJR6z9eP7nBiV2EvD5KaqBw==
+length: 8651
+-->
