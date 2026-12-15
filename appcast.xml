@@ -7,6 +7,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <description>VectorCraft updates</description>
     <language>en</language>
     <item>
+      <title>Version 0.9.23</title>
+      <pubDate>Tue, 15 Dec 2026 13:51:15 GMT</pubDate>
+      <sparkle:version>0.9.23</sparkle:version>
+      <sparkle:shortVersionString>0.9.23</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/jgoodliffe/VectorCraft-releases/releases/tag/v0.9.23</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/jgoodliffe/VectorCraft-releases/releases/download/v0.9.23/VectorCraft-v0.9.23-macOS.zip" length="37858545" type="application/octet-stream"
+                 sparkle:edSignature="I8RlX4XRbsAl2YLjAzuBaXGtP2Fu+B74Bgf5Sjv3TgW+dqpPq8PLyzhnUCMygy+c3MYzSC9qVqtPQPASvk3DAA=="/>
+    </item>
+    <item>
       <title>Version 0.9.22</title>
       <pubDate>Tue, 15 Dec 2026 13:07:59 GMT</pubDate>
       <sparkle:version>0.9.22</sparkle:version>
@@ -247,6 +257,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: aG+JNZjlYP0bnWxse3MxPC+O86J0/IkIuTocUtdrO+qWRhUN+WkrFj7VbbDH4k5dpYeH6tn7QXFMLgzW4Jz4Aw==
-length: 19069
+edSignature: yxGGPuQJeQI3r0KMjePtfAtLDZKu67P14AZR+B92k91W1I/+igypkMEISUfsj/YUx37VTAVp5ZXUwAu2j5XkAw==
+length: 19814
 -->
