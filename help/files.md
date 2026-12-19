@@ -85,8 +85,15 @@ they go straight to the save dialog, named after the drawing (for example
   position and unit number). For a live two-way link, use **Spotlight ▸ Lighting
   Reports ▸ Lightwright Data Exchange…**. See [Paperwork](paperwork.md).
 - **Console patches** go out as ETC Eos CSV (for Eos, Nomad, Gio and Apex), USITT ASCII
-  (`.asc`), or grandMA CSV (grandMA2 and grandMA3, with positions in metres). These are
-  export only: VectorCraft does not read console patch files back.
+  (`.asc`), or grandMA CSV (grandMA2 and grandMA3, with positions in metres).
+  **File ▸ Import ▸ Console Patch…** reads a patch back (USITT ASCII, Eos CSV or grandMA
+  CSV) and matches it to devices by channel. Nothing changes until you have reviewed it: a
+  dialog lists the address changes, the conflicts (ambiguous or repeated channels,
+  addresses outside the DMX range or running past slot 512, overlaps with another
+  device), console channels the drawing lacks and drawing devices the file does not
+  mention. **Apply** makes every listed change as one undo step; **Cancel** leaves the
+  drawing untouched. Conflicting channels are left as they are. Only the universe and
+  address are imported (not mode or labels).
 
 ## CSV
 
@@ -110,7 +117,7 @@ progress window, so VectorCraft keeps responding while it works.
 
 ## Limits
 
-- Console patch files (Eos, USITT ASCII, grandMA) can be written, and read back with **File ▸ Import ▸ Console Patch (ASCII / Eos / grandMA)…**: see [Consoles](consoles.md).
+- Console patch files (Eos, USITT ASCII, grandMA) can be written, and read back with **File ▸ Import ▸ Console Patch (ASCII / Eos / grandMA)…**: see [Consoles](consoles.md). Import changes universe and address only; it does not touch fixture modes or labels.
 - Instrument data CSV import updates existing devices only; it does not create new ones.
 - SVG is export only, and writes the design layers (not sheet layers) at the active
   layer's scale. For sheets, use PDF.

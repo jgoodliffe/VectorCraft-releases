@@ -34,15 +34,19 @@ Import the file at the console as its manual describes.
 2. Pick the file (`.asc`, `.csv` or `.txt`). VectorCraft recognises the format from its
    content: USITT ASCII, the Eos `START_TARGETS` table, or a grandMA fixture table with
    universe and address.
-3. Read the status line: for example `Console patch: 12 patch(es) updated, 3 unchanged,
-   1 conflict(s), 2 unmatched channel(s)`.
+3. The **Console Patch** review lists what the file would do before anything changes:
+   addresses that move (channel, old and new address), how many are unchanged, console
+   channels with no device in the drawing, devices the file leaves out, and conflicts.
+4. Click **Apply** to make the changes, or **Cancel** (or Esc) to leave the drawing as it
+   was. Apply is greyed out when the file changes nothing.
 
 **How it matches.** Rows are matched to lighting devices by **channel number**. The
 console's patch wins where it differs. Nothing is applied blindly: an ambiguous channel, an
 address out of range or overlapping another, or a channel with no device is counted as a
-conflict or "unmatched" and that device is left alone. The whole import is one undo step,
-and a file that changes nothing, or can't be read ("Console patch import failed…"), leaves
-the drawing and its undo history untouched.
+conflict or "unmatched" and that device is left alone. Only universe and address change;
+fixture modes and labels are not touched. Apply is one undo step, and Cancel, a file that
+changes nothing, or one that can't be read ("Console patch import failed…") leaves the
+drawing and its undo history untouched.
 
 Use **Edit ▸ Undo** to take it back, then fix the channel numbers and import again.
 
