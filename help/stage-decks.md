@@ -1,0 +1,175 @@
+# Stage decks
+
+[← Guide](README.md)
+
+Build stages, risers, stairs, ramps and stage lifts from stock deck units, with a hardware takeoff of the legs, clamps, braces, guardrails and toe boards they need.
+
+![Stage decks in plan](../images/stage-decks-plan.png)
+
+## Draw a platform
+
+The **Stage Deck** tool is in the **Event** tool set.
+
+1. Choose the **Stage Deck** tool.
+2. In the Tool bar, leave the kind menu on **Platform**. Turn the **Skirted** button on or off.
+3. Click the tool preferences button at the right end of the Tool bar. In the **Tool Preferences** dialog, set **Height**, and pick a **Unit** size from the menu or type the unit width and depth beside it.
+4. Click one corner of the deck, then the opposite corner.
+
+The **Unit** menu offers common sizes: 2 × 1 m, 2 × 2 m, 1 × 1 m and 2 × 0.5 m, and 8 × 4 ft, 8 × 2 ft, 4 × 4 ft and 4 × 2 ft. It shows **Custom** for any other size.
+
+A deck is drawn with dotted lines at the unit joints and its height. New decks go in the class **Scenery-Decks**.
+
+You can also start from a maker's deck: in the Resource Manager's **Libraries** tab, the **Stage Decks** category lists stock decks. Using one picks the Stage Deck tool with that deck's unit size.
+
+### Draw a round platform
+
+1. With **Platform** chosen, turn on the **Round** button in the Tool bar.
+2. In the Tool Preferences dialog, set **Sweep**: 360° for a full circle, less for a sector (180° for a half-round thrust).
+3. Click the centre, then click to set the radius. A sector faces the second click.
+
+A round platform is a shaped deck: its units are cut to the curve and counted, as below.
+
+## The kinds of deck
+
+The kind menu in the Tool bar and the **Kind** row in Object Info offer:
+
+| Kind | What it is | How to draw it |
+|---|---|---|
+| Platform | A level (or raked) deck. | Two corners. |
+| Stairs | Steps rising across the depth to the deck's height. | Two corners. |
+| Ramp | A slope rising across the depth to the deck's height. | Two corners. |
+| Stage Lift | A telescoping mast on folding legs, with forks at a height. | Its middle, then the way the forks face. |
+
+Stairs and ramps rise across the deck's depth, from its front edge to its back edge.
+
+## Change a deck in Object Info
+
+Select a deck to edit it in **Object Info**:
+
+| Row | What it does |
+|---|---|
+| Kind | Platform, Stairs, Ramp or Stage Lift. |
+| X, Y | The deck's corner. |
+| Width, Depth, Height | Its size and the height of its top. |
+| Unit Width, Unit Depth | The stock unit it is built from. |
+| Rotation | Its angle in plan. |
+| Handrails | Guardrails on the **Back**, **Left**, **Right** and **Front** edges. |
+| Toe Boards | Platforms only: kick boards on any edge (see below). |
+| Rail Height | Shown when it has handrails: the rail height (1100 mm to start with). |
+
+### Rake a platform
+
+Set **Rake Rise** to how much higher the back edge is than the front (a negative value makes the front higher). **Rake Slope** then shows the slope as 1:N and as a percentage.
+
+### Skirted or on legs
+
+Tick **Skirted** for a solid box down to the floor; untick it to show the top on legs in 3D.
+
+A rectangular platform that is not raked also has a **Structure** row:
+
+| Structure | What it is |
+|---|---|
+| Simple | A solid box to its top (the same as Skirted). |
+| Border | A top on a closed frame round its edge. |
+| Legs-Basic | A top on legs. |
+| Legs-Braced | Legs with diagonal braces between them round the edge. Tick **Hide deck** to see the bracing without the top. |
+| Deck Only | The top alone, with its legs marked in plan. |
+
+With legs, more rows appear:
+
+- **Leg**: the leg section (**Square**, **Round** or **Octagonal**) and its size.
+- **Reference Spacing**: 0 puts a leg at every unit corner; any other value spreads legs evenly at the spacing nearest it.
+- **Leg Total**: read only, how many legs.
+- **Additions**: **None**, **Casters** or **Blocks** under the legs (not for Deck Only).
+
+Shaped and raked decks have no Structure row; they stand skirted or on legs at the unit corners inside them.
+
+![An L-shaped deck on legs in 3D](../images/stage-decks-legs-3d.png)
+
+### Guardrails and toe boards
+
+- Tick the edges in **Handrails** to add guardrails. They are drawn with their posts in plan, and with stanchions and top and middle rails in 3D.
+- Tick the edges in **Toe Boards** to stand kick boards on the deck along those edges. They are drawn just inside the edge and follow a rake.
+
+A shaped deck lists its edges by number instead (**Edge 1**, **Edge 2**… with each edge's length for handrails); **All** and **None** set every handrail at once.
+
+## Stairs
+
+For a deck of kind **Stairs**, Object Info works out the steps:
+
+- **Risers** shows how many risers and how tall each is. No riser is taller than 180 mm.
+- **Going** shows the depth of each tread.
+- **Top Landing** sets a flat landing at the top of a straight stair (up to 60 % of the depth).
+
+### Turn a stair
+
+**Turn** offers **Straight**, **Turn Left**, **Turn Right**, **U-Turn Left** and **U-Turn Right**.
+
+- For an L-shaped stair (**Turn Left** or **Turn Right**), the first flight runs up the depth to a square landing, then **Second Flight** sets the length of the flight after the turn. Make the depth longer than the width to leave room for the landing.
+- Tick **Turn on winder steps** to turn on steps instead of a flat landing: three steps fanning round the inside corner for an L-shaped stair, or six steps fanning half a circle for a U-turn.
+
+![An L-shaped stair](../images/stage-decks-lstair.png)
+
+## Ramps
+
+For a ramp, **Gradient** shows its slope as 1:N (its depth divided by its height). Make the ramp deeper to make it gentler.
+
+## Stage lifts
+
+To place a lift, choose **Stage Lift** in the kind menu, set **Height** in the tool preferences (the fork height, 1000 mm or more), click where its middle goes, then click the way its forks face. Its footprint is the spread of its outrigger legs.
+
+| Row | What it does |
+|---|---|
+| Stored | Folds it: mast down, legs in, forks stowed. |
+| Fork Position | **Up** (above the crossbar), **Down** (under it) or **No Forks**. |
+| Fork Width | The inside width of the forks; 0 hides them and keeps the crossbar. |
+| Orientation | **Horizontal** (forks flat) or **Vertical** (forks upright). |
+| Mast | Number of sections and the length of each. |
+| Maximum Height | Read only: the highest the forks reach with every section out. A warning shows when the height is more than that. |
+| Load | What it carries and its weight in kg. |
+| Capacity | Its safe working load in kg. A warning shows when the load is over it. |
+
+## Hardware takeoff
+
+A platform's Object Info ends with a planning takeoff:
+
+- **Units**: how many full units, and how many cut units where the deck is not a whole number of units.
+- **Hardware**: legs, deck clamps (two along every seam between units) and, for decks 1000 mm or higher, cross braces. A platform with no structure set counts four legs a unit.
+- **Guardrails**: the total rail length and the number of posts (about one every 1.5 m, plus one).
+- **Toe Boards**: the total toe board length.
+
+These are planning figures, not a maker's pull list. Check them against your deck supplier.
+
+## Make a deck from a shape
+
+1. Draw any closed shape for the outline (a polygon, a rectangle, a circle).
+2. Set the height and unit in the Stage Deck tool's preferences, and its Skirted button (the command uses them).
+3. Select the shape and choose **Spotlight ▸ Event ▸ Create Deck from Shape**.
+
+Each selected closed shape is replaced by a platform of its outline, its units cut to the shape. It is one undo step.
+
+## Replace decks with stock symbols
+
+When a supplier's decks are in the drawing as symbols, you can swap your decks for them so that they count as those stock items.
+
+1. Bring the stock deck symbols into the drawing first (from a library).
+2. Select the decks.
+3. Choose **Spotlight ▸ Event ▸ Replace with Stock Symbols…**.
+4. The dialog lists each category of identical decks once (same size, height, shape, structure, legs, railings and toe boards), with how many there are. For each, choose a symbol in **Replace with Symbol**, or click **Keep** or **Delete**.
+5. Click **OK**.
+
+Each replaced deck becomes an instance of the symbol where it stood, turned as it was, in its layer and class, with its records. The whole change is one undo step.
+
+## Limits
+
+- Structure (border, braced legs, casters and so on) applies only to rectangular platforms that are not raked.
+- Stairs and ramps have no structure, toe boards or unit takeoff.
+- The hardware counts are typical planning figures, not a maker's.
+- VectorCraft ships no makers' deck symbols for Replace with Stock Symbols; bring in your own.
+
+## See also
+
+- [Event design](event-design.md) (Create Stage… and Create Stair… in the Event menu)
+- [Soft goods](soft-goods.md)
+- [Event tools](tools-event.md)
+- [Symbols](symbols.md)

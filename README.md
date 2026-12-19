@@ -1,9 +1,8 @@
 # VectorCraft
 
-A native CAD app for entertainment and lighting design: light plots, rigging, scenery,
-sound, power and video, with the paperwork that goes with them. It is built to feel
-familiar to Vectorworks Spotlight users, down to the menus and keyboard shortcuts, and it
-reads and writes `.vwx`, DWG, MVR and GDTF.
+VectorCraft is a native CAD app for entertainment and lighting design. Draw light plots,
+plan rigging, scenery, sound, power and video, and generate paperwork from the drawing.
+Exchange files in `.vwx`, DWG, MVR and GDTF formats.
 
 ![A light plot in Top/Plan](images/plan.png)
 
@@ -12,17 +11,18 @@ reads and writes `.vwx`, DWG, MVR and GDTF.
 [Release notes](https://github.com/jgoodliffe/VectorCraft-releases/releases) ·
 [Report a problem](https://github.com/jgoodliffe/VectorCraft-releases/issues)
 
-> **Status: 0.7.2, early and under heavy development.** A lot works, and a lot is still
+> **Status: 0.9.40, early and under heavy development.** A lot works, and a lot is still
 > rough or missing ([Known limits](#known-limits)). Keep copies of anything that matters.
 
 ## Install
 
-VectorCraft runs on Macs with Apple silicon, macOS 11 or later.
+VectorCraft runs on Macs with Apple silicon or an Intel processor, macOS 11 or later.
+The download is one universal build for both.
 
 1. Download `VectorCraft-vX.Y.Z-macOS.zip` from the
    [latest release](https://github.com/jgoodliffe/VectorCraft-releases/releases/latest) and unzip it.
 2. Drag **VectorCraft** into your Applications folder.
-3. Open it. From 0.7.2 the app is signed and notarised by Apple, so macOS only asks you
+3. Open it. The app is signed and notarised by Apple, so macOS only asks you
    to confirm opening an app downloaded from the internet.
 
 After that the app keeps itself up to date (**VectorCraft ▸ Check for Updates…**).
@@ -79,7 +79,10 @@ The built-in libraries have 2,426 lighting fixtures, 1,148 colour filters, 96 tr
 - **Sound**: point sources, line arrays, subs and wedges, with SPL coverage maps.
 - **Power and cables**: distributors and dimmer racks with phase balancing, cable runs
   with stock lengths, and Power and Cable reports.
-- **Video**: projection screens with their projectors, LED walls and monitors.
+- **Video**: projection screens with their projectors, LED walls and monitors. An LED
+  wall works out its pixel map, data runs and power chains, and draws a rear view.
+- **Lasers**: place and aim a laser, play ILDA files and preview it in haze. A visual
+  preview, not a laser safety calculation.
 
 ![The Load Overview](images/loads.png)
 
@@ -98,6 +101,14 @@ and render mode.
 In **Lit (Showcase)** mode every lighting device is a live spotlight with its colour,
 level, beam and gobo. Cues set levels, live DMX over sACN or Art-Net drives the rig
 from a console, and **DMX Recording** records the console and plays the show back.
+
+The **Visualiser** (**Spotlight ▸ Showcase ▸ Visualiser**) is a rehearsal room of its own:
+an audience camera with saved shots and shot paths, haze, gobos and exposure, up to 1,024
+lights, and a cue stack with fades, follows, camera moves and timecode triggers. It can chase
+MIDI or audio timecode, record DMX onto the stack as clips, put image sequences and live
+video on screens, LED walls and projectors, and preview lasers in haze.
+
+![The Visualiser, lit](images/visualiser-lit.png)
 
 ![Lit (Showcase) mode](images/showcase.png)
 
@@ -126,7 +137,7 @@ page per sheet.
 | MVR | ✅ | ✅ | Fixtures, focus points, positions, hoists, screens; MVR-xchange on the local network |
 | GDTF | ✅ | in MVR | Fixture types with DMX modes, wheels and 3D geometry |
 | Lightwright XML | ✅ | ✅ | Two-way data exchange |
-| Console patch | ✅ | ✅ | ETC Eos CSV, USITT ASCII, grandMA CSV |
+| Console patch | ✅ | ✅ | ETC Eos CSV, USITT ASCII, grandMA CSV; reports conflicts before changing the drawing |
 | CSV | ✅ | ✅ | Instrument data and worksheets |
 | OBJ, STL | ✅ | ✅ | |
 | glTF | | ✅ | |
@@ -139,9 +150,13 @@ page per sheet.
 
 ## Known limits
 
-- **Apple silicon Macs only** for now. There is no Intel Mac or Windows download yet.
+- **Mac only for now.** The download is a universal build for Apple silicon and Intel Macs.
+  There is no Windows download yet.
 - **Vectorworks files**: walls, hatches and label legends do not come across yet, and
   complex files may open with pieces missing. Check an imported drawing before relying on it.
+- **Not yet checked with real hardware:** timecode (MIDI and audio), live DMX from physical
+  consoles, capture cards and NDI, and lasers have been tested with generated signals only.
+  The signed download can't load NDI. The grandMA3 MA-Net3 protocol isn't supported.
 - **Photometric, load, power and SPL figures are planning estimates**, not measurements
   or engineering calculations.
 - **With several view panes, tools draw in the active pane** (the one outlined in blue);
@@ -152,7 +167,7 @@ page per sheet.
 ## Help and feedback
 
 - **[The guide](help/README.md)** covers installing, the workspace, drawing, lighting,
-  sheets, 3D, file formats and shortcuts.
+  the Visualiser and live DMX, sheets, 3D, file formats and shortcuts.
 - In the app: **Help ▸ VectorCraft Help** and **Help ▸ Keyboard Shortcuts**.
 - Found a bug or missing something?
   [Open an issue](https://github.com/jgoodliffe/VectorCraft-releases/issues). It helps to

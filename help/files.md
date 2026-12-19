@@ -1,76 +1,123 @@
-# File formats
+# File formats at a glance
 
 [← Guide](README.md)
 
-VectorCraft saves its own drawings as `.vcd` files. Everything else comes in through
-**File ▸ Import** and goes out through **File ▸ Export**.
+VectorCraft saves its own drawings as `.vcd` files. Other programs' files come in
+through **File ▸ Import** and go out through **File ▸ Export**. This page lists every
+format, the menu item for it, and where to read more.
 
-| Format | Import | Export | Notes |
+## Every format
+
+![File ▸ Import: every format VectorCraft reads](../images/files-menu-import.png)
+
+| Format | Import (File ▸ Import ▸) | Export (File ▸ Export ▸) | More |
 |---|---|---|---|
-| VectorCraft `.vcd` | ✅ | ✅ | Older files keep opening in newer versions |
-| Vectorworks `.vwx` | ✅ | ✅ | See below |
-| DWG | ✅ | ✅ | Reads AutoCAD 2000 to current; writes AutoCAD 2004 |
-| DXF | ✅ | ✅ | |
-| MVR | ✅ | ✅ | |
-| GDTF | ✅ | in MVR | |
-| Lightwright XML | ✅ | ✅ | |
-| Console patch | ✅ | ✅ | ETC Eos CSV, USITT ASCII, grandMA CSV |
-| CSV | ✅ | ✅ | Instrument data and worksheets |
-| OBJ, STL | ✅ | ✅ | |
-| glTF | | ✅ | |
-| PDF | ✅ | ✅ | Pages import as editable geometry |
-| PNG, JPEG | ✅ | ✅ | Images import as underlays |
-| SVG | | ✅ | |
-| IFC4 | | ✅ | |
-| Excel `.xlsx` | | ✅ | Worksheets |
+| VectorCraft `.vcd` | **File ▸ Open…** | **File ▸ Save** | [Opening files](opening-files.md) |
+| Vectorworks `.vwx` | **Vectorworks…** | **Vectorworks (.vwx)…** | [Vectorworks files](vwx.md) |
+| DWG | **DXF / DWG…** | **DWG (AutoCAD 2004)…** | [DWG and DXF](dwg-dxf.md) |
+| DXF | **DXF / DWG…** | **DXF…** | [DWG and DXF](dwg-dxf.md) |
+| PDF | **PDF…** | **PDF…** | [PDF and images](pdf-images.md), [Sheets](sheets.md) |
+| PNG, JPEG | **Image…** | **Image (PNG, JPEG)…** | [PDF and images](pdf-images.md) |
+| Rendered picture of a 3D view | | **Render (lit 3D view)…** | [Rendering](rendering.md) |
+| SVG | | **SVG…** | [PDF and images](pdf-images.md) |
+| MVR | **MVR…** | **MVR…** | [GDTF and MVR](gdtf-mvr.md) |
+| GDTF fixture types | **GDTF Fixture Types…** | inside MVR | [GDTF and MVR](gdtf-mvr.md) |
+| IFC | **IFC…** | **IFC…** (IFC4) | [IFC](ifc.md) |
+| glTF (`.glb`, `.gltf`) | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **glTF 3D Model (GLB)…** | [3D models](3d-formats.md) |
+| OBJ | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **OBJ 3D Model…** | [3D models](3d-formats.md) |
+| STL | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **STL 3D Model…** | [3D models](3d-formats.md) |
+| FBX | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **FBX 3D Model…** | [3D models](3d-formats.md) |
+| 3D Studio `.3ds` | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **3DS 3D Model…** | [3D models](3d-formats.md) |
+| Instrument data CSV | **Instrument Data (CSV)…** | **Instrument Data (CSV)…** | [Paperwork](paperwork.md) |
+| Lightwright XML | **Lightwright XML…** | **Lightwright XML…** | [Paperwork](paperwork.md) |
+| ETC Eos patch CSV | | **ETC Eos Patch (CSV)…** | [Paperwork](paperwork.md) |
+| USITT ASCII (`.asc`) | | **USITT ASCII Showfile (.asc)…** | [Paperwork](paperwork.md) |
+| grandMA patch CSV | | **grandMA Patch (CSV)…** | [Paperwork](paperwork.md) |
+| Cable list CSV | | **Cable List (CSV)…** | [Cables and power](cables-power.md) |
+| Record data CSV | **Tools ▸ Database ▸ Import Records from CSV…** | **Tools ▸ Database ▸ Export Records to CSV…** | [Records](records.md) |
+| Worksheets: CSV, Excel `.xlsx` | worksheet **Import…** (also `.xls`, tab-separated, DIF, SYLK) | worksheet **Export ▸ CSV…** / **Excel Workbook (.xlsx)…** | [Worksheets](worksheets.md) |
+
+![File ▸ Export: every format VectorCraft writes](../images/files-menu-export.png)
+
+**File ▸ Open…** also opens Vectorworks, MVR, DWG, DXF, IFC and GDTF files directly as
+new drawings, and **File ▸ Batch Convert…** saves every drawing in a folder in another
+format. See [Opening files](opening-files.md).
 
 ## Export options
 
-Each export asks what to include (visible objects, everything, or the selection) and how
-to map it: units, layers, symbols as blocks, colours, fills and line weights.
+DXF, DWG, Vectorworks, SVG, IFC, MVR, glTF, OBJ, STL, FBX and 3DS ask a few questions
+before they write the file. The choices are kept until you quit.
 
-![Export options for DWG](../images/export.png)
+Every one of these dialogs starts with **What to export**:
 
-## Vectorworks files
+| Choice | What goes out |
+|---|---|
+| Visible objects | What you can see: objects on visible design layers in visible classes. The default. |
+| All objects (hidden layers and classes too) | Everything, whatever is hidden. |
+| Selected objects only | Only the selection. Greyed out when nothing is selected. Sheet layers stay behind. |
 
-VectorCraft reads and writes `.vwx` directly; Vectorworks does not need to be installed.
+Then come the format's own options:
 
-What comes across: design layers and classes, 2D and 3D geometry, symbols, records,
-sheet layers and viewports, and Spotlight objects such as lighting devices and hanging
-positions, with their data.
+| Format | Options |
+|---|---|
+| DXF, DWG | Units; which AutoCAD layers to make (from classes, design layers, or both as Layer-Class); sheet layers as paper-space layouts; symbols as blocks; true colour; solid fills; hatch patterns; line weights. See [DWG and DXF](dwg-dxf.md). |
+| Vectorworks | Sheet layers with their viewports; record data attached to objects. See [Vectorworks files](vwx.md). |
+| SVG | Black and white. |
+| OBJ, STL | Units and up axis. See [3D models](3d-formats.md). |
+| glTF, FBX, 3DS | Fixed units and axes, stated in the dialog. |
+| IFC | None beyond the scope; the schema is IFC4. |
+| MVR | Layer, object types, model format, GDTF updates, truss as GDTF, mesh quality. See [GDTF and MVR](gdtf-mvr.md). |
 
-What doesn't yet: walls, hatches and label legends. Complex files may open with pieces
-missing or drawn differently.
+![The Export DWG options: scope, units, layers, layouts, blocks, colours, fills and line weights](../images/export.png)
 
-Treat an imported drawing as a starting point and check it against a PDF from the
-original before relying on it. If a file opens badly, MVR (for the rig) and DWG (for the
-drawing) are good second routes out of Vectorworks.
+PDF and Image (PNG, JPEG) export use the sheet dialog instead: tick the sheets to send
+and, for images, the resolution and PNG or JPEG. See [PDF and images](pdf-images.md) and
+[Sheets](sheets.md).
 
-## DWG and DXF
+The paperwork exports (CSV, Lightwright, console patches, cable list) ask for nothing:
+they go straight to the save dialog, named after the drawing (for example
+`Plot Instruments.csv`).
 
-- Layers become classes or design layers, your choice on import.
-- Blocks become symbols; hatches become fills.
-- Export writes sheet layers as paper-space layouts with viewports, in true colour.
+## Lightwright and lighting consoles
 
-## MVR and GDTF
+- **Lightwright XML** exchanges instrument data with Lightwright. Export it, edit in
+  Lightwright, and import it back: rows are matched to devices by their ID (or by
+  position and unit number). For a live two-way link, use **Spotlight ▸ Lighting
+  Reports ▸ Lightwright Data Exchange…**. See [Paperwork](paperwork.md).
+- **Console patches** go out as ETC Eos CSV (for Eos, Nomad, Gio and Apex), USITT ASCII
+  (`.asc`), or grandMA CSV (grandMA2 and grandMA3, with positions in metres). These are
+  export only: VectorCraft does not read console patch files back.
 
-MVR carries the rig between drawing programs, consoles and visualisers: fixtures with
-their patch, focus points, positions, hoists and screens. Objects are matched by their
-IDs, so re-importing an MVR updates the rig instead of doubling it.
+## CSV
 
-**MVR-xchange** shares the rig with other programs on the same network without passing
-files around.
+- **Instrument Data (CSV)** writes one row per lighting device with every device field,
+  plus a `Record.Field` column for each field of any record attached to a device. A
+  hidden `__UID` column identifies each device. Edit the file in a spreadsheet and import
+  it again to update the devices: rows are matched by that ID, so import updates the
+  devices you have and adds none.
+- **Cable List (CSV)** lists the cables in the drawing.
+- Records and worksheets have their own CSV commands (see the table above).
 
-GDTF describes a fixture type: its DMX modes, wheels and 3D shape. An exported MVR
-includes a GDTF for every fixture type in it.
+## Status bar reports
 
-## Lightwright and consoles
+Every import ends with a line in the status bar saying what came in and what was
+skipped, such as "imported 1204 object(s), 12 new class(es), 3 block(s) as symbols;
+skipped 4 IMAGE". Each import is one undo step: **Edit ▸ Undo** takes the whole import
+back.
 
-- **Lightwright**: export the instrument data, edit it there, and import the changes
-  back. Rows are matched by ID.
-- **Console patch**: read or write the patch as ETC Eos CSV, USITT ASCII or grandMA CSV.
+Large Vectorworks, DWG, DXF, MVR and 3D model files are read in the background with a
+progress window, so VectorCraft keeps responding while it works.
 
-## Autosave and backups
+## Limits
 
-**VectorCraft ▸ Preferences ▸ Autosave** saves every so many minutes or operations, either over the file
-or as dated copies in a "VC Backup" folder next to it (or a folder you choose).
+- Console patch files (Eos, USITT ASCII, grandMA) can be written, and read back with **File ▸ Import ▸ Console Patch (ASCII / Eos / grandMA)…**: see [Consoles](consoles.md).
+- Instrument data CSV import updates existing devices only; it does not create new ones.
+- SVG is export only, and writes the design layers (not sheet layers) at the active
+  layer's scale. For sheets, use PDF.
+- Export dialog choices are forgotten when you quit.
+
+## See also
+
+- [Opening files](opening-files.md): File ▸ Open, Finder, Batch Convert
+- [Vectorworks files](vwx.md) · [DWG and DXF](dwg-dxf.md) · [IFC](ifc.md) ·
+  [PDF and images](pdf-images.md) · [3D models](3d-formats.md) · [GDTF and MVR](gdtf-mvr.md)

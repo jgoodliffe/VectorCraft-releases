@@ -1,0 +1,305 @@
+# Paperwork and reports
+
+[← Guide](README.md)
+
+Schedules, hookups, pull lists, magic sheets and console patch files, all made from the
+lighting devices in the drawing. Reports placed in the drawing follow the plot as it
+changes and print with their sheet.
+
+Everything here is under **Spotlight ▸ Lighting Reports**, except the file exchanges,
+which are in **File ▸ Import** and **File ▸ Export**.
+
+## The Instrument Schedule window
+
+**Spotlight ▸ Lighting Reports ▸ Instrument Schedule…** opens a spreadsheet of every
+lighting device: Position, Unit Number, Inst Type, Wattage, Purpose, Channel, Address,
+Dimmer, Color, Gobo 1, Focus and Notes.
+
+- Type in **Filter** to show only the rows that contain that text in any column.
+- Click a column heading to sort by it; click it again to reverse the order. Numbers sort
+  naturally (2 before 10).
+- Click in a cell and type to change the device. A value that doesn't fit the field (a
+  letter in a number field) is refused and the status bar says why.
+- Click ⊙ at the start of a row to select that device in the drawing.
+
+Each change is one undo step.
+
+![The Instrument Schedule and Instrument Summary windows](../images/schedule.png)
+
+## The Instrument Summary
+
+![The Instrument Summary & Patch Check window over the Instrument Schedule](../images/paperwork-windows.png)
+
+**Spotlight ▸ Lighting Reports ▸ Instrument Summary & Patch Check…** counts the devices by
+type and wattage, with a total, and shows:
+
+- **Connected load** in kW (from each type's wattage) and the total device weight.
+- **DMX patch check**: every pair of devices whose addresses overlap in a universe, with
+  **Select** to pick them in the drawing, and how many devices have no DMX address.
+
+For the full patch, see [DMX patch](dmx-patch.md).
+
+## Place a report in the drawing
+
+1. Make the sheet or design layer you want it on the active layer.
+2. Choose **Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸** and a report.
+
+On a sheet layer the table goes inside the top-left corner of the border; on a design
+layer it goes in the middle of the view. It is selected, so you can set it up straight
+away in Object Info. Drag it like any other object.
+
+| Report | What it lists |
+|---|---|
+| Sheet Transmittal | Every sheet: number, name, drawings, paper size and the issue it goes out at. |
+| Key to Instrumentation | One row per kind of device, with its plan symbol drawn beside it and a count. |
+| Cut Sheets | Each fixture type in the plot with its maker, power, weight, beam and field, output, size, movement, DMX modes and how many there are. |
+| Instrument Schedule | Every device, by position and unit. |
+| Channel Hookup | Every device by channel; each channel is printed once for its group. |
+| Dimmer Hookup | Every device by dimmer and circuit; each dimmer is printed once. |
+| Color Pull | Each gel to cut, with how many. Doubled gels such as `R02+L201` count each gel. |
+| Gobo Pull | The gobos in Gobo 1 and Gobo 2 of every device, counted. |
+| Cable Inventory | Every cable as stock lengths, with each kind's total length and weight. |
+| Power & Data Schematic | A block diagram of distributors, phase loads, circuits, cables and DMX universes. |
+| Line-Set Schedule | Fly-system line sets: plaster distance, use, trims, batten load, arbor weight, balance. |
+| Hoist Report | One row per hoist: ID, function, position, model, rating, load, use, heights, chain out, power. |
+| Truss Inventory | Truss sections, corner blocks and connecting hardware to pull. |
+| Event Seating | Tables by kind with their seats, plus theatre seating capacity. |
+| Seating Report | Every row of the seating layouts, with its seats and their numbers. |
+| Video Report | Every video screen: image size, projector, brightness, LED tiles and power. |
+| Video Signal Flow | Each media source and the screen it feeds, with resolution, position and circuit. |
+| Door and Window Schedule | Every door and window in the walls (D1…, W1…) with its size. |
+| Accessory Summary | Every accessory hung on the devices, counted, with weight. |
+| Shop Order | Devices by type, accessories, gel and gobos to order, each with spares added. |
+| Channel Map | A row per position with its channels in order along the run. |
+| Focus Chart | Devices grouped by focus point, for the focus session. |
+| Record Report | Every object with a chosen record format attached, a column per field. |
+| Worksheet | One of the file's worksheets (see [Worksheets](worksheets.md)). |
+
+Power & Data Schematic is also in **Spotlight ▸ Cable/Power Planning**, and Hoist Report in
+**Spotlight ▸ Rigging/Braceworks Reports**.
+
+![A channel hookup, colour pull, key and cable inventory placed on sheet LX-3](../images/paperwork.png)
+
+## Set up a placed report
+
+![A placed Instrument Schedule selected on sheet LX-2, with its Object Info](../images/paperwork-sheet-lx2.png)
+
+Select the table and use Object Info. What it offers depends on the report.
+
+| Field | What it does |
+|---|---|
+| Report | Switches the table to another report. |
+| Worksheet / Record | For a Worksheet or Record Report: which one it shows. |
+| Layout | A saved report layout it follows (see below), or None. "(changed)" means it now differs from the layout. |
+| Title | The table's title. |
+| Header | A line above the title. `{show}`, `{venue}`, `{designer}` and `{date}` fill in from the file's information. |
+| X, Y | Where its top-left corner is. |
+| Text Size (mm) | Printed text height, 0.5 to 50 mm. |
+| Spares (%) | Shop Order only: how many extra to order. |
+| Max Rows | How many rows this table shows (0: all). The line below shows which rows it holds out of how many. |
+| Continue on ▾ | Puts the rows that don't fit on a new table on the sheet you choose. |
+| Rows per Column | Splits a long table into side-by-side columns of that many rows, each with the heading (0: one column). |
+| Group Headings | Instrument Schedule and hookups: a heading line before each group of the first sort key. |
+| Subtotals | Instrument Schedule and hookups: after each group of the first sort key, a line counting its devices and adding up their wattage, and a total at the end. |
+| Sort By, Then By, And By | Three sort keys, from any device field. Not shown for pull lists. |
+| Hide Empty Columns | Leaves out columns with nothing in them. |
+| Columns | Which device fields are columns. For Color Pull and Gobo Pull this is **Count By**: what the count is broken down by (frame size and type by default). For the Key to Instrumentation it is **Group By**. |
+
+The schedule-style reports (Cable Inventory, Power & Data Schematic, Line-Set Schedule,
+Hoist Report, Truss Inventory, the seating and video reports, Door and Window Schedule,
+Accessory Summary, Sheet Transmittal, Focus Chart, Record Report and Worksheet), Shop
+Order, Channel Map, Cut Sheets and Video Signal Flow have fixed columns and show only
+their row count.
+
+### Split a long report over sheets
+
+1. Set **Max Rows** to the number of rows you want on the first sheet. If you leave it at
+   0, the first table is cut to the rows that fit on its sheet.
+2. Click **Continue on ▾** and pick the next sheet. A second table, its title followed by
+   "(continued)", takes all the rows after those, with the heading repeated. That sheet
+   becomes the active layer.
+3. If the new table is still too long, set its Max Rows and continue it in turn.
+
+### Edit a device from a placed report
+
+Double-click a cell of a placed Instrument Schedule or hookup. A small field opens over
+it; type the new value and press `Return` (or click away). The change goes to the device
+itself, as one undo step. `Esc` cancels. Cells that aren't a device's own data (counts,
+subtotals) can't be edited.
+
+Double-clicking a placed Worksheet opens the worksheet.
+
+### Save a report layout
+
+1. Set up a placed report the way you want it.
+2. In Object Info, click **Save…** beside **Layout**, type a name and click
+   **Save Layout**. If the name is already used the button reads **Replace and Update Its
+   Tables**, and every table following that layout changes to match.
+
+The layout keeps the report kind, columns, sort, grouping, header and text size. Saved
+layouts are listed in the Resource Manager under **Report Layouts**, with **Place** (a new
+table laid out like it) and **Delete** (its tables keep the settings as their own). Pick a
+layout in the **Layout** pop-up to apply it to the selected table.
+
+## Generate Paperwork
+
+**Spotlight ▸ Lighting Reports ▸ Generate Paperwork…** makes several reports at once, each
+on a sheet layer of its own. It needs at least one lighting device in the drawing.
+
+1. Tick the reports under **Schedules and reports**: Instrument Schedule, Channel Hookup,
+   Dimmer Hookup, Color Pull, Gobo Pull, Focus Chart, Key to Instrumentation, Channel Map,
+   Accessory Summary and Shop Order.
+2. Choose the **Paper** (A4, A3, Letter or Tabloid) and **Landscape** if you want it.
+3. Click OK.
+
+Each report goes on a new sheet named "Paperwork - *report*". A report too long for one
+sheet carries on over more sheets, "Paperwork - *report* (2)" and so on. Generating
+again adds new sheets; delete the old ones if you don't want them.
+
+### Magic sheets
+
+In the same dialog, tick **Magic sheets** and choose:
+
+- **Area: a block per focus point**: every device focused on a point is in that point's
+  block.
+- **Color: a block per colour**: every device with a gel is in that gel's block.
+
+Inside a block each device is its channel number (or position and unit when it has no
+channel), placed round the centre from the direction its light comes from in plan: front
+light below, back light above, side light to the sides, top light in the middle.
+**Show color name in color** draws the channel numbers (Area) or the block titles (Color)
+in the gel's colour.
+
+Magic sheets go on a design layer of their own, "Magic Sheet-Area" or "Magic Sheet-Color".
+They don't follow later changes to the plot: generate again to bring them up to date
+(this replaces that layer's contents). Show the layer in a viewport on a sheet to print it.
+
+## Inventory and Equipment List
+
+![The Inventory and Equipment List window](../images/paperwork-inventory.png)
+
+**Spotlight ▸ Lighting Reports ▸ Inventory and Equipment List…** lists what the drawing
+uses, by category (lighting devices, accessories, truss, hoists, rigging points, cables,
+audio, power, video, scenery), against what you own.
+
+- Type how many you own in **Owned**. **Short** shows, in red, how many to hire in.
+- **Copy as CSV** puts the whole list on the clipboard for a spreadsheet.
+
+What you own is saved with the drawing.
+
+## Create Report
+
+**Spotlight ▸ Lighting Reports ▸ Create Report…** builds a worksheet that lists objects:
+
+1. Give it a **Name**.
+2. Choose which objects: **Objects of type**, **In class** and **With record** (each can be
+   Any or None).
+3. Tick the **Columns**: Name, Type, Class and Layer, plus device fields when the type is
+   Lighting Device, plus every field of the chosen record.
+4. Click OK. The new worksheet opens.
+
+Place it in the drawing with **Place Report on Layer ▸ Worksheet**, or from the
+[Worksheets](worksheets.md) window.
+
+## Exchange device data as CSV
+
+**File ▸ Export ▸ Instrument Data (CSV)…** writes one row per lighting device: a `__UID`
+column, then every device field, then every field of each record format attached to a
+device (headed `Record.Field`).
+
+Edit it in a spreadsheet, then **File ▸ Import ▸ Instrument Data (CSV)…** reads it back:
+
+- Rows are matched to devices by `__UID`. Rows with no match are skipped; no devices are
+  added or deleted.
+- Columns are matched by heading; unknown columns and read-only fields are ignored.
+- The whole import is one undo step. The status bar says how many devices were updated.
+
+Keep the `__UID` column as the first column, or the import is refused.
+
+## Lightwright
+
+**Spotlight ▸ Lighting Reports ▸ Lightwright Data Exchange…** keeps the drawing and a
+Lightwright show in step through Lightwright's Automated Actions XML file. Devices are
+matched by their UID, including multi-cell rows and accessory rows.
+
+1. Click **Choose Existing XML…** to use an exchange file Lightwright already writes, or
+   **Create New Exchange XML…** to write one from the drawing.
+2. Use **Fill blanks only** to protect populated fields and report differences.
+   Choose **Lightwright overwrites differing fields** to accept non-empty
+   incoming values.
+3. Click **Two-Way Sync Now**. Matched changes apply to the drawing. If a row
+   cannot be matched or a conflict remains, the XML stays unchanged. Check
+   the table at the bottom before trying again. If the combined address
+   disagrees with the separate universe or slot, correct the source file
+   first. Neither policy guesses which representation is current.
+
+A successful sync keeps other fields and notes in the XML. **Push VectorCraft
+→ XML** replaces the file with a fresh export from the drawing. Undo affects
+the drawing only. Keep a copy of the exchange file if you need its previous
+contents. For a shared project, check out the devices you want to change,
+including any that still need identifiers.
+
+You can also bring a file in once with **File ▸ Import ▸ Lightwright XML…** (Lightwright's
+values win) or write one with **File ▸ Export ▸ Lightwright XML…**.
+
+### Map custom parameters
+
+By default, Lightwright exchanges the six built-in User fields. To send a
+[custom parameter](lighting-devices.md#add-custom-lighting-parameters), expand
+**Custom parameters** in **Lightwright Data Exchange…**. Pick an unused User
+field, then choose a parameter such as *Rental.Daily rate*. This assignment
+applies to all devices in this drawing, including one-off XML imports and
+exports. Choose **Built-in field** to remove it. You can undo assignments.
+Each open drawing keeps its own XML path, sync mode and last report until closed.
+
+Use matching User fields on the other end. XML contains the values only.
+A slot must be empty on every device before you can assign it, and each
+parameter can use one slot. If a mapped User field gains a built-in value,
+or the parameter is removed or changes type, resolve the warning before
+exchanging data.
+
+### Review individual changes
+
+With at least one parameter mapped, choose **Review parameters…**. Compare
+the drawing and incoming values for each device. **Blanks only** checks
+rows where the drawing value is empty. You can also select or clear any
+row independently. **Import checked** applies the selection in one undo
+step and leaves the patch, other fields and XML untouched. If the file
+or mapping changes, review the current differences before applying them.
+
+In mapped exchanges, a supplied UID must match. A row with no UID can use
+its position and unit number if they identify exactly one device. Ambiguous
+matches and repeated rows for one device cancel the import.
+
+Send dimensions in millimetres, dates as `YYYY-MM-DD`, whole counts as
+integers, Booleans as `True` or `False` and pop-up values as listed. Invalid
+values cancel the import. **Fill blanks only** treats a non-empty default as
+a value. It protects existing device, cell and accessory patches and reports
+changes to populated weights and DMX footprints. A two-way sync
+also checks the identities of rows without custom parameters.
+
+## Console patch files
+
+From **File ▸ Export**:
+
+| Item | What it writes |
+|---|---|
+| **ETC Eos Patch (CSV)…** | A patch table Eos, Nomad, Gio and Apex import: channel, address (universe/address, or the Dimmer field when there is none), maker, type, mode, label (purpose, else position and unit), position, unit, focus, gel and notes. |
+| **USITT ASCII Showfile (.asc)…** | A USITT ASCII patch with channel text (purpose, position and colour). Only devices whose channel is a whole number go in. |
+| **grandMA Patch (CSV)…** | A grandMA2/grandMA3 patch table: fixture and channel ID, name, maker, type, mode, patch, universe, address, footprint, position, unit, colour, purpose and position in metres. |
+
+Devices on sheet layers are left out. Rows are in channel order.
+
+## Limits
+
+- Cut sheets carry no product photos.
+- Magic sheets are drawn once and must be generated again after the plot changes.
+- Generate Paperwork doesn't replace the sheets it made before.
+
+## See also
+
+- [DMX patch](dmx-patch.md)
+- [Numbering](numbering.md)
+- [Sheets](sheets.md) for printing and PDF
+- [Worksheets](worksheets.md) and [Records](records.md)
+- [Data visualization](data-visualization.md)

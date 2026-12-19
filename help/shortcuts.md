@@ -2,105 +2,198 @@
 
 [← Guide](README.md)
 
-VectorCraft uses Vectorworks' default shortcuts. **Help ▸ Keyboard Shortcuts** in the app
-lists every one, including any you have changed.
+**Help ▸ Keyboard Shortcuts** lists every key in the app, including
+any you have changed, and its **Customize…** button opens the Workspace Editor.
+
+Single keys (no ⌘) work while the drawing has the keyboard, not while you are typing in a
+field. While a text field has the keyboard, only New, Open, Save, Save As and Quit work.
 
 ## Tools
 
-| Key | Tool | With ⌥ |
-|---|---|---|
-| `X` | Selection (`X` again deselects) | |
-| `H` | Pan | |
-| `⇧C` | Flyover | |
-| `1` | Text | |
-| `2` | Line | Double line |
-| `3` | Arc | |
-| `4` | Rectangle | Rounded rectangle |
-| `5` | Polyline | Freehand |
-| `6` | Circle | Oval |
-| `7` | Fillet | Chamfer |
-| `8` | Polygon | |
-| `9` | Wall | |
-| `0` | Locus | Symbol insertion |
-| `=` | Mirror | Rotate |
-| `L` | Split | Connect (`⌥⇧L` trim) |
-| `⇧-` | Offset | |
-| `⇧M` | Move by points | |
-| `N` | Dimension | |
+| Key | Tool | Key | Tool |
+|---|---|---|---|
+| `X` | Selection (`X` `X` deselects all) | `H` | Pan |
+| `⇧C` | Flyover | `1` | Text |
+| `2` | Line | `⌥2` | Double Line |
+| `3` | Arc | | |
+| `4` | Rectangle | `⌥4` | Rounded Rectangle |
+| `5` | Polyline | `⌥5` | Freehand |
+| `6` | Circle | `⌥6` | Oval |
+| `7` | Fillet | `⌥7` | Chamfer |
+| `8` | Polygon | `⌥⇧R` | Regular Polygon |
+| `⌥⇧S` | Spiral | `0` | 2D Locus |
+| `⌥0` | Symbol Insertion | `9` | Wall |
+| `⌥⇧D` | Door | `⌥⇧W` | Window |
+| `⌥⇧J` | Laser | | |
+| `=` | Mirror | `⌥=` | Rotate |
+| `L` | Split | `⌥L` | Connect/Combine |
+| `⌥⇧L` | Trim | `-` | Reshape |
+| `⇧-` | Offset | `⇧M` | Move by Points |
+| `N` | Dimension | `⇧N` | Angular Dimension |
 
-`U` `I` `O` `P` `[` `]` step through the active tool's mode groups on the Mode bar.
+Other tools have no key by default; give them one in the Workspace Editor (below).
 
 ## While drawing
 
 | Key | Does |
 |---|---|
-| `Tab` | Type an exact length and angle |
-| `Shift` | Constrain the angle |
-| `⌫` | Remove the last point |
-| `K` | Close the polygon |
-| `Enter` | Finish |
+| `Tab` | Type an exact length and angle in the data bar |
+| `⇧` (hold) | Constrain the angle |
+| `` ` `` (hold) | Suspend snapping |
+| `⌫` | Take back the last click |
+| `K` | Close the polygon or polyline being drawn |
+| `Enter` or double-click | Finish a polyline, wall or cable |
 | `Esc` | Cancel |
-| `` ` `` (hold) | No snapping for a moment |
+| `U` `I` `O` `P` `[` `]` | Step through the 1st to 6th mode group on the Tool bar |
+| `E` (hold) | The Smart Options ring: the tools used last round the cursor; let go over one to pick it. The key is set in [Preferences](preferences.md#smart-options-display) |
 
 ## View
 
 | Key | Does |
 |---|---|
-| `⌘1` / `⌘2` | Zoom in / out |
-| `⌘6` | Fit to objects |
+| `⌘1` / `⌘2` | Zoom In / Zoom Out |
+| `⌘3` | Normal Scale |
+| `⌘4` | Fit to Page Area |
+| `⌘6` | Fit To Objects |
+| `⇧⌘,` / `⇧⌘.` | Previous View / Next View |
 | `⌘5` | Top/Plan |
 | `⇧⌘W` | Wireframe |
 | `⇧⌘E` | Hidden Line |
 | `⇧⌘G` | Shaded |
-| Arrow keys | Pan |
-| `⌘↑` / `⌘↓` | Layer up / down |
+| `⌥⌘3` | Layer Options ▸ Active Only |
+| `⌥⌘4` | Layer Options ▸ Gray Others |
+| `⌥⌘9` | Layer Options ▸ Show/Snap/Modify Others |
+| Arrow keys | Pan (how far is set in Preferences ▸ Interactive) |
+| `⌘↑` / `⌘↓` | Active layer up / down |
 | `⌘←` / `⌘→` | Previous / next class |
-| `⌥⌘3` `⌥⌘4` `⌥⌘9` | Layer options |
-| `⌘3` | Normal scale |
 
-Pan with space-drag, middle-drag or a two-finger scroll. Zoom with a pinch, ⌘-scroll or
-a mouse wheel.
+Pan by holding `Space` and dragging, middle-dragging, or scrolling with two fingers. Zoom
+with a pinch or ⌘-scroll; a mouse wheel zooms when **Enable mouse wheel zooms** is on in
+Preferences ▸ Edit.
 
-## Edit and modify
+### Numeric keypad: standard views
+
+On macOS and Windows, keypad digits select standard views when the drawing
+has keyboard focus. On Windows, turn on Num Lock. With Num Lock off, the
+navigation keys keep their usual functions.
+
+| Keypad | View | Keypad | View |
+|---|---|---|---|
+| `0` | Top/Plan | `5` | Top |
+| `7` | Left Rear Isometric | `8` | Back |
+| `9` | Right Rear Isometric | `4` | Left |
+| `6` | Right | `1` | Left Isometric |
+| `2` | Front | `3` | Right Isometric |
+
+The number keys above the letters still pick tools. Help ▸ Keyboard Shortcuts shows each
+standard view's keypad key.
+
+## Edit
 
 | Key | Does |
 |---|---|
-| `⌘Z` / `⌘Y` | Undo / redo |
+| `⌘Z` | Undo |
+| `⌘Y` or `⇧⌘Z` | Redo |
+| `R` | Repeat Last Command |
+| `⌘X` / `⌘C` / `⌘V` | Cut / Copy / Paste |
+| `⌥⌘V` | Paste in Place |
+| `⌫` | Clear (delete the selection) |
 | `⌘D` | Duplicate |
-| `R` | Repeat last command |
-| `⌥⌘V` | Paste in place |
-| `⌘M` | Move |
-| `⌘G` / `⌘U` | Group / ungroup |
-| `⌘[` / `⌘]` | Edit group / exit group |
-| `⌘F` / `⌘B` | Send to front / back (`⌥` for one step) |
-| `⌘L` / `⇧⌘R` | Rotate left / right 90° |
-| `⌘E` | Extrude |
-| `⇧` + arrow | Nudge one pixel |
-| `⇧⌘` + arrow | Move one grid step |
+| `⌥⇧⌘D` | Duplicate Array… |
+| `⌘A` | Select All |
+| `Esc` | Deselect All (while drawing, `Esc` first cancels the shape) |
 
-## Files and windows
+## Modify and Model
 
 | Key | Does |
 |---|---|
-| `⌘N` / `⌘O` / `⌘S` | New / open / save |
-| `⌘P` | Print |
-| `⌘,` | Preferences |
-| `⌘I` | Object Info |
-| `⇧⌘N` | Navigation |
-| `⌘R` | Resource Manager |
+| `⌘F` / `⌘B` | Send to Front / Send to Back |
+| `⌥⌘F` / `⌥⌘B` | Send Forward / Send Backward |
+| `⌘G` / `⌘U` | Group / Ungroup |
+| `⌘[` / `⌘]` | Edit Group or Edit Symbol / Exit Group or Exit Symbol |
+| `⌘M` | Move… |
+| `⌘L` / `⇧⌘R` | Rotate Left 90° / Rotate Right 90° |
+| `⇧⌘H` / `⇧⌘V` | Flip Horizontal / Flip Vertical |
+| `⌥⇧⌘A` / `⌥⇧⌘C` / `⌥⇧⌘I` | Add / Clip / Intersect Surface |
+| `⌥⇧⌘P` | Compose |
+| `⌘J` | Join |
+| `⇧` + arrow | Nudge the selection (one pixel by default; set in Preferences ▸ Interactive) |
+| `⇧⌘` + arrow | Move the selection one grid step |
+| `⌘E` | Extrude… |
+| `⌥⌘W` | Sweep |
+| `⌥⌘A` / `⌥⌘S` / `⌥⌘I` | Add / Subtract / Intersect Solids |
 
 ## Spotlight
 
 | Key | Does |
 |---|---|
-| `⇧⌥⌘F` | Focus Selected Devices |
-| `⇧⌥⌘N` | Spotlight Numbering |
-| `⇧⌥⌘L` | Label Legend Manager |
+| `⌥⇧⌘N` | Spotlight Numbering… |
+| `⌥⇧⌘O` | Lighting ▸ Auto Number Positions |
+| `⌥⇧⌘F` | Lighting ▸ Focus Lighting Devices… |
+| `⌥⇧⌘R` | Lighting ▸ Replace Lighting Device… |
+| `⌥⇧⌘L` | Lighting ▸ Label Legend Manager… |
 
-## Changing shortcuts
+## Visualiser and show control
 
-**Tools ▸ Workspaces ▸ Edit Current Workspace…**: click a command's key and press the new
-one. The editor asks before taking a key another command uses. Your keys are saved with
-the workspace and show in the menus and tool tips.
+These work while the [Visualiser](visualiser.md) has the keyboard. The commands that open it
+and the new Spotlight and File commands have no key by default; give them one in the
+Workspace Editor.
 
-Not available yet: the numeric-keypad standard views.
+| Key | Does |
+|---|---|
+| `Space` | Play or pause the Visualiser |
+| `Esc` | Return to the drawing |
+| Drag / secondary drag / scroll / double-click | Orbit / pan / zoom / fit the camera |
+
+| Menu command | For |
+|---|---|
+| **Spotlight ▸ Showcase ▸ Visualiser** | [The Visualiser](visualiser.md) |
+| **Spotlight ▸ Showcase ▸ DMX Recording** | [Live DMX](live-dmx.md) |
+| **Spotlight ▸ Effects ▸ Add Laser** | [Lasers](lasers.md) |
+| **Spotlight ▸ Effects ▸ Import ILDA Show…** | [Lasers](lasers.md) |
+| **Spotlight ▸ MVR-xchange ▸ MVR-xchange…** | [Consoles](consoles.md) |
+| **File ▸ Import ▸ Console Patch (ASCII / Eos / grandMA)…** | [Consoles](consoles.md) |
+| **File ▸ Export ▸ Scenery DMX (CSV)…** | [Showcase](showcase.md) |
+| **File ▸ Open Wash Rehearsal**, **Open 36-Head Rehearsal**, **Open GDTF Rehearsal**, **Open Twin-Lens Rehearsal**, **Open DMX Scenery** | Sample rehearsals ([Visualiser](visualiser.md#try-a-sample-rehearsal)) |
+
+## Text
+
+| Key | Does |
+|---|---|
+| `⇧⌘B` / `⇧⌘I` / `⇧⌘U` | Bold / Italic / Underline |
+| `Esc` or click elsewhere | Finish typing in a text object |
+
+## Files and windows
+
+| Key | Does |
+|---|---|
+| `⌘N` / `⌥⌘N` | New / New Tab |
+| `⌘O` | Open… |
+| `⌘W` | Close |
+| `⌘S` / `⇧⌘S` | Save / Save As… |
+| `⌘P` | Print… |
+| `⌘,` | VectorCraft Preferences |
+| `⌘Q` | Quit VectorCraft |
+| `⌘I` | Object Info palette |
+| `⇧⌘N` | Navigation palette |
+| `⌘R` | Resource Browser |
+
+## Change a shortcut
+
+1. Choose **Tools ▸ Workspaces ▸ Edit Current Workspace…** (or click **Customize…** in
+   **Help ▸ Keyboard Shortcuts**).
+2. On the **Keyboard** tab, find the command or tool (**Search** finds names and keys).
+3. Click its key, then press the new one. `Esc` cancels.
+
+If another command has the key, the editor asks before taking it. **Default** puts one
+key back; **Restore Defaults** puts them all back. Your keys show in the menus and tool
+tips. They belong to the current workspace: see [Workspaces](workspaces.md).
+
+On Windows builds, ⌘ is Ctrl and ⌥ is Alt; Connect/Combine is `;` and the Window tool
+`⇧D`.
+
+## See also
+
+- [Workspaces and the Workspace Editor](workspaces.md)
+- [The data bar](data-bar.md)
+- [3D views](3d.md)

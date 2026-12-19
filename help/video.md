@@ -1,0 +1,213 @@
+# Video
+
+[← Guide](README.md)
+
+Draw projection screens, LED walls and monitors, place projectors, check throw,
+lens shift and brightness, put pictures or moving video on the screens, and list it
+all in the Video Report and the Video Signal Flow.
+
+The **Video Screen** tool is in the **Audio/Video** tool set (with **Loudspeaker** and
+**Listening Plane**, see [Loudspeakers](loudspeakers.md)). It has no default key.
+
+## Kinds of screen
+
+| Kind | What it is | Default bottom height | Default frame |
+|---|---|---|---|
+| Front Projection Screen | A screen with its projector in front, on the audience side | 1500 mm | 100 mm |
+| Rear Projection Screen | A screen with its projector behind | 1500 mm | 100 mm |
+| LED Wall | A wall of LED tiles, flat or curved | 0 (on the floor) | none |
+| Monitor | A flat panel display | 1000 mm | 15 mm bezel |
+
+## Draw a screen
+
+1. Choose the **Video Screen** tool.
+2. On the Tool bar, pick the kind. Click the Tool preferences button at the right of
+   the Tool bar to set the **Aspect:** (16:9, 16:10, 4:3, 2.39:1 or 1:1) and the
+   **Bottom:** height of the image, and for a projection screen the **Throw ratio:**.
+3. Click one edge of the image.
+4. Click the other edge. The audience is on your right as you draw: draw from stage
+   right to stage left for a screen facing downstage.
+
+![The Video Screen tool with its Tool Preferences](../images/video-tool-prefs.png)
+
+The image is as wide as the line you drew; its height comes from the aspect. A
+projection screen draws its projector at the throw distance (the throw ratio times
+the image width), in front or behind, with dashed lines to the image edges. To turn
+a screen round, select it and click **Flip Facing** in Object Info.
+
+To start from a real product, open the **Resource Manager** ▸ **Libraries** tab and
+use an item from **LED Tiles** or **Projectors**. An LED tile sets the tool to LED
+Wall with that tile's size, pitch, weight and power. A projector sets the tool to a
+projection screen with that projector's throw ratio and data.
+
+## Screen settings in Object Info
+
+Every screen has **Kind**, **Start X/Y** and **End X/Y** (the image edges), **Model**
+(called **Projector** on a projection screen and **Tile Model** on an LED wall),
+**Aspect**, **Bottom**, **Frame**, and a read-only **Image** size.
+
+**Hung On** hangs the screen from a pipe or truss: the image lines up along the
+position and the top of its frame sits under it.
+
+**Power** is the mains draw in watts. An LED wall uses its tiles at full power until
+you type a figure. When there is power, set the **Circuit Name** and **Circuit
+Number** so the screen counts in the power reports (see
+[Cables and power](cables-power.md)).
+
+## Projectors
+
+A projection screen carries its projector. Its rows:
+
+| Field | What it does |
+|---|---|
+| Throw Ratio | Throw distance ÷ image width; warns "outside the lens" when it is beyond the Lens Zoom |
+| Lens Zoom | The lens's throw ratios at its widest and longest (0 when not known) |
+| Throw | The throw distance (read only) |
+| Lumens | The output of one projector |
+| Projectors | How many are stacked on the same image (their light adds up) |
+| Screen Gain | How much brighter than matte white the screen looks from straight on |
+| Lens Height | Height of the lens; by default level with the top of the image (front) or its middle (rear) |
+| Lens Offset | How far the projector sits sideways from the image centre, along the screen |
+| Lens Shift | The shift needed, up or down and across, as a share of the image (read only) |
+| Lens Range | The lens's vertical and horizontal shift range from its spec (0 when not known) |
+| Keystone | Shown when the Lens Range is known: "None needed" within the shift, or the vertical and horizontal angles the projector must tilt or turn, with digital correction |
+| Brightness | Lux, nits and foot-lamberts on the image |
+
+**Brightness** is the lumens of all the stacked projectors over the image area, times
+the gain divided by π for what the audience sees. There are no lens or room losses,
+so treat it as an estimate. For scale, cinema aims for about 14 fL; a lit stage needs
+several times that.
+
+### A projector on its own
+
+To place a projector without a screen (for example throwing onto a wall or a set
+piece):
+
+1. Choose the **Video Screen** tool and turn on **Projector only** on the Tool bar.
+2. Set the **Aspect:** and **Throw ratio:** in **Video Screen Tool Preferences**.
+3. Click the projector's lens.
+4. Click where it throws its image. The throw reaches that point.
+
+Select it to set its **Model**, **X**, **Y**, **Lens Height**, **Rotation**, **Tilt**,
+**Throw**, **Throw Ratio** (with the lens range shown, in a warning colour when
+outside it), **Lens Range**, **Aspect** and **Lumens**. Object Info shows the
+**Image** size and the **Brightness** in lux. **Weight** and **Power** (with its
+circuit) count in the reports. The projector shows in plan with its throw and in 3D.
+
+![A projector on its own (at the bottom, labelled Laser 20K) with its throw lines up to the back wall](../images/video-projector.png)
+
+## LED walls
+
+An LED wall is built from tiles. Its extra rows:
+
+- **Tile Width**, **Tile Height** and **Pixel Pitch (mm)**.
+- **Curve (Bow)**: a positive value bows the wall toward the audience, a negative one
+  away. 0 is flat.
+- **Ground Support**: tick **Ballast outriggers** for a floor-standing wall.
+- **Tiles**: across × up, and how many are active.
+- **Resolution**, and the **Weight** and **Max Power** of the active tiles (when the
+  tile's weight and power are known).
+
+The height is always a whole number of tiles; the number across is the width
+rounded to whole tiles.
+
+### Cut panels out of a wall
+
+For an arch, a door or a shaped wall, take out single tiles:
+
+1. Select the LED wall (up to 24 tiles across and 16 up).
+2. Under **Panel Cutouts**, click a tile in the small grid to omit it. Click it again
+   to put it back. **Reset** restores them all.
+
+Omitted tiles leave holes in 3D and in the picture on the wall, and don't count in
+the weight, power or tile count. In plan, a column with every tile omitted is drawn
+dashed.
+
+## Show content on a screen
+
+In Object Info, **Content** sets what the screen shows in 3D views and renders:
+
+- **Picture…**: a PNG or JPEG. It is shrunk to at most 96 cells a side, each drawn as
+  one lit cell of the image.
+- **Movie…**: any video file ffmpeg can read, up to a minute at 10 frames a second.
+  You need ffmpeg installed (on a Mac: `brew install ffmpeg`).
+- **Frames…**: several pictures, played in name order. All must be the size of the
+  first.
+- **Bars ▾** ▸ **Colour Bars**, or **Moving Bars** to check playback.
+- **Clear** removes the content.
+
+The picture follows a curved wall and misses out omitted tiles. It glows on its own
+in 3D, so it shows in a dark, lit scene.
+
+![Colour bars on the sample's projection screen in a shaded 3D view](../images/video-screen-3d.png)
+
+### Play moving video
+
+Select the screen and open **Object Info ▸ Shape**. Under **Still frame**, enter
+a frame number or choose **First** or **Last**. The drawing remembers a separate
+still for each screen. Stopped 3D views and still renders use that choice.
+
+**▶ Play** starts every screen silently from frame 1. Set each screen’s rate
+beside the button. During playback, **Use current** saves the displayed frame
+on the selected screen and stops playback. **■ Stop** returns to the saved
+stills without changing them. **Stop video** in the status bar also works
+after you deselect the screen.
+
+### Audition or save a soundtrack
+
+**Movie…** embeds the first audio stream if it can be decoded. With
+**ffplay** installed, **Play with audio** restarts all screens and plays only
+this screen’s soundtrack. **Mute** leaves the picture running. A change of
+speed also changes pitch. Switching tabs stops playback.
+
+**Save WAV…** writes one loop to a new stereo WAV file at the current rate.
+Pick a new name if the file already exists. **Remove** drops the soundtrack
+from the drawing. Undo restores it. Use **Movie…** again to add sound to a
+movie imported in an older version.
+
+A [walkthrough](walkthroughs.md) exports the moving frames as a silent PNG
+sequence. Use **Save WAV…** separately if you need the soundtrack.
+
+## Media in the Visualiser, and LED walls
+
+Screens, LED walls and projectors can play image sequences and live video (a capture card,
+camera or NDI) in the Visualiser: see [Video and media](media-video.md). An LED wall's
+data runs, power chains, pixel map and rear view are in [LED walls](led-walls.md).
+
+## Media sources
+
+**Sources** lists what feeds the screen, one per line, as `kind: name` (for example
+`NDI: Stage Cam 1`). The kinds MVR uses are NDI, File, CITP and CaptureDevice. The
+sources travel in MVR files (see [GDTF and MVR](gdtf-mvr.md)).
+
+## Video Report and Video Signal Flow
+
+Choose **Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸ Video Report** (or
+**Video Signal Flow**) to place a report table on the active layer. It updates as
+the drawing changes; see [Paperwork](paperwork.md) for editing and placing reports.
+
+- **Video Report**: one row per screen and per lone projector, with Screen, Kind,
+  Model, Image (size and aspect), Bottom, Source (throw and ratio, or the LED tiles
+  and pitch), Output (lumens and foot-lamberts, or the LED resolution), Power,
+  Weight and Circuit, then a total of screens, projectors, power and weight.
+  Unnamed screens are called Screen 1, Screen 2 and so on.
+- **Video Signal Flow**: one row per media source, with the Signal kind, the Screen it
+  feeds, its Kind, Resolution, where it is Hung On, and its Circuit. A screen with no
+  sources shows "(none set)".
+
+## Limits
+
+- Audio preview plays one soundtrack at a time. It has no hardware sync or mixer.
+- Imported sound is stereo 16-bit PCM at 24 kHz at the original 10 fps.
+- Content is low resolution by design (at most 96 cells a side).
+- Brightness ignores lens and room losses.
+
+## See also
+
+- [Video and media](media-video.md)
+- [LED walls](led-walls.md)
+- [Loudspeakers](loudspeakers.md)
+- [Paperwork](paperwork.md)
+- [Rendering](rendering.md)
+- [Hanging positions](hanging-positions.md)
+- [Cables and power](cables-power.md)

@@ -1,82 +1,183 @@
-# Layers, classes and sheets
+# Sheets and printing
 
 [← Guide](README.md)
 
-## Design layers
+Sheet layers are the printed pages: paper-sized, at 1:1, holding viewports of the drawing,
+a title block and paperwork. This page covers making sheets and getting them out as PDF,
+images, prints and published sets.
 
-Design layers hold the drawing. Each has its own scale, so a 1:50 plot and a 1:20 detail
-can live in one file. A typical plot has a layer for the venue, one for the stage and
-set, and one for lighting.
+![A sheet layer with a viewport and title block](../images/sheet.png)
 
-In **Navigation ▸ Design Layers**, the first column makes a layer active and the second
-shows or hides it. **⌘↑** and **⌘↓** step through the layers.
+## Make a sheet
 
-## Classes
+**From the Navigation palette**
 
-Classes cut across layers. They do two jobs:
+1. Open **Navigation ▸ Sheet Layers** (⇧⌘N, then the Sheet Layers tab).
+2. Click **New Sheet**. It is A3 landscape, takes the next sheet number and comes with a
+   title block.
+3. Set its **Number** and **Name** in the list, and its paper in the **Paper** pop-up (A4
+   to A0, Letter, Tabloid, ARCH C to E, each landscape or portrait).
 
-- **Visibility**: hide or grey a class to show or hide everything in it.
-- **Attributes**: a class can carry a pen, fill and line weight, and objects set to use
-  class attributes take them.
+**With a viewport**: on a design layer, choose **View ▸ Create Viewport…** and pick **New
+sheet layer…**. Type the sheet number, name and paper there. See [Viewports](viewports.md).
 
-Classes can be nested (`Lighting-Front`, `Lighting-Side`). **⌘←** and **⌘→** change the
-active class.
+**In Tools ▸ Organization…**: the Sheet Layers tab has **New…**, **Duplicate** (copies the
+sheet and what is on it) and **Delete**.
 
-## Layer and class options
+**Delete** in the Navigation palette deletes the active sheet with everything on it (⌘Z
+brings it back).
 
-The menu on the View bar decides what you see and can touch outside the active layer:
-active only, grey others, show others, show and snap, or show, snap and modify.
-**⌥⌘3**, **⌥⌘4** and **⌥⌘9** switch between the common ones. Class Options, next to it,
-does the same for classes.
+## Move between sheets
 
-## Saved views
+- Click the radio button in the **Act** column, or pick the sheet from the View bar's
+  **Active Layer** pop-up (sheets are listed under the design layers).
+- ⌘↑ and ⌘↓ step from sheet to sheet while a sheet is active.
+- Each sheet remembers its own pan and zoom. **View ▸ Zoom ▸ Fit to Page Area** (⌘4) fits
+  the paper.
 
-A saved view remembers the view, zoom, layer and class visibility. Make them in
-**Navigation ▸ Saved Views** and click one to return to it.
+On a sheet the grid is 5 mm and sizes are in paper millimetres.
 
-## Sheet layers
+## Paper size: Page Setup…
 
-Sheet layers are the printed pages, at paper size and 1:1.
+With a sheet active, **File ▸ Page Setup…** sets:
 
-![A sheet layer](../images/sheet.png)
+| Field | |
+|---|---|
+| Size | A standard paper, or **Custom** when the width and height match none. |
+| Orientation | Landscape or Portrait. |
+| Width, Height | Any size from 50 to 5000 mm. |
 
-1. In **Navigation ▸ Sheet Layers**, click **New Sheet** and choose the paper: A4 to A0,
-   Letter, Tabloid, ARCH C to E, or a custom size.
-2. Click **Create Viewport…** to put a view of the design layers on the sheet, at any
-   scale.
-3. Fill in the title block: double-click it to edit the production, drawing title,
-   designer, date and revision.
+Click **OK**. The title block is laid out again to fit. (On a design layer, Page Setup…
+sets the design layers' page instead: see [Layers and classes](layers-classes.md).)
 
-## Viewports
+## What goes on a sheet
 
-A viewport is a window onto the design layers.
-
-- Each viewport has its own scale, layer and class visibility, so one sheet can show the
-  plan and another only the rigging.
-- Crop a viewport to any closed shape.
-- Add annotations (dimensions, notes) that belong to the viewport.
-- A viewport can show a 3D view, and Data Visualization can be set per viewport.
-
-## Section viewports
-
-Draw a section line on the plan, then create a section viewport from it: the sheet shows
-the model cut along that line.
-
-![A section viewport](../images/section.png)
-
-## Paperwork on sheets
-
-Schedules, hookups, pulls, keys, worksheets and the cable inventory can be placed on a
-sheet. They stay linked to the drawing.
+- **Viewports** of the design layers, at any scale: see [Viewports](viewports.md).
+- **The title block**: see [Title blocks](title-blocks.md).
+- **Paperwork**: schedules, keys, hookups and worksheets placed with **Spotlight ▸ Lighting
+  Reports ▸ Place Report on Layer** stay linked to the drawing. See
+  [Paperwork](paperwork.md).
+- Notes, dimensions and anything else you draw, in paper millimetres.
 
 ![Paperwork on a sheet](../images/paperwork.png)
 
-## Printing and PDF
+## Section viewports
 
-- **File ▸ Export ▸ PDF** writes one vector page per sheet at true paper size.
-- **File ▸ Print** (⌘P) prints directly.
-- **File ▸ Publish…** exports a chosen set of sheets in one go.
-- **File ▸ Export** also writes PNG and JPEG images and SVG.
+Draw a section line on the plan and make a section viewport from it: the sheet shows the
+model cut along the line. See [Viewports](viewports.md).
 
-Line weights, text and labels are sized in printed millimetres, so they read the same at
-1:25 and at 1:100.
+![A section viewport](../images/section.png)
+
+## Export a PDF
+
+1. Choose **File ▸ Export ▸ PDF…**.
+2. Tick the sheets to include (**All** and **None** help). The ticks are remembered, and
+   new sheets start ticked.
+3. Click **OK** and choose where to save.
+
+You get one vector page per sheet, at its paper size, in the order of the sheet list.
+Viewports are clipped to their crop, and transparency prints as PDF transparency. With no
+sheet layers, the design layers go out as one page at the active layer's scale.
+
+## Export images
+
+**File ▸ Export ▸ Image (PNG, JPEG)…** draws the chosen sheets as pictures:
+
+- **Resolution**: 72, 150, 300 or 600 dpi, or type any value from 30 to 1200.
+- **PNG** or **JPEG** (with **Quality** 10–100).
+
+One sheet saves as one file; several go into a folder you choose, named after the drawing
+and each sheet. For a lit 3D picture use **File ▸ Export ▸ Render (lit 3D view)…**: see
+[Rendering](rendering.md).
+
+![The Export Image dialog](../images/sheets-image.png)
+
+## Print
+
+Choose **File ▸ Print…**, then tick the sheets to send. The list shows their paper sizes.
+
+### Windows
+
+Choose **Actual size (100%)** to keep the drawing scale. All sheets must fit the
+selected paper. Marks in the printer margins may be clipped. **Fit each sheet to
+the printable area** centres and scales each page. Use **Black and white** to
+convert the whole page to grayscale, including pictures.
+
+Click **OK**, then choose the printer, copies, paper and orientation in Windows.
+One paper setting applies to the job. Send separate jobs for different paper
+sizes at actual size. You can cancel while the job is being prepared or sent.
+
+Direct printing rasterizes one page at a time at up to 600 dpi, with a limit of
+about 60 million pixels per page. Use **Open in PDF viewer…** for a vector PDF.
+
+### macOS
+
+| Setting | |
+|---|---|
+| Sheets | Which sheets to print. |
+| Printer | The system default, or any printer the system knows. |
+| Copies | 1–99. |
+| Paper | **Each sheet's own size**, or A4, A3, US Letter, US Legal, Tabloid, A2 or A1, with each sheet fitted to it. |
+| Black and white | Prints in monochrome. |
+
+**OK** sends the sheets straight to the printer. **Open in Preview…** opens them as a PDF
+in Preview instead, for the system print dialog with its scaling and tiling. If no
+printers are found, the dialog says so; use Open in Preview.
+
+![The Print dialog](../images/sheets-print.png)
+
+## Publish a set
+
+**File ▸ Publish…** writes a whole issue into a folder in one go:
+
+- **PDF**: **One file for all the sheets** or **One file per sheet**.
+- **Images, one per sheet**, with the same resolution and format choices as Export Image.
+- **DWG of the drawing** and **Vectorworks (.vwx) of the drawing**.
+- **Saved views**: tick views to send each as a PDF of the drawing as that view shows it
+  (or of its sheet, if the view's active layer is a sheet).
+
+Tick the sheets, choose what to write, click **OK** and pick a folder. Files are named
+after the drawing and each sheet or view, for example `Hamlet - LX-1 Lighting Plot.pdf`.
+
+![The Publish dialog](../images/sheets-publish.png)
+
+## SVG
+
+**File ▸ Export ▸ SVG…** writes the design layers (not the sheets) at the active layer's
+scale: one SVG unit is one printed millimetre. Choose **Visible objects**, **All objects
+(hidden layers and classes too)** or **Selected objects only**, and tick **Black and
+white** if you want it. See [PDF and images](pdf-images.md).
+
+## How sizes print
+
+- **Line weights** are printed millimetres: a 0.25 mm line prints 0.25 mm wide whatever
+  the scale. Inside a viewport, its **Line weight scale** multiplies them.
+- **Labels, dimensions and text in a text style** are sized in printed millimetres and
+  drawn at the layer's scale, so they read the same at 1:25 and 1:100.
+- **Plain text** is placed at the printed size for its layer's scale when you type it.
+- **Document Preferences ▸ Zoom line thickness** shows weights on screen as they will
+  print.
+
+## Black and white
+
+- **File ▸ Document Settings ▸ Document Preferences… ▸ Black and white only** draws lines
+  and text black and fills white, on screen and in PDF, image and SVG output. DXF and DWG
+  keep their colours.
+- **Print…** has its own **Black and white** for one print.
+- **Export ▸ SVG…** has its own **Black and white**.
+
+## Limits
+
+- Printing goes through the system's `lp` command; on a system without it, use Open in
+  Preview.
+- Print has no page range or tiling of its own; Open in Preview gives the system dialog's.
+- The Paper pop-up in the Sheet Layers list offers standard sizes only; use Page Setup…
+  for a custom size.
+
+## See also
+
+- [Viewports](viewports.md)
+- [Title blocks](title-blocks.md)
+- [Saved views](saved-views.md)
+- [PDF and images](pdf-images.md)
+- [DWG and DXF](dwg-dxf.md)
