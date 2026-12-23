@@ -154,7 +154,7 @@ are marked with a revision's number: see [Dimensions and notes](dimensions-notes
 
 ## Sheet Transmittal report
 
-**Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸ Sheet Transmittal** places a
+**Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Sheet Transmittal** places a
 table listing every sheet: **Sheet** (number), **Name**, **Drawings** (its viewports'
 titles), **Size**, and the latest revision's **Rev** and **Date**. It stays up to date as
 sheets change. See [Paperwork](paperwork.md).

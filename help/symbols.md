@@ -14,8 +14,18 @@ symbol once changes every instance.
 3. In **Create Symbol**:
    - **Name**: a name not used by another symbol.
    - **Insertion point**: the point that lands on the cursor when you place it, and that
-     it turns about. Choose **Center of selection**, **Bottom-left of selection** or
-     **Drawing origin (0, 0)**.
+     it turns about. Choose **Center of selection**, **Bottom-left of selection**,
+     **Drawing origin (0, 0)** or **Next click in the drawing**. With the last, click
+     **Create** and then click the point in a plan view; it snaps like any other. Esc goes
+     back to the dialog.
+   - **Folder**: the Resource Manager folder to file it in. Type a new name to make one, or
+     pick one from the ▾ beside it.
+   - **Class when placed**: the class each new instance goes in. **Active class** uses
+     whichever is active at the time.
+   - **Page-based** and **Convert to group when placed**: see [the symbol's
+     options](#symbol-options-in-the-resource-manager), where you can change them later. A
+     symbol placed as a group leaves the objects you made it from as they are.
+   - **Goes in walls**: see [Symbols that go in walls](#symbols-that-go-in-walls).
    - **Replace selection with an instance**: leave it ticked to swap the objects for
      an instance of the new symbol, in the same place.
 4. Click **Create**.
@@ -122,6 +132,8 @@ Select a symbol in the Resource Manager's **This File** tab to see its options:
 | **Folder** | Files it in a folder; type a new name to make one. `Lighting/Movers` nests Movers inside Lighting |
 | **Page-based** | Keeps its printed size at any layer scale (see below) |
 | **Convert to group when placed** | Each placement becomes a group instead of an instance (see below) |
+| **Class when placed** | The class each new instance goes in: the active class, or one you choose |
+| **Goes in walls** | See [Symbols that go in walls](#symbols-that-go-in-walls) |
 | **Records on new instances** | Records attached to every new instance (shown when the file has record formats) |
 | **Place**, **Edit**, **Edit 3D** | Place it, or open it for editing in plan or 3D |
 | **Duplicate** | Makes a copy with a new name |
@@ -163,6 +175,51 @@ A symbol can contain instances of other symbols. Place them while editing the ou
 symbol, or include instances in the selection when you create it. Editing the inner
 symbol updates it everywhere, including inside the outer one. A symbol can't contain
 itself: while you edit a symbol, the symbols that contain it aren't offered for placing.
+
+## Symbols that go in walls
+
+A vent, a dimmer panel or a wall plate can be made part of the wall you put it on. Tick
+**Goes in walls** in **Create Symbol**, or later in the symbol's options in the Resource
+Manager, and set:
+
+| Setting | What it does |
+| --- | --- |
+| **Sits on** | The line of the wall the insertion point sits on: **Centre line**, **Left face** or **Right face** (left and right as seen from the wall's start to its end) |
+| **Wall opening** | **None** leaves the wall whole. **Cut** breaks it as wide as the symbol, in plan and in 3D |
+| **Sill height**, **Head height** | The foot and top of the cut, above the foot of the wall |
+
+Draw such a symbol with the wall running left to right through the insertion point and its
+front toward the bottom of the drawing. On a face symbol the insertion point is at its back.
+
+![A wall with two vents and two dimmer panels cut into it, one panel flipped, and a wall plate on its face](../images/symbols-walls.png)
+
+- **Placing**: put it within 250 mm of a wall. It snaps on, turns along the wall and becomes
+  part of it. A face symbol goes to its face whichever side you click; a
+  centre-line one faces the side you click.
+- **Walls on other layers**: a wall on the active layer comes first. Failing that, a wall on
+  another design layer is found when **View ▸ Layer Options** lets you snap to it (**Gray/Snap**,
+  **Show/Snap** or **Show/Snap/Modify Others**). The symbol is then put on the wall's layer,
+  not the active one, because an opening only cuts a wall on its own layer; the status line
+  names the layer. It is left selected only if that layer can be changed. Moving a symbol
+  already placed finds walls on its own layer only. In a shared project, only walls on layers
+  you have checked out are found.
+- **Moving**: drag or move it along the wall and it slides. Move it more than 250 mm clear of
+  the wall and it comes out, leaving the wall whole. Move it up to a wall and it goes in.
+- **The wall**: it follows when the wall is moved, turned or curved. As with doors and windows,
+  dragging one end of a wall leaves it where it is in the drawing.
+- **Flip** and **Mirror** turn it over. Flipped across the wall, a face symbol goes to the
+  other face.
+- **Deleting**, cutting or copying the wall, or sending it to another layer, takes the symbols
+  in it along. Deleting a symbol closes the wall.
+- A cut stops short of a wall joined at the corner.
+
+A symbol in a wall is still an instance of its symbol: it is counted and reported, Edit
+Symbol and Replace work on it, and it keeps its own class. Doors and Windows
+schedules and exit widths leave it out. DXF, DWG and MVR write the symbol and a wall with a
+gap; IFC also records the gap as an opening in the wall.
+
+Symbols from older drawings, and symbols with **Goes in walls** off, lie on top of walls as
+before. Turning it on takes the instances already near a wall into it.
 
 ## Symbols as line markers
 

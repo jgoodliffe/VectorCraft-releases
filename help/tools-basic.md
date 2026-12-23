@@ -22,12 +22,31 @@ Selects, moves and reshapes objects. Click to select, Shift-click to add or remo
 | Group | Modes |
 |---|---|
 | 1 Marquee | Rectangular Marquee · Lasso (drag freehand) · Polygon Marquee (click corners; double-click or click the first corner to close) |
+| 2 Handles | Move and Reshape · Scale by Handles |
 
 No preferences dialog.
+
+### Scale by Handles
+
+In this mode a box with eight handles stands round the selected objects in Top/Plan, in place of their reshape handles. Drag a corner or side to scale about the opposite one. Hold `⇧` to keep the proportions, or `⌥` to scale about the centre. Nothing changes until you let go; until then the result is drawn in blue, and the whole drag is one undo step. `Esc` cancels it.
+
+The [data bar](data-bar.md) shows the width, height and factors while you drag. Between drags, type a new **W** or **H**, or a factor in **X ×** or **Y ×**, and press `Return` (`Tab` moves to the first field). A factor wins over a size. The side opposite the handle you last pressed stays put, or else the centre. With `⇧` held as you press `Return`, the one figure you typed applies both ways.
+
+Things with a real size are moved, never stretched, and the status line says how many: lighting devices, trusses, booms, spreader bars, hoists, stage decks and structures, screens, projectors, lasers and effects, seating, solids, building parts (walls aside), doors and windows standing alone, plug-in objects, viewports, schematic views, title blocks and schedules. What hangs on a moved truss goes with it.
+
+A turned rectangle, ellipse, image or symbol gets a turned box, and scales along its own sides. If the selection holds objects turned differently, the two factors are always the same, so nothing is skewed. **Modify ▸ Scale Objects…** scales by typed factors or a known distance, with choices for text, line weights and symbols.
 
 ## Pan (`H`)
 
 Drag to move the view. No modes or preferences. You can also hold `Space` and drag, or drag with the middle button, with any tool.
+
+## Zoom (`C`)
+
+Drag a box to zoom in to it, or click to zoom in 2× about the click. Hold `Option` (`Alt`) and click to zoom out 2×. It works in Top/Plan and in 3D views. No modes or preferences. The mouse wheel and the zoom field in the View bar still work with any tool.
+
+## Move Page
+
+Slides the page area (the printable page drawn as a grey frame on a design layer) over the drawing: drag it. The frame turns blue while the tool is active. The move is one undo step and is saved with the drawing; View ▸ Zoom ▸ Fit to Page Area, the grid and the rulers follow the moved page. It works on design layers in Top/Plan; sheet layers have their own pages. No modes or preferences.
 
 ## Flyover (`⇧C`)
 
@@ -108,6 +127,16 @@ Click one corner of the box the oval fills, then the opposite corner. Same mode 
 
 In the first mode, click the centre, then the radius and start angle, then the end angle (counter-clockwise). No preferences dialog.
 
+## Quarter Arc
+
+A 90° arc in two clicks: click the centre, then click where the arc starts (that sets the radius and the first end). The arc turns a quarter of a circle from there. The mode bar's one group chooses the direction:
+
+| Group | Modes |
+|---|---|
+| 1 | Counter-clockwise · Clockwise |
+
+It is an ordinary arc, so Reshape and Object Info edit it like one. Quarter arcs are circular; for an elliptical quarter, draw an Oval and trim it.
+
 ## Freehand (`⌥5`)
 
 Drag to draw; end where you started to close the shape.
@@ -127,6 +156,28 @@ Click each vertex; double-click, press `Enter` or click the first vertex to fini
 | 1 Vertex | Corner · Bézier · Cubic · Arc |
 
 Preferences: in Arc mode only, the arc vertex's **Radius** (0 makes the largest arc that fits). Double-click a selected polyline's vertex with the Selection tool to take it out, or an edge to add one.
+
+### Inside a boundary
+
+The Polygon tool's first mode group chooses **Click vertices** or **Inside boundary**
+(`U` steps it). In **Inside boundary**, click inside an area closed off by any mix of
+lines, arcs, curves, shapes, walls and columns, and the area's outline is made into a
+polygon. The lines may cross and run on past each other. Whatever stands free inside the
+area becomes a hole in the polygon, and arcs stay true arcs round the outline (holes are
+traced in short straight sides). Walls close an area by their faces, doorways and windows
+included.
+
+**Close gaps up to** (in the tool's preferences) closes small gaps where a line stops
+short, so a corner that doesn't quite meet still counts; it starts at 5 mm. If the area
+isn't closed, nothing is made: red rings and a line mark the gap that would have to be
+closed, or the nearest loose ends.
+
+Only what you can see counts: objects on visible layers and classes. Text, dimensions,
+symbols and lighting equipment don't close an area. The tool picks areas in Top/Plan.
+
+## Double-Line Polygon
+
+A closed polygon drawn as two parallel outlines a set distance apart. Click each corner; click the first corner, double-click or press `Enter` to close it. The mode bar sets the **Separation**, which **side** of the path the band lies on (centred, left or right as you draw), and **Fill between**, which fills the band. It makes three objects as one undo step: the band (a fill with no outline of its own) and the outer and inner outlines (no fill); turn Fill between off for just the two outlines. Corners are mitred. For an open double line, or one with end caps, use the Double Line tool.
 
 ## Regular Polygon (`⌥⇧R`)
 
@@ -177,8 +228,29 @@ Click an object to pick up its settings, then click other objects to put them on
 | 3 | Text Style |
 | 4 | Device Type (instrument type, colour, gobos, wattage and other type data; numbers, addresses and circuits stay) |
 | 5 | Records |
+| 6 | Viewport Overrides (from one viewport to others) |
 
 No preferences dialog.
+
+## Fill
+
+Click to paint an area with the fill that new shapes get: choose it (solid, hatch, tile,
+gradient or image) and its opacity in the **Attributes** palette with nothing selected.
+The Tool bar shows the fill in hand, and **Attributes…** opens the palette.
+
+- Inside one closed shape with nothing else crossing it, the shape itself takes the fill.
+  Its pen and line weight stay as they are.
+- Anywhere else that line work closes off, a new polygon with the fill and no outline is
+  made behind the other objects on the active layer.
+
+Areas are found as in the Polygon tool's **Inside boundary** mode, with the same **Close
+gaps up to** setting. Each click is one undo step.
+
+## Attribute Mapping
+
+Moves, turns and scales the fill of an object: a hatch, a tile, a picture or a gradient. Click the object, or select it first. Three handles show: the **square** is the fill's origin (a hatch's anchor; a gradient's middle), the **circle** turns it about the origin (hold `Shift` to snap to 15°), and the **diamond** scales it (twice as far out is twice the size). One drag is one undo step. An object that takes its fill from its class gets its own attributes when it is mapped, so the class is unchanged. These are the same Origin, Angle and Scale that Object Info ▸ Attributes edits. 
+
+**Textured bodies.** An object with a textured material (an extrusion, wall, slab, solid, deck…) shows the same three handles on its surface. In a **3D view**, click a face: the **square** stands where you clicked, and dragging it slides the picture so the part under the pointer stays under it. The **circle** turns the picture about the square (`Shift` snaps 15°) and the **diamond** scales it about the square. In **Top/Plan** the handles stand on the top of the body. Each drag is one undo step and edits the object's own texture mapping; the same fields (projection, offset, rotation, scale, flip, origin) are on **Object Info ▸ Render ▸ Texture Mapping**. See [Rendering](rendering.md#lay-a-texture-on-a-body).
 
 ## Reshape (`-`)
 

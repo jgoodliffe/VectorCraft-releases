@@ -86,9 +86,9 @@ Open…** or the Finder as a new drawing (see [Opening files](opening-files.md))
   focus, weight, accessories, lamp, user fields and more), placed, turned and at their
   height, drawing what the file draws for them. They hang on the position whose name
   they give.
-- Lighting pipes and Braceworks truss become hanging positions. Truss sections on one
+- Lighting pipes and Vectorworks Braceworks truss become hanging positions. Truss sections on one
   line join into one run; upright pipes and truss become booms and towers.
-- Braceworks hoists, with their capacity, model, hook height, chain and orientation.
+- Vectorworks Braceworks hoists, with their capacity, model, hook height, chain and orientation.
 - Supported Spotlight cables become editable runs. Slopes, intermediate vertical
   sections and the heights at both ends contribute to the length. Curves
   become a series of straight segments. Unsupported routes stay as graphics
@@ -161,14 +161,15 @@ still find them.
 - Worksheet borders and number formats; database rows whose criteria use
   classifications, or whose cells read plug-in data by keyword, IFC property sets or
   COBie data (these come in as their last values).
-- In label legends: container shapes, rotation, alignment, fonts and colours.
-- Curved and polyline lighting pipes, and truss corners as objects of their own.
+- In label legends: symbols used as containers, and alignment.
+- Truss hinges.
 - Viewport graphic overrides, and render modes other than wireframe and hidden line
   (they come in as Shaded).
 - Wall component materials, textures and functions; a hatched wall component comes in
   filled with its background colour.
 - Heights of 3D loci; zero-height extrusions.
-- Files saved before Vectorworks 2024.
+- Files saved before Vectorworks 2021. Files from 2021 to 2023 open as far as they can be read, and the
+  import summary says so: check them against the original.
 
 ## Export a Vectorworks file
 

@@ -84,6 +84,8 @@ storey per story.
 **File ▸ Document Settings ▸ Document Preferences…** has **Use layer colours**. Turn it on
 and a table of the design layers appears: tick **Pen** or **Fill** for a layer and pick a
 colour, and that layer's objects draw in it instead of their own colours.
+Sheet [viewports](viewports.md) follow this setting; each can also turn layer colours on or
+off for itself.
 
 ### Page setup for design layers
 
@@ -109,10 +111,11 @@ Classes tab shows them as a tree.
   where new objects go. Double-click a name or click its checkmark column to make
   that class active. ⌘← and ⌘→ step to the previous or next class.
 - **New Class** adds `Class n` and makes it active. Rename it to place it in the tree.
-- The **Filter** pop-up shows **<All Classes>**, **Visible Classes**, **Invisible
+- The **Filter** pop-up shows `<All Classes>`, **Visible Classes**, **Invisible
   Classes**, **Gray Classes** or **Classes in Use** (classes some object is in). The
-  search field below keeps classes whose name contains what you type. Branches stay to
-  show where a match sits.
+  search field below keeps classes whose name or description contains what you type.
+  Branches stay to show where a match sits.
+- Point at a class to read its full name and its description.
 
 ### Show, hide and grey classes
 
@@ -132,7 +135,7 @@ shows three empty cells.
 | Show All Classes | Shows every class. |
 | Select Objects in Class | Selects its visible objects on the design layers. |
 | Name | Renames the last level of the name. Typing `Fixtures-Movers` adds a level. |
-| Attributes ▸ | The class's graphic attributes, line markers and text style (below). |
+| Attributes ▸ | The class's description, **Use at creation**, graphic attributes, line markers and text style (below). |
 
 To delete a class, use **Tools ▸ Organization…**: its objects move to the **None** class.
 
@@ -148,6 +151,38 @@ from the class's right-click **Attributes ▸** menu, or **Edit…** in the Orga
   attributes** decides what new shapes start with: ticked, they are drawn by class; off,
   they take the palette's own defaults. Text, symbols and plug-in objects always start by
   class. See [Attributes](attributes.md).
+
+### Class description
+
+A description says what a class is for, in your own words: "Flats, from the workshop". Type
+it in the class's right-click **Attributes ▸** menu, or in **Edit…** in **Tools ▸
+Organization…**. It shows when you point at the class in the Navigation palette and in the
+class menus, and in its own column in Organization. The search fields in both look
+through descriptions too.
+
+### Use at creation
+
+Tick **Use at creation**, under the description, to have everything you make in the class
+look like the class. A new object there is drawn **By class** (pen, fill, weight, line type,
+opacity, texture and markers), whatever the Attributes palette holds. If the class has a text
+style, new text takes that as well. With nothing selected, the Attributes palette says so
+while such a class is active.
+
+- It counts for every way of making an object: drawing tools, plug-in objects, scripts,
+  lighting devices placed on positions, **Create Similar**, and text pasted from another
+  program.
+- A copy looks like what it was copied from: pasted, duplicated, arrayed, mirrored and offset
+  objects keep any look of their own.
+- It is applied once, when the object is made. You can still give the object its own look
+  afterwards, and moving an existing object into the class changes nothing about it.
+- Pieces keep the look of the object they come from when you split, trim, clip, convert or
+  extrude it. So do copies of a whole layer made in Organization.
+- Imported files, imported resources and references keep the look they come with.
+- Drawings whose colours carry a meaning keep them: the rear view of an LED wall, magic
+  sheets, and the picture on an image prop.
+- The shapes inside a plug-in object keep any colours its script gives them.
+- A class that arrives with something you paste or reference brings its description, but
+  isn't used at creation until you tick it. A class you import by itself keeps the setting.
 
 ### Class markers and text styles
 
@@ -189,6 +224,7 @@ Keys for Layer Options:
 | ⌥⌘3 | Active Only |
 | ⌥⌘4 | Gray Others |
 | ⌥⌘9 | Show/Snap/Modify Others |
+| ⌥⌘6 | Show Others |
 
 Class Options is saved with the drawing. Switching it to a mode that can't edit other
 classes takes their objects out of the selection.

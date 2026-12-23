@@ -2,7 +2,7 @@
 
 [← Guide](README.md)
 
-Spotlight Numbering gives lighting devices sequential values: channels, unit numbers,
+Device Numbering gives lighting devices sequential values: channels, unit numbers,
 dimmers, circuits, DMX addresses, inventory numbers or user fields. Number a selection in
 one go from the dialog, or click devices in the order you want with the Spotlight
 Numbering tool.
@@ -10,7 +10,7 @@ Numbering tool.
 ## Number the selected devices
 
 1. Select the devices.
-2. Choose **Spotlight ▸ Spotlight Numbering…** (⌥⇧⌘N). The **Spotlight Numbering**
+2. Choose **Production ▸ Device Numbering…** (⌥⇧⌘N). The **Device Numbering**
    window shows how many devices are selected.
 3. Set up the field to number (below).
 4. Choose the **Order**:
@@ -23,7 +23,7 @@ Numbering tool.
 The whole run is one undo step. The status bar says how many devices (and accessories)
 were numbered.
 
-![The Spotlight Numbering window](../images/numbering-dialog.png)
+![The Device Numbering window](../images/numbering-dialog.png)
 
 ## Field settings
 
@@ -46,13 +46,24 @@ Under the box, "Gives 1, 2, 3, …" shows the first values the field will give.
 DMX Address is numbered as plain numbers: Prefix, Suffix, Sequence and Limit are off.
 
 - Each address steps on by the device's **footprint** (or by the Increment, if that is
-  larger), so devices don't overlap.
+  larger). A device never runs past the end of a universe or the usable slots set in
+  Production Preferences.
+- The run steps past addresses that other devices, cells, accessories and DMX objects
+  already hold. The devices being renumbered don't count, so you can renumber them in
+  place. Tick **Allow addresses already in use** to number over the others.
 - Tick **Universe: Set, from** and choose a universe to write each device's universe too.
-  The tool shows the next possible slot as universe/address, up to universe 32,768.
-  When a device would exceed the usable slots set in Spotlight Preferences,
-  its preview and placement use address 1 of the next universe with room.
-  The tool shows **stopped** when it runs out of slots.
+  A device that would not fit goes to the next universe with room. Without it, a device
+  that would not fit gets no address and keeps what it had.
+- **Last universe: Stop after** is the last universe the run may use.
+- **Addresses: Only … to …** is the first and last address the run may use in every
+  universe. A new universe starts at the first of these.
+- **Leave out** lists addresses the run never uses: `100-120` in every universe,
+  `2/1-16` in universe 2 only.
 - Skip values don't apply to DMX addresses.
+
+With devices selected, **Preview** in the window lists what each one will get, what was
+stepped past and why, and which get no address. The Device Numbering tool shows the next
+possible slot as universe/address, and **stopped** when the run is out of universes.
 
 For patching with more control (gaps, conflicts, the universe map) use the
 [DMX patch](dmx-patch.md).
@@ -72,19 +83,22 @@ suffix and sequence. **Remove** takes a field out (there is always at least one)
 - **Number accessories with their own patch**: accessories that have their own channel,
   dimmer, circuit or address are numbered straight after their device. See
   [Lighting devices](lighting-devices.md).
+- **Number each cell of multi-cell devices**: after the device itself, each of its cells
+  takes its own channel, dimmer or circuit. A cell with a DMX address of its own, outside
+  the device's block, is patched too; one inside the block keeps following the device.
 
 ## Save a numbering scheme
 
 A scheme is a named set of these settings kept in the drawing.
 
 1. Type a name in the box beside **Scheme** and click **Save**.
-2. Later, pick it from the **Scheme** menu (in the window or in the Spotlight Numbering tool's preferences) to
+2. Later, pick it from the **Scheme** menu (in the window or in the Device Numbering tool's preferences) to
    use it again. "Custom" shows when the settings match no saved scheme.
 3. With a scheme picked, **Rename** gives it the typed name and **Delete** removes it.
 
 ## Number by clicking
 
-1. Pick the **Spotlight Numbering** tool (Lighting tool set), or click **Number by
+1. Pick the **Device Numbering** tool (Lighting tool set), or click **Number by
    Clicking** in the window.
 2. On the Tool bar, check each field and its **Next** value and **Increment** (and
    **Letters**). An arrow shows the value as it will be written, with prefix and suffix.
@@ -96,29 +110,29 @@ A scheme is a named set of these settings kept in the drawing.
 Each click or drag is one undo step, and the count carries on between clicks. The status
 bar shows what was numbered and the next value. **Start Over** goes back to the start
 values; **Restart per position** starts again on each new position; **Options…** opens
-the Spotlight Numbering window for prefixes, limits, skip values and schemes.
+the Device Numbering window for prefixes, limits, skip values and schemes.
 
-![The Spotlight Numbering tool numbering along a row](../images/numbering-tool.png)
+![The Device Numbering tool numbering along a row](../images/numbering-tool.png)
 
 ## Other numbering
 
 - **Unit numbers on a position**: each hanging position has **Auto Number from … by …**
-  and **Auto Number** in Object Info; **Spotlight ▸ Lighting ▸ Auto Number Positions**
+  and **Auto Number** in Object Info; **Production ▸ Lighting ▸ Auto Number Positions**
   (⌥⇧⌘O) numbers the selected positions (or all of them). See
   [Hanging positions](hanging-positions.md).
 - **Units as you hang devices**: **Number units on hanging positions** in Spotlight
   Preferences gives each newly hung device the next unit number on its position.
-- **Cells**: a multi-cell unit's cells are numbered with **Number Cells** in its Object
-  Info, not by Spotlight Numbering. See [Lighting devices](lighting-devices.md).
-- **Rigging IDs**: **Spotlight ▸ Rigging/Braceworks ▸ Reset Braceworks IDs** renumbers
+- **Cells**: **Number Cells** in a multi-cell unit's Object Info counts its cells on from
+  the unit's own numbers. See [Lighting devices](lighting-devices.md).
+- **Rigging IDs**: **Production ▸ Rigging ▸ Reset Rigging IDs** renumbers
   the rigging in plan order (from the top of the plan down, then left to right): each
   truss run's Position ID becomes T1, T2…, other positions P1, P2…, hoists M1, M2…, and
   rigging points take their kind's letters. See [Rigging](rigging.md).
 
 ## Limits
 
-- Skip values and limits don't apply to DMX address fields.
-- Spotlight Numbering doesn't number a multi-cell unit's cells; use Number Cells.
+- Skip values and limits don't apply to DMX address fields; they have **Leave out**,
+  **Addresses** and **Last universe** instead.
 
 ## See also
 

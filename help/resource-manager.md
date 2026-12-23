@@ -72,7 +72,7 @@ Aluminium Truss, Plywood, Cyc, Glass and LED Panel. Each material row has **Edit
 The editor sets **Name**, **Base Colour**, **Roughness** (glossy to matte),
 **Metallic**, **Opacity**, **Emissive** (glow, for LED panels and practicals), an
 **Albedo Map**, **Normal Map** and **Roughness Map** (each **Load PNG/JPEG…** or
-**Clear**), the map's **Tile Size**, and a **Data** section that worksheets read with
+**Clear**), the map's **Tile Size**, a **Default Mapping** (how the picture lies on objects that set none; see [Rendering](rendering.md#lay-a-texture-on-a-body)), and a **Data** section that worksheets read with
 `MATERIAL(name, property)`. Click **Save**.
 
 An object's material is also chosen in the Attributes palette's **3D Material** row. See

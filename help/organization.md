@@ -8,7 +8,7 @@ hide and tidy them together.
 
 ## Open it
 
-- Choose **Tools ▸ Organization…**, or
+- Choose **Tools ▸ Organization…** (⇧⌘O), or
 - click **Organization…** at the top of the **Navigation** palette. It opens on the tab
   that matches the Navigation tab you were on.
 

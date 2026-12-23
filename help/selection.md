@@ -102,16 +102,44 @@ Similar uses these settings from then on.
 2. **Add Condition** adds a row; **Remove** takes one out. With more than one row choose
    whether **all are true** or **any is true**. With no rows, every object meets them.
 3. The dialog shows how many objects meet the conditions now.
-4. Choose **Select them**, **Add them to the selection** or **Take them out of the
-   selection**, and click **OK**.
+4. Choose what to do with them and click **OK**:
+   - **Select them**, **Add them to the selection** or **Take them out of the
+     selection**.
+   - **Hide them** hides them as **View ▸ Hide Selected Objects** does.
+   - **Show only them** hides everything else and brings back any of them that were
+     hidden. It also keeps matches on layers you can see but not edit. If nothing
+     meets the conditions, nothing is hidden.
+   - **Show all hidden objects again** is the same as **View ▸ Unhide Objects**. It
+     doesn't use the conditions.
 
-Only objects you could select by clicking are found (see above).
+Selecting and hiding only find objects you could select by clicking (see above). Hiding
+or showing from this dialog is one undo step. Hidden objects aren't saved with the
+drawing.
+
+### Saved selections
+
+To use the same search again, type a name under **Saved selections** and click **Save**.
+The conditions and the chosen action are saved in the drawing. Saving under a name that
+is already there replaces it (the button reads **Save Over**).
+
+- **Run** does it at once and closes the dialog. **Tools ▸ Saved Selections** lists the
+  same names, so you can run one without opening the dialog.
+- **Load** puts its conditions and action back in the dialog, to check or change them.
+- **Rename**, **Duplicate** and **Delete** manage the list. Each, like **Save**, is one
+  undo step, and stays even if you then click **Cancel**.
+
+A saved selection follows a class or layer that is renamed. If a class, layer, record
+format or field it needs has been deleted, the dialog says so under its name, and it
+does not run.
+
+In a shared project the list is shared like publish sets: check out **Resources** to
+share your changes to it (see [Project sharing](project-sharing.md)).
 
 ![The Custom Selection dialog](../images/selection-custom.png)
 
 ## Find and Modify
 
-**Spotlight ▸ Find and Modify…** finds objects with the same conditions as Custom
+**Production ▸ Find and Modify…** finds objects with the same conditions as Custom
 Selection and changes them all at once.
 
 1. Set the conditions.
@@ -144,8 +172,11 @@ To work on part of a busy drawing, hide the rest for the session:
   to hide all of them. **Show All** brings them all back.
 - **View ▸ Unhide Objects** shows everything you hid.
 
-Hidden objects aren't drawn, picked or snapped to. Hiding isn't saved with the drawing
-and isn't an undo step.
+**Tools ▸ Custom Selection…** can also hide objects, or show only some, by what they are.
+
+Hidden objects aren't drawn, picked or snapped to. Hiding isn't saved with the drawing.
+The **View** menu commands aren't undo steps; hiding from Custom Selection or a saved
+selection is.
 
 ## Lock objects
 
@@ -153,6 +184,17 @@ Select objects and choose **Modify ▸ Lock**. Locked objects can still be selec
 handles turn grey) but don't move or reshape when you drag them, nudge them or move them
 with the Move commands. **Modify ▸ Unlock** frees them. Custom Modification can lock or
 unlock many objects at once.
+
+### Make objects unselectable
+
+For things you want to see but never catch, such as a surveyed base plan, select them and
+choose **Modify ▸ Make Unselectable** (also in the right-click menu). They still show, print
+and close areas for the Fill and Polygon tools, but they can't be clicked, boxed or snapped
+to, in plan or in 3D, and **Select All** passes over them.
+
+**Modify ▸ Free Unselectable Objects** shows how many there are, frees them all and selects
+them. To keep some of them unselectable, take the others out of the selection with
+Shift-click and choose **Make Unselectable** again. The choice is saved with the drawing.
 
 ## Nudge with the arrow keys
 

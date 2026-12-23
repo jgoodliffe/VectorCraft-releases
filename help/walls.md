@@ -193,9 +193,14 @@ and Double Door 1626 to Casement 600, Double-Hung 900 and Picture Window 2400.
   **Duplicate** or **Delete**. Deleting a style leaves its doors and windows with their
   settings, unstyled.
 
+## Vents, panels and wall plates
+
+A symbol set to **Goes in walls** becomes part of the wall you place it on, and can cut an
+opening in it. See [Symbols that go in walls](symbols.md#symbols-that-go-in-walls).
+
 ## Make a room from a shape
 
-**Spotlight ▸ Event ▸ Create Room…** builds a room's walls round the selected shape (or
+**Production ▸ Event ▸ Create Room…** builds a room's walls round the selected shape (or
 a typed size), with a **Room name**, **Walls** (a wall style or Plain wall with a
 **Thickness**), **Ceiling height** and an optional **Floor slab**. See
 [Event design](event-design.md).
@@ -206,7 +211,7 @@ polylines and rectangles. See [Modify menu](modify.md).
 ## Schedules
 
 A **Door and Window Schedule** lists the drawing's doors and windows. Place it on the
-active layer with **Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸ Door and
+active layer with **Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Door and
 Window Schedule**; see [Paperwork](paperwork.md).
 
 ## Limits

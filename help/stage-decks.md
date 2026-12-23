@@ -81,6 +81,7 @@ With legs, more rows appear:
 - **Reference Spacing**: 0 puts a leg at every unit corner; any other value spreads legs evenly at the spacing nearest it.
 - **Leg Total**: read only, how many legs.
 - **Additions**: **None**, **Casters** or **Blocks** under the legs (not for Deck Only).
+- **On Site Model**: tick **Stand on site model** to cut each leg to the ground under it. The top stays level at the deck's height, so sightlines, audio and everything standing on the deck are unchanged; each leg is as long as the [site model](site-objects.md)'s height under it allows (a leg on the floor where no model reaches). **Leg Lengths** lists them grouped by length, and warns where the ground is above the deck's underside (those legs have no length). The Site Equipment report adds a **Deck Legs** row for each such deck with its cut list.
 
 Shaped and raked decks have no Structure row; they stand skirted or on legs at the unit corners inside them.
 
@@ -144,7 +145,7 @@ These are planning figures, not a maker's pull list. Check them against your dec
 
 1. Draw any closed shape for the outline (a polygon, a rectangle, a circle).
 2. Set the height and unit in the Stage Deck tool's preferences, and its Skirted button (the command uses them).
-3. Select the shape and choose **Spotlight ▸ Event ▸ Create Deck from Shape**.
+3. Select the shape and choose **Production ▸ Event ▸ Create Deck from Shape**.
 
 Each selected closed shape is replaced by a platform of its outline, its units cut to the shape. It is one undo step.
 
@@ -154,7 +155,7 @@ When a supplier's decks are in the drawing as symbols, you can swap your decks f
 
 1. Bring the stock deck symbols into the drawing first (from a library).
 2. Select the decks.
-3. Choose **Spotlight ▸ Event ▸ Replace with Stock Symbols…**.
+3. Choose **Production ▸ Event ▸ Replace with Stock Symbols…**.
 4. The dialog lists each category of identical decks once (same size, height, shape, structure, legs, railings and toe boards), with how many there are. For each, choose a symbol in **Replace with Symbol**, or click **Keep** or **Delete**.
 5. Click **OK**.
 

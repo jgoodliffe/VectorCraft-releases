@@ -38,13 +38,18 @@ a screen round, select it and click **Flip Facing** in Object Info.
 To start from a real product, open the **Resource Manager** ▸ **Libraries** tab and
 use an item from **LED Tiles** or **Projectors**. An LED tile sets the tool to LED
 Wall with that tile's size, pitch, weight and power. A projector sets the tool to a
-projection screen with that projector's throw ratio and data.
+projection screen with that projector's throw ratio and data. With the Video Screen
+tool set to LED Wall, the **Tile** menu in the tool bar picks the tile for the next
+wall from the same list.
 
 ## Screen settings in Object Info
 
 Every screen has **Kind**, **Start X/Y** and **End X/Y** (the image edges), **Model**
 (called **Projector** on a projection screen and **Tile Model** on an LED wall),
-**Aspect**, **Bottom**, **Frame**, and a read-only **Image** size.
+**Aspect**, **Bottom**, **Frame**, and a read-only **Image** size. On an LED wall or
+a projection screen, the **▾** button beside the model name lists the library's
+tiles or projectors: choosing one sets the tile's size, pitch, weight and power, or
+the projector's brightness and lens. Typing a name only renames the model.
 
 **Hung On** hangs the screen from a pipe or truss: the image lines up along the
 position and the top of its frame sits under it.
@@ -83,8 +88,8 @@ several times that.
 To place a projector without a screen (for example throwing onto a wall or a set
 piece):
 
-1. Choose the **Video Screen** tool and turn on **Projector only** on the Tool bar.
-2. Set the **Aspect:** and **Throw ratio:** in **Video Screen Tool Preferences**.
+1. Choose the **Projector** tool (or the **Video Screen** tool with **Projector only** turned on in the Tool bar).
+2. Set the **Aspect:**, **Throw ratio:**, **Lens height:** and **Lumens:** in the Tool bar.
 3. Click the projector's lens.
 4. Click where it throws its image. The throw reaches that point.
 
@@ -92,7 +97,7 @@ Select it to set its **Model**, **X**, **Y**, **Lens Height**, **Rotation**, **T
 **Throw**, **Throw Ratio** (with the lens range shown, in a warning colour when
 outside it), **Lens Range**, **Aspect** and **Lumens**. Object Info shows the
 **Image** size and the **Brightness** in lux. **Weight** and **Power** (with its
-circuit) count in the reports. The projector shows in plan with its throw and in 3D.
+circuit) count in the reports. The projector shows in plan with its throw and in 3D, as a body with the frame of its image and rays out to it. Give it a picture (**Media**) and the Lit 3D view and Render Image light what it lands on with that picture, as the Visualiser does.
 
 ![A projector on its own (at the bottom, labelled Laser 20K) with its throw lines up to the back wall](../images/video-projector.png)
 
@@ -110,6 +115,28 @@ An LED wall is built from tiles. Its extra rows:
 
 The height is always a whole number of tiles; the number across is the width
 rounded to whole tiles.
+
+### Your own tile and projector lists
+
+The built-in lists are small. To add more, put a folder for each list under
+`Local Libraries` in the VectorCraft data folder (on a Mac,
+`~/Library/Application Support/VectorCraft/Local Libraries/<your list>/`; on Windows,
+`%APPDATA%\VectorCraft\Local Libraries`; elsewhere `~/.local/share/VectorCraft/Local Libraries`)
+and put a `video.json` in it, in the same format as the built-in file: `tiles` with
+`manufacturer`, `model`, `pitch` (mm), `tile_w`, `tile_h` (mm), and optionally `weight` (kg)
+and `power` (W); `projectors` with `manufacturer`, `model`, `lumens`, `resolution`,
+`weight`, `throw_min` and `throw_max`. A `rigging.json` with `truss`, `hoists` and `decks`
+works the same way. Restart VectorCraft to pick up changes.
+
+- Your entries show a **local** tag in the Libraries tab and in the tile menu of the
+  LED wall tool.
+- When a maker and model are in the built-in list, the built-in entry is kept. If two
+  of your lists have the same one, the list with the later name (`... 2026` before
+  `... 2024`) is kept.
+- A drawing keeps its own copy of the numbers when you use an entry, so it opens the
+  same on a computer without your lists.
+- A file that is not valid, or bigger than 32 MB, is skipped, and the Libraries tab says
+  so. Single entries that are missing a required number are skipped too.
 
 ### Cut panels out of a wall
 
@@ -182,7 +209,7 @@ sources travel in MVR files (see [GDTF and MVR](gdtf-mvr.md)).
 
 ## Video Report and Video Signal Flow
 
-Choose **Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸ Video Report** (or
+Choose **Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Video Report** (or
 **Video Signal Flow**) to place a report table on the active layer. It updates as
 the drawing changes; see [Paperwork](paperwork.md) for editing and placing reports.
 

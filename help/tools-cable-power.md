@@ -10,7 +10,7 @@ Neither tool has a default key; give them one in the Workspace Editor (see [Work
 
 Places a power distributor or a dimmer rack. On the Tool bar, the first mode group picks **Power Distributor** or **Dimmer Rack** (`U` steps it), the second **Single-phase** or **Three-phase** (`I`). Click to place it. It is named on from the others: PD-A, PD-B… (DIM-A… for dimmer racks).
 
-No mode groups. Preferences:
+Preferences:
 
 | Field | Sets |
 |---|---|
@@ -18,7 +18,7 @@ No mode groups. Preferences:
 | Outputs (Dimmers for a rack) | How many circuits it has, 1–96 |
 | Each (racks) | Each dimmer's rating, 0.5–12 kW |
 
-The dialog also shows the name the next one gets and, for a rack, the dimmer it numbers from (after the highest rack's last). Put devices on it with **Spotlight ▸ Cable/Power Planning ▸ Assign Selected Devices to Distributor Circuits**.
+The dialog also shows the name the next one gets and, for a rack, the dimmer it numbers from (after the highest rack's last). Put devices on it with **Production ▸ Cable/Power Planning ▸ Assign Selected Devices to Distributor Circuits**.
 
 ## Cable
 
@@ -48,6 +48,41 @@ Preferences:
 - Cable: the cable kind (16 A power, 32 A power, 63 A three-phase, Multicore (6 circuits), DMX, Ethernet, Audio (XLR), Video (SDI); picking one by hand sets the mode to Auto), **Run Height**, **Slack** (%), and the label the next cable gets.
 - Cable Path: **Height**.
 - Cable Area: none.
+
+## Cable Ramp
+
+Lays a cable protector across a walkway. Click each corner of the run; double-click or press `Enter` at the end. In the mode bar and Object Info, set the number of **Channels**, the **Channel** width, the **Height**, the sloped **Edge** on each side, each **Piece**'s length and weight, and the **Colour**. The ramp is drawn as whole pieces along each straight run, with the channels shown in plan and a sloped body in 3D. At a bend of more than 5° a mitred corner piece joins the runs (see [Site objects](site-objects.md#cable-ramps)).
+
+The **Site Equipment** report counts the pieces and their weight, and Object Info (and the report) list the floor cables whose route crosses the ramp. All sizes and weights are generic planning values you replace with your supplier's. See [Site objects](site-objects.md#cable-ramps).
+
+## Cable Tray
+
+Lays an overhead or floor cable tray. The mode bar picks **Ladder**, **Basket** or **Trough**; click each corner of the run and double-click or press `Enter` at the end. Set the **Width**, side **Depth**, **Height above floor** (0 lies on the floor) and how often a **hanger** holds it. Overhead trays get hangers at each end and corner and at the spacing between; the 3D view shows the base, the side rails and a rod up from each hanger.
+
+In Object Info, **Make Cable Path Along Tray** adds a cable path on the tray's centre line (one undo step), so cables drawn with the Cable tool follow it. The path stays linked to the tray: move the tray, reshape its route or change its height and the path (and the cables on it) follow. **Unlink Cable Path** leaves the path where it is. A copy of a tray starts unlinked, and deleting the path also ends the link. The tray totals the cables that run along it (at its height or on a riser, with at least half their length within its width) and compares their weight and the tray's own with a **Rated kg/m** if you enter one. The Site Equipment report lists the sections, hangers and bends. Sizes, weights and the rating are generic planning values; hangers and the structure above need an engineer's sign-off.
+
+### Fittings: bends, tees and crosses
+
+To make a run **change height**, give it a point where the change happens (click one there as you draw, or use
+**Add Point**), select the tray and tick **Changes here** beside that point in Object Info, then type the height it
+runs at from there on. It takes a vertical **riser** with an inside and an outside bend: drawn in plan as the
+upright piece crossed corner to corner, labelled up or down with the change, and built in 3D. Where the point is
+also a turn, the riser stands just before the bend. The hangers move to either side of it, and the report counts
+**Inside riser bend** and **Outside riser bend**.
+
+To put a riser at an **end of the run**, tick **Add** beside **Riser at Start** or **Riser at End** in Object Info.
+If another tray is there, end to end or with this one stopping at its side, the riser goes to that tray's height.
+If the run stops over a distributor or rack, it goes to the top of the cabinet. Otherwise it goes down 1 m, and you
+type the height it should reach. **Level** gives the riser a second bend, so that it can join another tray.
+**Open end** stops the upright piece over what it feeds. When the other tray or rack changes height, press
+**Match Height**. Object Info and the Site Equipment report note a tray that stops above or below the tray it meets.
+
+A cable path made along the tray goes up and down its risers, and so do the cables that follow it. Their lengths
+include each climb, and their ends drop from the height the tray has there. In a drawing made with an earlier
+version, the path of a tray with risers was level. It takes the tray's heights with the first change you make to the
+drawing, and the cables on it may get longer.
+
+Where a tray turns, its two runs stop short and a mitred **bend** joins them (drawn with its mitre line, built in 3D with the base and rails). Where one tray's end meets the side of another at the same height and roughly square, the other tray gets a **tee** box and the branch stops at its edge; where two trays cross square, or two branches meet a third from opposite sides, the box is a **cross**. Trays at different heights pass over each other with no fitting, and a meeting that is not square gets no fitting (Object Info notes it). The Site Equipment report counts **Bend**, **Tee** and **Cross** fittings as their own rows. A tee or cross stands in place of part of a straight section, so the section count is not reduced for it.
 
 ## See also
 

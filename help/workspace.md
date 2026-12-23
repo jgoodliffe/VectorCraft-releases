@@ -16,7 +16,7 @@ From the top:
 5. In the middle, the **drawing area**, with rulers along its top and left, scroll bars
    along its right and bottom, and the navigation graphic in its bottom-left corner.
 6. Down the left, the **Basic** and **Tool Sets** palettes. Down the right, **Object
-   Info**, **Showcase** and **Navigation**. The **Resource Manager** waits as a tab on the
+   Info**, **Live Preview** and **Navigation**. The **Resource Manager** waits as a tab on the
    drawing's right edge, and **Attributes** as a tab at its bottom left. See
    [Palettes](palettes.md).
 7. The **status bar** along the bottom.
@@ -30,7 +30,7 @@ The menu bar includes **VectorCraft**, **File**, **Edit**, **View**,
   standard Hide and Services items, and Quit VectorCraft (⌘Q). Settings… opens
   **VectorCraft Preferences**, which **Tools ▸ Options ▸ VectorCraft Preferences…** also
   opens.
-- **Help** holds VectorCraft Help, Keyboard Shortcuts, Release Notes and
+- **Help** holds VectorCraft Manual, Keyboard Shortcuts, Release Notes and
   Acknowledgements.
 - Commands that can't run at the moment are greyed out. Commands that switch something
   on or off show a check mark when on.
@@ -158,7 +158,7 @@ Each open drawing has a tab above the drawing area.
 - Click the **×** on a tab, or click the tab with the middle mouse button, to close it.
 - Click **+** at the end of the row for a new, empty drawing, as **File ▸ New Tab**
   (⌥⌘N) does.
-- **Window ▸ Show Document Tabs** (also **View ▸ Show ▸ Show Document Tabs**) hides or
+- **View ▸ Show ▸ Show Document Tabs** (also **View ▸ Show ▸ Show Document Tabs**) hides or
   shows the row.
 - **Window ▸ Undock Current Document** opens the current drawing in a second VectorCraft
   window of its own and closes its tab here. The drawing must be saved with no changes

@@ -16,7 +16,7 @@ A saved view remembers where you are looking and what is showing, so you can get
 
    | Option | What it keeps |
    |---|---|
-   | Pan, zoom and view (Top/Plan or 3D) | The view centre and zoom, the plan rotation, and the 3D view with its projection and render mode. |
+   | Pan, zoom and view (Top/Plan or 3D) | The view centre and zoom, the plan rotation, and the 3D view with its projection and render mode. On a sheet this reads **Sheet LX-1, and the place on it**. |
    | Active layer | Which layer (or sheet) is active. |
    | Layer visibility | Each design layer shown or hidden, and which layers are drawn grey. |
    | Class visibility | Each class visible, invisible or gray. |
@@ -38,6 +38,15 @@ Saving under a name that is already used replaces that view (the dialog says so)
 Restoring changes only what the view saved. Layer, class and visualization changes are one
 undo step. Layers, classes and visualizations deleted since the view was saved are
 skipped.
+
+## A place on a sheet
+
+Save a view with a sheet on screen to keep that sheet, the part of it you are looking at and
+the zoom: the title block, a detail, a schedule. Restoring it goes to the sheet from anywhere,
+and the drawing behind keeps its own view. In the list it reads "Place on sheet LX-1".
+
+If the sheet has been deleted, the list says so. Restoring the view then changes nothing, and
+the slide show says so under the view's name.
 
 ## Manage views
 
@@ -74,8 +83,11 @@ ends the show. You need at least one saved view.
   views). The viewport takes that view's layers, classes (as the viewport's own class
   visibility), Data Visualization and 3D view, and the view's name as its title. See
   [Viewports](viewports.md).
+- **File ▸ Export ▸ Image (PNG, JPEG)…** ▸ **Saved views** writes a picture of each view you
+  tick. See [PDF and images](pdf-images.md).
 - **File ▸ Publish…** can send saved views: each becomes a PDF of the drawing as the view
-  shows it (or of its sheet, if the view's active layer is a sheet). See
+  shows it (or of its sheet, if the view's active layer is a sheet; a 3D view is fitted to
+  a page of the size you choose). See
   [Sheets and printing](sheets.md).
 
 ## Limits

@@ -11,7 +11,7 @@ Exchange files in `.vwx`, DWG, MVR and GDTF formats.
 [Release notes](https://github.com/jgoodliffe/VectorCraft-releases/releases) ·
 [Report a problem](https://github.com/jgoodliffe/VectorCraft-releases/issues)
 
-> **Status: 0.9.40, early and under heavy development.** A lot works, and a lot is still
+> **Status: 0.9.43, early and under heavy development.** A lot works, and a lot is still
 > rough or missing ([Known limits](#known-limits)). Keep copies of anything that matters.
 
 ## Install
@@ -42,8 +42,8 @@ layout together with your keyboard shortcuts.
 
 The Resource Browser shows everything in the file and in the libraries as thumbnails:
 symbols, hatches, gradients, line types, materials, text styles, wall styles and more.
-The built-in libraries have 2,426 lighting fixtures, 1,148 colour filters, 96 truss types,
-58 chain hoists, stage decks, 227 loudspeakers, 93 LED tiles and 59 projectors.
+The built-in libraries have 2,435 lighting fixtures, 1,148 colour filters, 103 truss types,
+74 chain hoists, stage decks, 227 loudspeakers, 93 LED tiles and 59 projectors.
 
 ![The Resource Browser](images/resource-browser.png)
 
@@ -98,11 +98,11 @@ and render mode.
 
 ![Perspective, shaded with edges, with the ground grid](images/view3d.png)
 
-In **Lit (Showcase)** mode every lighting device is a live spotlight with its colour,
+In **Lit (Live Preview)** mode every lighting device is a live spotlight with its colour,
 level, beam and gobo. Cues set levels, live DMX over sACN or Art-Net drives the rig
 from a console, and **DMX Recording** records the console and plays the show back.
 
-The **Visualiser** (**Spotlight ▸ Showcase ▸ Visualiser**) is a rehearsal room of its own:
+The **Visualiser** (**Production ▸ Live Preview ▸ Visualiser**) is a rehearsal room of its own:
 an audience camera with saved shots and shot paths, haze, gobos and exposure, up to 1,024
 lights, and a cue stack with fades, follows, camera moves and timecode triggers. It can chase
 MIDI or audio timecode, record DMX onto the stack as clips, put image sequences and live
@@ -110,7 +110,7 @@ video on screens, LED walls and projectors, and preview lasers in haze.
 
 ![The Visualiser, lit](images/visualiser-lit.png)
 
-![Lit (Showcase) mode](images/showcase.png)
+![Lit (Live Preview) mode](images/showcase.png)
 
 ![Dark appearance](images/dark.png)
 
@@ -168,7 +168,7 @@ page per sheet.
 
 - **[The guide](help/README.md)** covers installing, the workspace, drawing, lighting,
   the Visualiser and live DMX, sheets, 3D, file formats and shortcuts.
-- In the app: **Help ▸ VectorCraft Help** and **Help ▸ Keyboard Shortcuts**.
+- In the app: **Help ▸ VectorCraft Manual** and **Help ▸ Keyboard Shortcuts**.
 - Found a bug or missing something?
   [Open an issue](https://github.com/jgoodliffe/VectorCraft-releases/issues). It helps to
   say what you did, what you expected, and the version from **VectorCraft ▸ About**.
@@ -181,5 +181,8 @@ This repository holds the builds (on the
 guide, and `appcast.xml`, the feed the app reads to update itself.
 
 VectorCraft is an independent project. It is not affiliated with or endorsed by
-Vectorworks, Inc. "Vectorworks" and "Spotlight" are trademarks of their owners and are
-used here only to describe compatibility. No Vectorworks code or assets are used.
+Vectorworks, Inc.
+"Vectorworks", "Spotlight", "Braceworks", "Renderworks", "Vision" and "Showcase" are
+trademarks of Vectorworks, Inc. or its affiliates. "Capture", "Depence", "grandMA3",
+"Lightwright" and "Stream Deck" are trademarks of their respective owners. All are used here
+only to describe compatibility. VectorCraft is not affiliated with or endorsed by any of them. No Vectorworks code or assets are used.

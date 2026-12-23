@@ -19,7 +19,7 @@ with `.vwx` files is found. VectorCraft looks in:
 
 With more than one installation (two years, or the application's and your own
 libraries), a menu at the top picks one; the newest comes first. Your own libraries are
-listed as "Vectorworks <year> (User)".
+listed as "Vectorworks `<year>` (User)".
 
 ## What it lists
 

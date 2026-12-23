@@ -103,7 +103,7 @@ You can also drag a tag with the Selection tool. It keeps that offset when its o
 - Duplicate an object together with its tag and the copy gets its own tag. Duplicate a tag on its own and the copy still tags the original object.
 - Delete an object and its tags are deleted with it.
 
-New tags go in the class set for data tags in **File ▸ Document Settings ▸ Spotlight Preferences…** (Classes ▸ Data tags), whatever class is active.
+New tags go in the class set for data tags in **File ▸ Document Settings ▸ Production Preferences…** (Classes ▸ Data tags), whatever class is active.
 
 ## Share settings with a tag style
 

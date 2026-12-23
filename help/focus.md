@@ -37,8 +37,8 @@ drawing's focus points (or **None**).
 For several devices at once:
 
 1. Select the devices.
-2. Choose **Spotlight ▸ Lighting ▸ Focus Lighting Devices…** (⌥⇧⌘F), or right-click and
-   choose it. It needs at least one focus point in the drawing.
+2. Choose **Production ▸ Lighting ▸ Focus Lighting Devices…** (⌥⇧⌘F), or right-click and
+   choose it.
 3. Pick the **Focus point** and click **OK**.
 
 All the devices take that focus as one undo step. With auto-focus on (below),
@@ -54,7 +54,9 @@ them all on it. Each device then gets a focus point of its own.
 2. Type a prefix for the **New focus points** (they are numbered 1, 2, 3… after it).
 3. Click **OK**.
 
-Devices take their places in the fan in order across the rig, from left to right in plan.
+Devices take their places in the fan in the order listed under **Order**. It starts from
+left to right in plan; the arrows beside a device move it earlier or later. The order is
+kept while the dialog is open.
 
 | Fan type | Where the devices aim |
 |---|---|
@@ -66,13 +68,24 @@ Devices take their places in the fan in order across the rig, from left to right
 | Inverted Center | The middle devices at the edges, the outer ones at the centre. |
 | Fan out from Center | The middle devices at the centre, the outer ones at the edges. |
 
+### Home and Pick Focus
+
+Neither needs a focus point; both are one undo step for all the selected devices.
+
+- **Home** clears the devices' focus and returns Pan and Tilt to those of a newly placed
+  device (0° and 45°). Devices that auto-focus turned in plan keep their rotation.
+- **Pick Focus** closes the dialog and waits for a click. Set **at height** first: how far
+  above the floor to aim (the same height the Focus Point tool uses). Click in Top/Plan,
+  or in a 3D view on the floor or a deck. Each device's Pan and Tilt are set to aim there
+  and its Focus is cleared. **Esc** cancels.
+
 ## Focus along a path
 
 To light a line of people, a cyc edge or a curved set piece:
 
 1. Draw the path: a line, polyline, polygon, arc, rectangle, circle or other 2D shape.
 2. Select the devices and the path (only one path).
-3. Choose **Spotlight ▸ Lighting ▸ Focus Lighting Devices Along Path…** (also on the
+3. Choose **Production ▸ Lighting ▸ Focus Lighting Devices Along Path…** (also on the
    right-click menu).
 4. Choose the **Distribution**:
    - **Closest Point**: each device focuses on the point of the path nearest it.
@@ -101,49 +114,49 @@ Modify.
 
 A device with no focus uses its **Pan** and **Tilt** fields: pan turns from the device's
 front, tilt rises from straight down (0° straight down, 90° level; 45° by default).
-Object Info shows the **Throw Distance**: from the lens to the focus point, or along the
-pan and tilt to the floor (none when the device points level or up). See [Lighting devices](lighting-devices.md).
+Object Info shows the **Throw Distance** and what it was measured to: the focus, the
+floor, or a stage deck the beam meets first (none when the beam never lands). See
+[Lighting devices](lighting-devices.md).
 
 ## Auto-focus and focus lines
 
-- **Spotlight ▸ Lighting ▸ Turn Devices to Their Focus Points** (on in new drawings)
+- **Production ▸ Lighting ▸ Turn Devices to Their Focus Points** (on in new drawings)
   turns conventional devices in plan to face their focus point. They follow when the
   device, its position or the point moves. Moving lights keep their plan rotation, which
   shows how they are mounted. In 3D every device aims at its focus either way.
-- **Spotlight ▸ Lighting ▸ Show Focus Lines** (also **View ▸ Show ▸ Show Focus Lines**)
+- **View ▸ Show ▸ Show Focus Lines** (also in the **Production ▸ Lighting** menu)
   draws a dashed line from each device to its focus point. The lines belong to the focus
   point, so its class and layer show or hide them, and they print.
 - A device's own **Focus Line** tick in Object Info draws its line even while Show Focus
   Lines is off.
 
-Both settings are also in **Spotlight Preferences**.
+Both settings are also in **Production Preferences**.
 
 ![Focus lines from devices to their focus points](../images/focus-lines.png)
 
 ## Focus Chart
 
-Choose **Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸ Focus Chart**. It lists
+Choose **Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Focus Chart**. It lists
 devices by focus point with position, unit, channel, type, colour, gobo, purpose and the
-point's notes. See [Paperwork](paperwork.md).
+point's notes, then each unit's own **Focus Notes**, and adds a **Shutters** column once a
+unit on the chart has shutter cuts. See [Paperwork](paperwork.md).
 
 ## Bring focus back from a console or Vision
 
 - In the **Visualization** palette (**Window ▸ Palettes ▸ Visualization**), the
-  **Showcase** tab's **Read Back Focus & Look from DMX** writes live or recorded DMX
+  **Live Preview** tab's **Read Back Focus & Look from DMX** writes live or recorded DMX
   pan, tilt, level and colour back onto patched devices, as one undo step. Tick **Pan /
   Tilt**, **Level**, **Colour** and **Clear Focus** to choose what it writes. See
-  [Showcase](showcase.md).
-- **File ▸ Send to Vision** exports the drawing as MVR with its focus points. Focus
+  [Live Preview](showcase.md).
+- **File ▸ Send to Vectorworks Vision** exports the drawing as MVR with its focus points. Focus
   changed in a console or visualiser comes back through MVR-xchange or MVR import,
   matched by ID. See [GDTF and MVR](gdtf-mvr.md).
 
 ## Limits
 
-- The Focus Lighting Devices dialog has no reorderable device list and no Home or Pick
-  Focus buttons.
 - Focus Along Path works on a path you have drawn; there is no tool mode for drawing it.
 
 ## See also
 
 [Lighting design overview](lighting.md) · [Lighting devices](lighting-devices.md) ·
-[Lighting tools](tools-lighting.md) · [Showcase](showcase.md) · [Paperwork](paperwork.md)
+[Lighting tools](tools-lighting.md) · [Live Preview](showcase.md) · [Paperwork](paperwork.md)

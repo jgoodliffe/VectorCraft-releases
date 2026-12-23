@@ -15,7 +15,7 @@ field. While a text field has the keyboard, only New, Open, Save, Save As and Qu
 | `X` | Selection (`X` `X` deselects all) | `H` | Pan |
 | `⇧C` | Flyover | `1` | Text |
 | `2` | Line | `⌥2` | Double Line |
-| `3` | Arc | | |
+| `3` | Arc | `C` | Zoom |
 | `4` | Rectangle | `⌥4` | Rounded Rectangle |
 | `5` | Polyline | `⌥5` | Freehand |
 | `6` | Circle | `⌥6` | Oval |
@@ -24,12 +24,14 @@ field. While a text field has the keyboard, only New, Open, Save, Save As and Qu
 | `⌥⇧S` | Spiral | `0` | 2D Locus |
 | `⌥0` | Symbol Insertion | `9` | Wall |
 | `⌥⇧D` | Door | `⌥⇧W` | Window |
-| `⌥⇧J` | Laser | | |
+| `⌥⇧J` | Laser | `⌥⇧T` | LED Tape |
 | `=` | Mirror | `⌥=` | Rotate |
 | `L` | Split | `⌥L` | Connect/Combine |
 | `⌥⇧L` | Trim | `-` | Reshape |
 | `⇧-` | Offset | `⇧M` | Move by Points |
-| `N` | Dimension | `⇧N` | Angular Dimension |
+| `N` | Dimension | `.` | Angular Dimension |
+| `,` | Radial Dimension | `⌥⇧F` | Water Jet |
+| `⌥⇧G` | Flame Projector | `⌥⇧P` | Pyro |
 
 Other tools have no key by default; give them one in the Workspace Editor (below).
 
@@ -62,6 +64,7 @@ Other tools have no key by default; give them one in the Workspace Editor (below
 | `⇧⌘G` | Shaded |
 | `⌥⌘3` | Layer Options ▸ Active Only |
 | `⌥⌘4` | Layer Options ▸ Gray Others |
+| `⌥⌘6` | Layer Options ▸ Show Others |
 | `⌥⌘9` | Layer Options ▸ Show/Snap/Modify Others |
 | Arrow keys | Pan (how far is set in Preferences ▸ Interactive) |
 | `⌘↑` / `⌘↓` | Active layer up / down |
@@ -112,6 +115,10 @@ standard view's keypad key.
 | `⌘G` / `⌘U` | Group / Ungroup |
 | `⌘[` / `⌘]` | Edit Group or Edit Symbol / Exit Group or Exit Symbol |
 | `⌘M` | Move… |
+| `⌘=` | Align and Distribute… |
+| `⌘T` | Trim |
+| `⇧⌘T` | Text ▸ Format Text… |
+| `⇧⌘O` | Tools ▸ Organization… |
 | `⌘L` / `⇧⌘R` | Rotate Left 90° / Rotate Right 90° |
 | `⇧⌘H` / `⇧⌘V` | Flip Horizontal / Flip Vertical |
 | `⌥⇧⌘A` / `⌥⇧⌘C` / `⌥⇧⌘I` | Add / Clip / Intersect Surface |
@@ -127,7 +134,7 @@ standard view's keypad key.
 
 | Key | Does |
 |---|---|
-| `⌥⇧⌘N` | Spotlight Numbering… |
+| `⌥⇧⌘N` | Device Numbering… |
 | `⌥⇧⌘O` | Lighting ▸ Auto Number Positions |
 | `⌥⇧⌘F` | Lighting ▸ Focus Lighting Devices… |
 | `⌥⇧⌘R` | Lighting ▸ Replace Lighting Device… |
@@ -147,13 +154,14 @@ Workspace Editor.
 
 | Menu command | For |
 |---|---|
-| **Spotlight ▸ Showcase ▸ Visualiser** | [The Visualiser](visualiser.md) |
-| **Spotlight ▸ Showcase ▸ DMX Recording** | [Live DMX](live-dmx.md) |
-| **Spotlight ▸ Effects ▸ Add Laser** | [Lasers](lasers.md) |
-| **Spotlight ▸ Effects ▸ Import ILDA Show…** | [Lasers](lasers.md) |
-| **Spotlight ▸ MVR-xchange ▸ MVR-xchange…** | [Consoles](consoles.md) |
+| **Production ▸ Live Preview ▸ Visualiser** | [The Visualiser](visualiser.md) |
+| **Production ▸ Live Preview ▸ DMX Recording** | [Live DMX](live-dmx.md) |
+| **Production ▸ Effects ▸ Add Laser** | [Lasers](lasers.md) |
+| **Production ▸ Effects ▸ Import ILDA Show…** | [Lasers](lasers.md) |
+| **Production ▸ MVR-xchange ▸ MVR-xchange…** | [Consoles](consoles.md) |
 | **File ▸ Import ▸ Console Patch (ASCII / Eos / grandMA)…** | [Consoles](consoles.md) |
-| **File ▸ Export ▸ Scenery DMX (CSV)…** | [Showcase](showcase.md) |
+| **File ▸ Import ▸ Scenery DMX (CSV)…** | [Live Preview](showcase.md) |
+| **File ▸ Export ▸ Scenery DMX (CSV)…** | [Live Preview](showcase.md) |
 | **File ▸ Open Wash Rehearsal**, **Open 36-Head Rehearsal**, **Open GDTF Rehearsal**, **Open Twin-Lens Rehearsal**, **Open DMX Scenery** | Sample rehearsals ([Visualiser](visualiser.md#try-a-sample-rehearsal)) |
 
 ## Text

@@ -60,7 +60,7 @@ the next text.
 | **Text ▸ Alignment ▸** | Left, Center, Right |
 | **Text ▸ Spacing ▸** | Single, 1½ Spacing, Double |
 | **Text ▸ Capitalization ▸** | UPPERCASE, lowercase, Title Case, Sentence case |
-| **Text ▸ Format Text…** | Font, size, style, alignment and line spacing in one dialog |
+| **Text ▸ Format Text…** (⇧⌘T) | Font, size, style, alignment and line spacing in one dialog |
 | **Text ▸ Check Spelling…** | Checks the spelling of the selected text, or all text |
 | **Text ▸ Find-Replace Text…** | Finds text across the drawing and replaces it |
 | **Text ▸ Convert Text to Polylines** | Turns the selected text into filled letter outlines |

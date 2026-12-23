@@ -46,6 +46,9 @@ see [Getting started](getting-started.md).
 with the file types it opens, imports and exports. Its buttons:
 
 - **Acknowledgements**: the open-source parts and data VectorCraft uses.
+- **Licence**: the GNU Affero General Public License, version 3, with VectorCraft's extra
+  permissions.
+- **Terms**: the [Licence and terms](terms.md) page of this manual.
 - **Release Notes**: opens the releases page in your browser.
 - **Check for Updates…**: the same as the menu command below.
 - **Copy Version**: copies a one-line version and system description. Paste it into a

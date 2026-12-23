@@ -22,13 +22,13 @@ for overlaps with everything else.
 
 ## Open the DMX Patch window
 
-Choose **Spotlight ▸ Lighting ▸ DMX Patch…**.
+Choose **Production ▸ Lighting ▸ DMX Patch…**.
 
 ![The DMX Patch window](../images/dmx-patch-window.png)
 
 At the top:
 
-- **Show**: **All devices**, **<Unpatched>**, or one universe.
+- **Show**: **All devices**, `<Unpatched>`, or one universe.
 - **System** appears when the universes table names systems. It filters the source rows.
   With **All systems**, enter physical outputs in **U.Address**. After choosing a system,
   enter its local numbers in **Local U.Address**. The picker shows the corresponding output.
@@ -116,7 +116,7 @@ accessory moves only its own block.
 
 ## Name your universes
 
-**Spotlight ▸ Spotlight Settings ▸ Spotlight Preferences…** keeps a **Universes** table:
+**File ▸ Document Settings ▸ Production Preferences…** keeps a **Universes** table:
 
 | Column | What it is |
 |---|---|
@@ -155,13 +155,13 @@ still use **All systems** to patch either physical output.
 
 ## Number addresses in order
 
-**Spotlight ▸ Spotlight Numbering…** can number the DMX Address field: each device steps
+**Production ▸ Device Numbering…** can number the DMX Address field: each device steps
 on by its footprint, and with **Universe: Set, from** ticked it rolls into the next
 universe with room, in numeric order. See [Numbering](numbering.md).
 
 ## Check the patch
 
-**Spotlight ▸ Lighting Reports ▸ Instrument Summary & Patch Check…** lists up to
+**Production ▸ Lighting Reports ▸ Instrument Summary & Patch Check…** lists up to
 100 overlapping pairs and counts unpatched devices. Click **Select** to locate a
 pair. For larger lists, use **Next Conflict** in DMX Patch to reach the rest.
 
@@ -175,8 +175,8 @@ From **File ▸ Export**:
 - **MVR…**, which carries each device's patch (and its cells' second addresses) to
   consoles and visualisers.
 
-See [Paperwork](paperwork.md) and [GDTF and MVR](gdtf-mvr.md). In Lit (Showcase) views,
-patched devices can follow a console over sACN or Art-Net: see [Showcase](showcase.md).
+See [Paperwork](paperwork.md) and [GDTF and MVR](gdtf-mvr.md). In Lit (Live Preview) views,
+patched devices can follow a console over sACN or Art-Net: see [Live Preview](showcase.md).
 
 ## Limits
 

@@ -27,7 +27,7 @@ VectorCraft's own settings. A line along the foot says what the pane is for.
 | **View Bar ▸ Mode** | Regular, Auto-hide or Compact |
 | **Show group labels** | The small label under each View bar group (not in Compact) |
 | **Show rulers** / **Show scroll bars** | Along the drawing's edges |
-| **Show document tabs** | The row of tabs over the drawing (also **Window ▸ Show Document Tabs**) |
+| **Show document tabs** | The row of tabs over the drawing (also **View ▸ Show ▸ Show Document Tabs**) |
 | **Black background** | Plan and sheets on black: black lines and text show white, white fills black. Printing and export are unchanged |
 | **Show the view cube in 3D views** | |
 | **Control Sizes** | Small, Medium or Large controls and text throughout the window |
@@ -131,6 +131,12 @@ What **Tools ▸ Quick Search…** looks through:
 **Your name in projects**: shown beside the layers you check out of a shared project.
 Empty means the computer's login name. See [Project Sharing](project-sharing.md).
 
+### Remote Control
+
+**Allow a button controller to drive VectorCraft** (off by default) and its **Port** (9760 by
+default, on 127.0.0.1 only). **Command list…** shows every command. See
+[Stream Deck and button controllers](stream-deck.md).
+
 ## Document Settings
 
 ![Document Preferences](../images/preferences-document.png)
@@ -159,9 +165,9 @@ them on the drawing.
 | **Dual dimensions** | Off, or a second unit shown beside the first |
 | **Save standard** | Type a name and click **Save** to keep the current settings as a standard of your own. Delete one with **×** beside its name |
 
-### Spotlight Preferences…
+### Production Preferences…
 
-Also on **Spotlight ▸ Spotlight Settings ▸ Spotlight Preferences…**. It sets the classes
+Also on **File ▸ Document Settings ▸ Production Preferences…**. It sets the classes
 new lighting objects go in, whether hanging positions number their units, the label
 legend new devices show, whether devices are filled with their colour, how devices follow
 their focus points (turn to them, show focus lines), and the table of DMX universes. See

@@ -55,7 +55,7 @@ Select a speaker to see and change it in the **Object Info** palette.
 | Hung From | A hoist or rigging point it is flown from, or Not flown |
 | Delayed From | The main speaker it is timed to, or Not delayed |
 | X, Y | Position in plan |
-| Bottom / Trim (Top) | Height of the bottom of the box, or the top of a line array |
+| Bottom (a single box) or Trim (Top) (a line array) | Height of the bottom of the box, or the top of a line array |
 | Rotation, Tilt | Aim in plan, and up (+) or down (−) |
 | Boxes, Splay, Box Angles | Line arrays only; see below |
 | Box Width, Box Depth, Box Height | Size of one box |
@@ -181,7 +181,7 @@ listeners' ear height and colours each cell.
 2. In **Corner to Corner** mode click opposite corners. In **Create Polygon**
    mode click successive corners and return to the first one to close the outline.
 3. To start from a seating layout, stage deck, extrusion, closed outline or
-   3D polygon, select it and choose **Spotlight ▸ Event ▸ Create Listening
+   3D polygon, select it and choose **Production ▸ Event ▸ Create Listening
    Plane from Object**. Each new plane is independent of its source. A seating
    layout uses its clipping boundary or the convex hull around the seats.
 4. In Object Info, choose a **Surface Vertex** and adjust its X, Y and

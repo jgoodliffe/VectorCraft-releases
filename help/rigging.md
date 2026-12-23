@@ -31,7 +31,7 @@ When you pick a truss from the library, its straight section lengths are saved i
 
 Where the manufacturer lists individual section weights, the inventory shows them by model. For partially documented models, the library marks each missing mass as **mass unknown**. Those lengths still count as stock. The planning weight combines the known masses with a per-metre estimate for unweighed sections and any custom remainder. A manually entered weight per metre takes precedence. For Litec Pre-Rig Classic, choose **PR60TV** for vertical aluminium forks or **PR60TN** for rotating steel forks. Their section weights exclude the dolly.
 
-A curved truss shows its **Radius** and **Arc** (the sweep, and how many arc sections it takes) in Object Info. Stock radii run from 1 m to 10 m (1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5 and 10 m), and arc sections come in 90°, 60°, 45°, 30°, 22.5° and 15°. When the radius isn't a stock one, a **Use …** button next to it sets the nearest stock radius.
+A curved truss shows its **Radius** and **Arc** (the sweep, and how many arc sections it takes) in Object Info. Stock radii run from 1 m to 10 m (1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5 and 10 m), and arc sections come in 90°, 60°, 45°, 30°, 22.5° and 15°. When the radius isn't a stock one, a **Use …** button next to it sets the nearest stock radius. The **Curved Truss** tool lays a whole arc or circle of such runs at once (see [Rigging tools](tools-rigging.md#curved-truss)).
 
 You can also bow or corner a run after drawing it. Change **Bow** in Object Info, or click **Corners ▸ Add** and drag the new corner's handle. Each piece of a cornered run has its own **Bow, piece N**.
 
@@ -64,6 +64,10 @@ A truss's Object Info has:
 
 The parts list counts one connector set per chord at every joint. A box truss has 4 chords, a triangle 3 and a ladder 2. A joint is section to section, truss to block, or truss to truss. For conical couplers, each set is a coupler, two pins and two safety clips. Bolted plates count four M12 bolts, four nyloc nuts and eight washers per joint.
 
+## Truss grids
+
+The **Truss Grid** tool lays main and cross trusses with their hoists in one go: a "mother grid" (see [Rigging tools](tools-rigging.md#truss-grid)).
+
 ## Hang a truss from hoists
 
 1. Choose the **Hoist** tool.
@@ -71,16 +75,33 @@ The parts list counts one connector set per chord at every joint. A box truss ha
 3. In the tool preferences, set **Rated load (kg)** and **Rigging point** (the height of the steel the hoist hangs from; 0 leaves it unset). In Distributed mode, also set **Hoists to insert** (2–100).
 4. **Single:** click on a pipe or truss. **Distributed:** click where the first hoist goes and where the last one goes. The rest are spaced evenly between, in one undo step.
 
-A hoist snaps onto the nearest pipe or truss and moves with it. Hoists are named H1, H2… To hang hoists again after moving things, select them and choose **Spotlight ▸ Lighting ▸ Attach Selected Devices and Hoists to Positions**.
+A hoist snaps onto the nearest pipe or truss and moves with it. Hoists are named H1, H2… To hang hoists again after moving things, select them and choose **Production ▸ Lighting ▸ Attach Selected Devices and Hoists to Positions**.
 
-To place a maker's hoist, use one from **Resource Manager ▸ Libraries ▸ Hoists**. Its rated load, model and weights come with it.
+To place a maker's hoist, use one from **Resource Manager ▸ Libraries ▸ Hoists**. Its rated load, model and weights come with it, and it is drawn as that model (see [How a hoist is drawn](#how-a-hoist-is-drawn)).
+
+### How a hoist is drawn
+
+**Symbol** in Object Info sets what stands for a hoist:
+
+- **Circle and Cross:** the same mark for every hoist, at the same printed size, with a plain box in 3D.
+- **Its Model:** the hoist's own body at its real size, with its motor housing, chain bag, hooks and load chain. Plan, elevations and 3D show the same body.
+- **A symbol from the file:** drawn in plan in place of either.
+
+A body drawn by its model lies along the pipe or truss it carries. In plan, a circle with a cross marks the chain of a **Climbing** hoist and a solid dot marks a **Fixed** one. In 3D the body sits on the load or hangs under the steel to match, and the hooks are at **Trim** and at the rigging point. The chain bag of a climbing hoist hangs clear of the truss. Set **Body Angle** to 180 to put the bag on the other side.
+
+Hoists you place from the library are drawn by their model. To change that, set **Drawn as** in the Tool bar before you place them. Hoists already in a drawing keep the circle until you change them: select any number of hoists and pick **Its Model** under **Symbol**, and all of them change in one undo step.
+
+Under **Body Size**, *maker's figures* means that the length, width and height are all from the maker's published sheet. *Partly estimated* means that one or two of them are, and *estimated* means that the size is typical of a hoist of that weight or rating. The shape of the housing, the bag, the hooks and the chain are general forms. Measure the real hoist where clearance matters.
+
+In 3D the housing is dark unless you give the hoist a fill, a material or a Data Visualization colour of its own. How a hoist is drawn makes no difference to loads, reports, or the hoist data and 3D body sent in MVR and IFC files.
 
 ### Hoist Object Info
 
 | Field | What it does |
 |---|---|
 | Hoist ID, Hoist Name, Function | The rigger's ID (M12), its name, and what it does (Main, Spare…). |
-| Symbol | **Built-in** (a circle with a cross), or any symbol in the file drawn in its place. |
+| Symbol | **Circle and Cross**, **Its Model** (its own body at its real size), or any symbol in the file drawn in its place. See [How a hoist is drawn](#how-a-hoist-is-drawn). |
+| Body Size, Hangs By, Body Angle | Shown with **Its Model**: the size of the body and where the figures come from, whether a **Hook** or a **Shackle** is on the body, and how far the body is turned. |
 | Model | Make and model. |
 | Rated Load (kg) | The working load limit that the reports check against. |
 | Hoist Weight (kg), Chain Weight (kg/m) | Its own dead load. **Total Weight** shows the hoist plus its chain. |
@@ -95,7 +116,11 @@ To place a maker's hoist, use one from **Resource Manager ▸ Libraries ▸ Hois
 | Load | Its share of the load, and the percentage of its rating. |
 | Bridle | None, Two-Leg or Three-Leg: see [Bridles](#bridles). |
 
-Chain Out uses the model’s **Headroom**. When the value is missing, VectorCraft shows that it is using an 880 mm estimate. Confirm the installed model’s actual headroom, lift and weight. Krewmate TEM and TSEM presets use net weight for an 18 m lift. For TNER, choose the 10 ft or 60 ft version in the library to load its matching net weight. Changing the lift flags that weight for review in Object Info and the Hoist Report. For TNER020S, check the speed on the installed hoist. The preset uses the manual’s 16 ft/min because the manufacturer’s metric and imperial speed tables disagree.
+Chain Out uses the model’s **Headroom**, the closed distance between its hooks. When the value is missing, VectorCraft shows that it is using an 880 mm estimate. The Columbus McKinnon Lodestar D8+ models F, J, JJ, L, LL, R and RR and the Kito Crosby Krewmate models carry their maker’s figure; for any other, type it from the maker’s sheet.
+
+**Highest Trim** is the trim at which the hoist has taken up all its chain under its point. It is marked **(est.)** when the headroom is assumed, and **wanted trim is higher** appears when the position is set above it. The Rigging Report and the Hoist Report give the same figure. It is a planning estimate: have loads and heights checked by a qualified rigger.
+
+Confirm the installed model’s actual headroom, lift and weight. Krewmate TEM and TSEM presets use net weight for an 18 m lift. For TNER, choose the 10 ft or 60 ft version in the library to load its matching net weight. Changing the lift flags that weight for review in Object Info and the Hoist Report. For TNER020S, check the speed on the installed hoist. The preset uses the manual’s 16 ft/min because the manufacturer’s metric and imperial speed tables disagree.
 
 ![Hoists hanging the electrics and the FOH truss, with their chains running up, in a shaded 3D view](../images/rigging-3d.png)
 
@@ -128,11 +153,28 @@ A hoist, or a rigging point carrying a dead-hang, can hang from a two- or three-
 2. Set **Apex Below Steel**: how far the point where the legs meet hangs below the steel.
 3. Set each leg's anchor on the steel (**Leg 1 X / Y**, and so on).
 
-Under each leg, Object Info shows its length, its angle off vertical and the pull in it. A leg more than 60° off vertical, or one with a negative pull (the hoist is outside the bridle), is marked ⚠. Bridles are drawn dashed in plan.
+Under each leg, Object Info shows its length, its angle off vertical and the pull in it. A hoist's legs hold the hoist and its chain as well as its load. A leg more than 60° off vertical, or one with a negative pull (the hoist is outside the bridle), is marked ⚠. Bridles are drawn dashed in plan.
 
-**Spotlight ▸ Rigging/Braceworks ▸ Manage Bridle Parts…** lists every bridle leg in the drawing. For each leg it shows the length, angle and tension, and the steels and shackles it takes. Steels are counted from stock lengths of 10, 5, 3, 2, 1 and 0.5 m, with one more shackle than steels. At the bottom, click a hoist's name to give it a two-leg bridle (3 m wide, apex 1.5 m down), or click it again to take the bridle off.
+**Production ▸ Rigging ▸ Manage Bridle Parts…** lists every bridle leg in the drawing. For each leg it shows the length, angle and tension, and the steels and shackles it takes. Steels are counted from stock lengths of 10, 5, 3, 2, 1 and 0.5 m, with one more shackle than steels. At the bottom, click a hoist's name to give it a two-leg bridle (3 m wide, apex 1.5 m down), or click it again to take the bridle off.
 
 ![Manage Bridle Parts, before any hoist has a bridle](../images/rigging-bridles.png)
+
+## Rigging origins
+
+A rigger marks hoist points on the floor from a known spot. Place one with the **Rigging Origin** tool: usually where the centre line crosses the setting line. Hoists and rigging points are then measured from it, along its own two axes:
+
+- **SL** (stage left) or **SR** across, and **US** (upstage) or **DS** up and down. **CL** means on the origin's centre line, **0** level with it.
+- At **Rotation** 0, stage left is +X (right of the plan) and upstage is +Y (up the plan). In a venue without a stage, read them as the origin's right-hand and far axes.
+
+A drawing can hold several origins. Each hoist and rigging point uses the **nearest** one, or the one chosen under **Origin** in its Object Info (a chosen origin wins, however far; if it is deleted, the nearest is used again). Object Info shows the offsets under **From Origin**, and moving or turning an origin updates them all.
+
+The offsets appear:
+
+- beside each hoist and rigging point in plan and on paper (untick **Plan Labels** on the origin to hide them);
+- in the **Hoist Report**, as **Origin**, **Left / Right** and **Up / Down stage**;
+- in **Export Point Offsets CSV…** in the Rigging Report, which also lists rigging points and bridle anchors, with signed millimetres.
+
+Offsets are measured in plan only, to the hoist's or point's position (a bridled hoist's apex); heights stay in Low Hook Height and Trim. This is not the **User Origin** (Tools ▸ Set User Origin…), which only moves where the rulers and coordinate readouts count from.
 
 ## Add loads
 
@@ -140,15 +182,55 @@ Loads besides lighting devices (banners, cable picks, set pieces) go on a pipe o
 
 - **Insert Load** tool: set **Weight (kg)** and **Spread over** in the tool preferences (0 makes a point load), then click on a pipe or truss where the load goes. It is named Load 1, Load 2…
 - **Object Info ▸ Loads** on a position lists its loads. Each has a name, **at** (where it starts along the run), **over** (how far it spreads) and a weight. Click **Add Load** to add one, or **✕** to remove one.
-- **Spotlight ▸ Rigging/Braceworks ▸ Add Point Load at Selection…** and **Add Distributed Load at Selection…**: see the menu below.
+- **Production ▸ Rigging ▸ Add Point Load at Selection…** and **Add Distributed Load at Selection…**: see the menu below.
 
 Loads are drawn in plan with their name and weight. They count in the hoist loads, the Load Overview and the position's **Total Weight**.
 
 Soft goods, flown video screens and loudspeakers hung from hoists also load the rig. See [Soft goods](soft-goods.md), [Video](video.md) and [Loudspeakers](loudspeakers.md).
 
+## Rigging accessories
+
+Shackles, spansets, steels, bridle sets, counterweights and ballast can be added with the **Rigging Accessory** tool (see [Rigging tools](tools-rigging.md#rigging-accessory)) or, for a hoist, in **Object Info ▸ Rigging Accessories** (count and mass each, **Remove**). Their masses are planning estimates until you enter the real ones:
+
+| Kind | Typical mass each (estimate) |
+|---|---|
+| Shackle | 0.6 kg |
+| Spanset | 0.8 kg |
+| Steel | 2.5 kg |
+| Bridle | 6 kg |
+| Counterweight | 25 kg |
+| Ballast | 50 kg |
+
+On a hoist the mass is dead load on the rigging point above it, so it shows in the point's load and the hoist's dead load but not in the hoist's own load. On a pipe or truss it is a load on the run (a **Load** in Object Info, named like "4 × Counterweight") and counts in the hoist loads, the Load Overview and the position's total weight. They are listed in the **Truss inventory** (quantity, kind, mass in all and where) and in the **Hoist Report**'s Rigging accessories column. Planning aids only: have the rig checked by a qualified rigger.
+
+## Loads on the plan
+
+Choose **Production ▸ Rigging Reports ▸ Show Loads in Plan**, or tick **Show loads in plan** in the Rigging Report. Every hoist, dead-hang and rigging point then carries its load in kg, and each leg of a bridle its pull. The figures are the Rigging Report's Static ones, worked out by the same calculation, so the two always agree.
+
+The mark and the words tell the states apart without relying on colour:
+
+- a down arrow: a load within its rating;
+- an up arrow and **uplift**: the support is being pulled upwards;
+- a triangle with **!** and **OVER**: more than the rating;
+- a ringed **?** and **no rating**: no rating entered.
+
+A support that carries load [passed from another run](#trusses-that-rest-or-hang-on-one-another) says how much and from where on a second line. **load not worked out** and a ringed **?** mark a support that has no figure.
+
+**est.** marks a rigging point's or bridle leg's figure that includes a hoist and chain whose weight the Hoist Report also marks estimated. The figures sit just past the edge of the pipe or truss: a hoist's to the right, a rigging point's to the left, starting with its name. The pull of a bridle leg is beside its anchor. The labels print, and follow the layer and class of their hoist or point. The lowest support of each layer also says that the loads are a planning estimate to be checked by a qualified rigger. The load labels cannot be dragged by themselves. The setting is saved with the drawing.
+
+## Where labels go
+
+The names of hanging positions and loads, Position Summaries, hoist and rigging point labels, the loads on the plan and the rigging offsets are placed so that they keep off one another, off symbols and off truss. A label with room where it belongs stays there. One without moves beside, above or below what it labels, and the arrow or mark of a load on the plan moves with its figure. Where there is no room at all it takes the least covered place with a white backing behind the text (black on a black background).
+
+The name, load and offsets of a hoist or rigging point never move nearer to another hoist or point than to their own. A label that ends up well away from what it labels has a thin line back to it, and so does the name of a load or position that ends up beside another one.
+
+The places are the same on screen, in print and in exports. A change moves only the labels near it, and something new gives way to the labels already there. A viewport places its labels among the layers and classes it shows, so they can sit differently from those on the design layer. A Position Summary you have dragged stays where you put it.
+
+Walls, dimension lines and other drafting do not move a label, but one that has to move keeps off them where it can. Device labels from a label legend are not moved: the other labels keep off them. To move one, see [Label legends](label-legends.md).
+
 ## Rigging Report
 
-Choose **Spotlight ▸ Rigging/Braceworks Reports ▸ Rigging Report…**. The window opens with a reminder that it is a planning estimate.
+Choose **Production ▸ Rigging Reports ▸ Rigging Report…**. The window opens with a reminder that it is a planning estimate.
 
 ![The Rigging Report: each hoist's load, rating, use, trim and chain](../images/rigging-report.png)
 
@@ -157,13 +239,45 @@ Choose **Spotlight ▸ Rigging/Braceworks Reports ▸ Rigging Report…**. The w
 - hoists over their rated load;
 - hoists that can't fit between their rigging point and their position;
 - hoists not on a position;
-- positions carrying weight with no hoist.
+- positions carrying weight with no hoist;
+- **uplift**: a hoist that would have to hold the run down, which a chain cannot do. The run would lift or tip there. Move a hoist or the load until it is gone.
 
 **Total suspended weight** is shown underneath.
 
-How the load is worked out: each flown position is treated as one continuous beam over its hoists and dead-hang points. A middle hoist on a run with three or more hoists takes its larger share, and overhangs past the end hoists hang on the end hoists. The load includes the position's own weight per metre, its devices and their accessories, flown screens, soft goods and inserted loads.
+How the load is worked out: each flown position is treated as one continuous beam over its hoists and dead-hang points. A curved or cornered one is then balanced on its real shape (see [below](#curved-and-cornered-runs)). A middle hoist on a run with three or more hoists takes its larger share, and what hangs past an end hoist levers on it: that hoist takes more than the overhang's weight, and the next one along is relieved. For example, 100 kg hung 2 m past the second of two hoists 4 m apart puts 150 kg on that hoist and pulls the first one up by 50 kg. Hoists at one spot share its load equally. The load includes the position's own weight per metre, its devices and their accessories, flown screens, soft goods and inserted loads.
 
 **Rigging points** lists each point's kind, load, rating, use, and end reactions or load centre.
+
+### Curved and cornered runs
+
+A bent run can tip sideways as well as along its length, so its loads must balance on its real shape in plan. On three hoists or dead-hangs that are not in one line there is only one answer. On more, VectorCraft starts from the loads of a straight run of the same length and changes them as little as it can until the real shape balances. How stiff the truss is matters there too, and that is not known, so expect the shares to be out by a few percent of the run's weight, and up to about 9% on sharp corners.
+
+If the run would tip, a warning in the Rigging Report says so. That happens where its centre of gravity is to one side of a line of hoists, as on most curved trusses with two, or outside the area they enclose. It cannot hang level, so the loads given are those of a straight run of the same length, and the placed Hoist Report marks them **Would tip** under **Load caution**. Add a hoist, or move one, until the warning goes.
+
+Drawings made in earlier versions show different loads on curved and cornered runs, higher on some hoists and lower on others. They used to be those of a straight run.
+
+## Trusses that rest or hang on one another
+
+A pipe or truss can rest on others or hang from them, and its load then reaches their hoists. You say which: VectorCraft never joins two runs just because they cross, since they may be at different heights with nothing between them.
+
+**Link them** in either of two places:
+
+- In **Object Info** of the upper or hung run, **Rests or Hangs On** lists the pipes and trusses it crosses in plan, each with how far above or below it is. Tick the ones that hold it.
+- In the **Rigging Report**, **Load passed between runs** lists crossings at about the same height, or one on top of the other, that are not linked. **Link** makes the higher one rest on the lower one. **Link All Higher to Lower** does them all in one undo step. Two runs at the same height are only listed, because either could be holding the other: tick one in Object Info.
+
+A run meets another where their centrelines cross in plan, or where one ends against the other's side. A drop pipe or tower standing upright meets a run it stands under or on. Runs lying alongside one another have no one meeting place and are not worked out.
+
+**How it is worked out.** Each crossing is a rigid support for the run above or hung, like a hoist, and a point load on the run that holds it. The point load includes that run's own weight, devices, drops and inserted loads. Chains add up: A on B on C. Crossings, hoists and dead-hangs on one run share its load as one continuous beam. A run that stands on the floor takes what is put on it. Connections, deflection of the carrying run and the strength of the joint are not checked. These are planning estimates: have the rig checked by a qualified rigger.
+
+**Where it shows.** The hoist table gains **Passed in** (the part of the load that came from other runs, and which), the report lists each load passed with where it lands, and Object Info shows **Carries**, **Passes On** and, on a hoist or point, **Passed In**. [Loads on the plan](#loads-on-the-plan) add a line such as "incl. 63.3 kg from X1". The Hoist Report gains a **Passed load** column, the load cases factor the passed load and solve linked runs together with each hoist gone, and truss span checks include the point loads.
+
+**When there is no number.** The report says why in words, and gives no load for any support of the runs linked together, because a partial figure would be too low:
+
+- a run held at one place only, or with its weight outside its two supports, would tip;
+- a run would lift off the one it rests on;
+- a run has nothing holding it;
+- runs rest on one another in a loop;
+- linked runs no longer cross, or one stands on the floor.
 
 ### Check truss spans
 
@@ -175,11 +289,41 @@ A truss that came from a library model with a maker's load table is checked span
 
 The check includes the truss's own weight, which is on the safe side. A truss's **Load Check** row in Object Info shows the result, or **No load table** if there isn't one, or **Hang it on hoists to check it**.
 
+### Load cases
+
+The figures above are the **Static** case: every weight as it is, everything in place. Add your own cases to see what else the rig might have to take. Choose **Edit Load Cases…** at the top of the report. Cases are saved with the drawing, and a drawing can hold 12. Every add, rename, copy, delete or factor change is one undo step.
+
+| Setting | What it multiplies or does |
+|---|---|
+| **Dead ×** | The positions' own weight, the hoists with their chains and accessories, and the rigging points' own weight. |
+| **Load ×** | Everything hung: devices, screens, soft goods, loudspeakers and inserted loads. |
+| **Moving ×** | Everything on a position with at least one hoist, and every hoist: an allowance for starting and stopping. A position on dead-hangs alone does not move. At least 1. |
+| **One support lost** | Takes each hoist and dead-hang of a position away in turn and solves what is left of that run again, and each leg of each bridle. The rig with everything in place is compared too. |
+
+**Every factor you set is your own estimate.** A new case starts with every factor at 1. VectorCraft takes no factor from a standard and checks compliance with none. These are planning figures: a qualified person must verify the rig.
+
+Once a case exists, the report gains **Worst** and **Worst case** columns for hoists, rigging points and truss spans. They compare Static and every case, and name the hoist whose loss gives the figure ("Support lost · H2 lost"). Choose a case under **Load case** to see its own loads. Beam end reactions, load centres and span deflections are shown for Static only.
+
+What the report says when there is no number to give:
+
+- **Cannot stand on what is left.** Fewer than two places would hold the run (all of them on a one-hoist run, and either hoist of a two-hoist run). With two places left, it also says this when the run's weight lies outside them, because a chain or steel drop cannot hold a run down.
+- **Not worked out.** A corner block or junction piece is not one run, so losing a support under it is not solved while others remain. Losing a hoist that carries a loudspeaker array hung straight from it is not worked out either.
+- **Uplift.** A support that would have to hold the run down is shown as uplift, not as zero. A chain cannot do that, so the other figures assume that support still holds.
+- **Unavailable** or "no rating" on a truss span: the maker's table does not cover it, for example where losing a hoist leaves a span longer than the table or an overhang.
+
+With a support gone, a straight run is worked out in the same way as the Static figures. Raked runs are solved like level ones, without any sideways effect.
+
+**A curved or cornered run** is balanced again on its [real shape](#curved-and-cornered-runs) with what is left. Where it would tip, no load is given for that loss.
+
+**If a bridle leg is lost.** What hangs on the bridle cannot stay where it was. With one leg left it swings to hang straight under that anchor. With two left (a three-leg bridle) it swings into the upright plane through their anchors, or under the nearer one. The table gives, for each leg lost, how far it swings sideways, how much lower it hangs, and the full pull on each anchor left once it is at rest. The pull uses what the hoist or point holds with the run level, including the hoist and its chain. The run does not stay level, so the change to the other supports is not worked out, and neither is the shock of the fall: no dynamic factor is known beyond your own **Moving ×**. A bridle with no drop set has no answer.
+
+**Export Load Cases CSV…** saves every case side by side. The placed **Hoist Report** gains **Worst load (kg)**, **Worst case** and **Case warnings** columns.
+
 ### Truss inventory and hire prices
 
 The lower part of the Rigging Report is the **Truss parts list**. It shows how many of each section, arc section, junction block and tower plate you need, and the total truss length. Custom lengths are marked as not stock. Below it, **Connecting hardware** lists the couplers, pins and clips (or bolts) for each size and connector system.
 
-- **Place on Layer** puts the Truss Inventory on the active layer as a live table. It is also in **Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸ Truss Inventory**.
+- **Place on Layer** puts the Truss Inventory on the active layer as a live table. It is also in **Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Truss Inventory**.
 - **Export CSV…** saves it as a CSV file.
 
 Open **Hire prices** to price the hire:
@@ -207,22 +351,22 @@ The Rigging Report's **Fly-System Linesets** section lists each lineset's distan
 
 ## Hoist Report
 
-**Spotlight ▸ Rigging/Braceworks Reports ▸ Hoist Report** places a live table on the active layer. Its columns are Hoist ID, Name, Function, Position, Model, Capacity (kg), Load (kg), Utilisation, Hook Height, Trim, Chain Out and Power. Like other placed reports, it updates as the drawing changes. See [Paperwork](paperwork.md).
+**Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Hoist Report** places a live table on the active layer. Its columns are Hoist ID, Name, Function, Position, Model, Capacity (kg), Load (kg), Utilisation, Hook Height, Trim, Chain Out, Power, Lift, Headroom, Speed, Dead load, Rigging accessories and Highest trim. With runs resting or hanging on one another it also has Passed load. With [load cases](#load-cases) saved, it also has Worst load (kg), Worst case and Case warnings. Like other placed reports, it updates as the drawing changes. See [Paperwork](paperwork.md).
 
 ## Load Overview
 
-**Spotlight ▸ Rigging/Braceworks Reports ▸ Load Overview** opens a window listing every flown load. It has two views:
+**Production ▸ Rigging Reports ▸ Load Overview** opens a window listing every flown load. It has two views:
 
 - **Load Summary** gives one row per position, with a column for each category and a total.
 - **Load Details** lists each load: its position, category, item, weight, and whether it is a point or distributed load. Click an item to select it, or double-click to select and zoom to it.
 
 The categories are Lighting Device, Video Screen, Inserted Load, Structure (a position's own weight), Hoist (a hoist and its chain), Soft Goods and Loudspeaker. A lighting device counts as flown when it is on a position or more than 2.5 m up.
 
-Use **Search**, the category pop-up and **Problems only** to filter the list. Problems are No weight, Not on a position, and No hoist holds this position. **Copy as CSV** copies the rows shown, ready to paste into a worksheet or spreadsheet.
+Use **Search**, the category pop-up and **Problems only** to filter the list. Problems are No weight, Not on a position, and No hoist holds this position (a run that rests or hangs on another is held by it). **Copy as CSV** copies the rows shown, ready to paste into a worksheet or spreadsheet.
 
-## The Rigging/Braceworks menu
+## The Rigging menu
 
-![Spotlight ▸ Rigging/Braceworks](../images/rigging-menu.png)
+![Production ▸ Rigging](../images/rigging-menu.png)
 
 | Item | What it does |
 |---|---|
@@ -236,16 +380,18 @@ Use **Search**, the category pop-up and **Problems only** to filter the list. Pr
 | **Manage Bridle Parts…** | Opens the bridle list described in [Bridles](#bridles). |
 | **Add Point Load at Selection…** | Adds a load, with a name and weight (25 kg by default), at the middle of each selected level position. |
 | **Add Distributed Load at Selection…** | The same, spread along the whole of each selected position. |
-| **Reset Braceworks IDs** | Numbers the rig afresh, from the back of the plan forward, then left to right. Truss runs get Position IDs T1, T2…, other positions P1, P2…, and hoists Hoist IDs M1, M2…. Rigging points are renamed by kind (HP1, BC1, SB1, SP1…). |
+| **Reset Rigging IDs** | Numbers the rig afresh, from the back of the plan forward, then left to right. Truss runs get Position IDs T1, T2…, other positions P1, P2…, and hoists Hoist IDs M1, M2…. Rigging points are renamed by kind (HP1, BC1, SB1, SP1…). |
 
-**Spotlight ▸ Rigging/Braceworks Reports ▸** has **Load Overview**, **Rigging Report…** and **Hoist Report**, described above.
+**Production ▸ Rigging Reports ▸** has **Load Overview**, **Rigging Report…** and **Hoist Report**, described above.
 
 ## Limits
 
-- All loads are planning estimates from simple beam models. There is no structural analysis of the kind Braceworks does: no dynamic loads, no truss-to-truss load paths, and no sign-off.
+- All loads are planning estimates from simple beam models. There is no structural analysis of the kind Vectorworks Braceworks does: no dynamic analysis (a load case's Moving factor is only a multiplier you choose), no shock loading, and no sign-off. Load passes between pipes and trusses only where you [link them](#trusses-that-rest-or-hang-on-one-another), with each crossing taken as rigid.
+- Hoists are treated as rigid supports, all level. In reality chains stretch and hoists run at slightly different speeds, so on a run with three or more hoists the shares can differ from those shown. Curved and cornered runs are worked out as if unrolled into a straight line, except with a [support lost](#load-cases).
+- Load cases do not change Object Info, the Load Overview, bridle leg pulls on the plan, Manage Bridle Parts, kinetic winches or fly-system linesets. Only one support or leg is lost at a time.
 - Truss span checks need a separate manufacturer's load table. Stock lengths and masses alone cannot establish permitted loads.
 - The hoist body is schematic. Verify the configuration and all weights with a qualified rigger.
-- The lineset balance counts the batten, the devices' own weight and Extra Load. Accessories and inserted loads are not counted.
+- The lineset balance counts the batten, the devices with their accessories and entered hanger weights, and Extra Load. Inserted loads are not counted.
 
 ## See also
 

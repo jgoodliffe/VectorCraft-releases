@@ -30,26 +30,40 @@ Preferences:
 - Distributed mode: **Devices to insert** (2–200).
 - Along Position: the count (Number) or the spacing (Every), and **Units from**: the first unit number along the position (0 leaves unit numbers as they are).
 
-See [Lighting devices](lighting-devices.md) and [Hanging positions](hanging-positions.md).
+The first mode group sets how the device is mounted: **Hung** (the default: it hangs on the position under it) or **Floor** (it stands on the floor or deck, base down and yoke up, and hangs on nothing; it stands on a deck, platform or site model under the click, with Z the height above it). Change it later in Object Info ▸ Mounting, as one undo step; a floor device carries no rig load. See [Lighting devices](lighting-devices.md#floor-mounting) and [Hanging positions](hanging-positions.md).
+
+## Lighting Accessory
+
+Hangs an accessory on a lighting device. Pick **Top Hat**, **Half Hat**, **Barn Doors**, **Iris**, **Gobo Rotator** or **Colour Scroller** in the Tool bar's mode group (`U` steps it), then click a device. The accessory is added to the device's Accessories field in one undo step: it is drawn on the device in plan, adds its weight to the rigging load (a typical figure, an estimate, not a maker's rating), and is counted in the Accessory Summary. A scroller or gobo rotator takes two DMX channels of its own, listed as its own patch line; set its channel and address in Object Info ▸ Accessory Data. No preferences beyond the mode group. See [Accessories](lighting-devices.md#accessories).
+
+## Multi-Circuit Object
+
+Places a multicore **circuit bar** or a compact **drop box**: one cable (a socapex-style multicore, say) that splits into several numbered circuits. Pick **Circuit Bar** or **Drop Box** in the Tool bar's mode group (`U` steps it); the preferences are the number of **Circuits** (1–96), the **Connector** and **Put the position's devices on it**. It is named CB1, CB2…
+
+Click to place it. Click on a pipe or truss instead and it hangs under that position, along it, and (with the option on) every lighting device hung on that position that has no circuit goes on its circuits in order along the position, wrapping round when there are more devices than circuits, all as one undo step. See [Multi-circuit bars](cables-power.md#multi-circuit-bars-and-drop-boxes).
 
 ## Laser
 
 Places a laser: click where it stands, then click (or drag from that click) toward where it points. Press `⌥⇧J` to choose it. It is a visual preview only, not a laser safety calculation. Power, scan angle, figure or ILDA show, and DMX patch are set in Object Info. See [Lasers](lasers.md).
 
+## Water Jet, Flame Projector and Pyro
+
+Place special-effect devices for the [Visualiser](effects.md). Click where the device stands, then click toward the way it leans, or click within 5 cm of the first click to stand it upright. The keys are `⌥⇧F` (Water Jet), `⌥⇧G` (Flame Projector) and `⌥⇧P` (Pyro). Height, spray, burn time, colour and DMX are in Object Info. See [Water, flame and pyro effects](effects.md).
+
 ## Focus Point
 
 Click to place a focus point. In a 3D view, click the floor or a stage deck: the point goes the set height above it. No mode groups. Preferences: **Height** above the floor (in a 3D view, above the deck clicked). See [Focus](focus.md).
 
-## Spotlight Numbering
+## Device Numbering
 
-![Spotlight Numbering Tool Preferences](../images/tools-lighting-numbering-prefs.png)
+![Device Numbering Tool Preferences](../images/tools-lighting-numbering-prefs.png)
 
 Numbers lighting devices in the order you click them. Click devices one by one, or drag a line across a row to number every device it passes. The Tool bar shows the run:
 
 - For each field being numbered: its name and **next** value (the value the next device gets; "stopped" when a limit is reached) and, for every field but DMX Address, **Letters** (on/off).
 - **Restart per position** (on/off): start each field again on each new hanging position.
 - **Start Over** numbers the next device from each start value again.
-- **Options…** opens the **Spotlight Numbering** window, for more fields, prefix and suffix, limits, exclusions and saved schemes.
+- **Options…** opens the **Device Numbering** window, for more fields, prefix and suffix, limits, exclusions and saved schemes.
 
 The Letters and Restart per position toggles are the tool's mode groups, counted in order. Preferences: **Scheme**, to load a numbering scheme saved in the document, and for each field what it numbers (Unit Number, Channel, Dimmer, Circuit Number, DMX Address, Inventory Number or User Field 1–10) and its **Increment**. See [Numbering](numbering.md).
 

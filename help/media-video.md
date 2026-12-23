@@ -27,7 +27,7 @@ drawing stores the full path.)
    - **Starts at**: the show-clock second the first frame appears.
    - The pop-up beside it: **Show start**, or the start of one of the cues. A cue works
      here once it has a timecode or follow trigger ([Cue stack](cue-stack.md)).
-5. Choose **Spotlight ▸ Showcase ▸ Visualiser** and press Play.
+5. Choose **Production ▸ Live Preview ▸ Visualiser** and press Play.
 
 **Frame order.** Frames play in number order, so `frame2` comes before `frame10`.
 
@@ -43,6 +43,52 @@ usual surface, and holds the previous frame if one file is bad.
 
 The Media section also says "Plays from the show clock, 5.0 s" for the longest media; the
 timeline's length includes one pass of the media.
+
+### Cropping the source
+
+Select the screen or projector and use the **Crop** row under **Media**: **L**, **T**, **R**, **B**
+are the left, top, right and bottom edges of the part of the picture shown, as percentages of
+the source. Under them a small preview of the source has a lit rectangle you can drag: drag
+inside it to move the crop, or near an edge or corner to resize it. **Reset** shows the whole
+picture again. The cropped part is stretched over the whole screen or projector image, so a
+crop with a different shape from the screen stretches it. Crops work for files and for live
+sources, and a whole drag is one undo step.
+
+### Masks
+
+Under **Crop**, the **Mask** row blacks out parts of the picture on one screen or projector.
+Use either or both:
+
+- **Picture…** takes a PNG or JPEG. **Luma** shows the content where the mask is bright and
+  hides it where it is dark; **Alpha** shows it where the mask is opaque. The picture is
+  stretched over the (cropped) surface.
+- **A drawn shape.** Click the preview to add points, drag a point to move it, right-click a
+  point to remove it; **Clear shape** starts again. With three or more points, only the inside
+  shows.
+
+**Invert** swaps what shows and what hides, and **Clear** removes the mask. A mask picture that
+is missing or unreadable is named under the row and hides nothing. Masks work on screens, LED
+walls and projectors (a projector's picture stops lighting where it is masked), and on live
+sources. One drag is one undo step.
+
+### One picture across several screens (media canvas)
+
+To spread one feed over a wall made of several screens or LED walls:
+
+1. Select the first screen, set its **Media**, then on the **Canvas** row choose **New from this**.
+2. Select each other screen and choose that canvas on its **Canvas** row. Each starts out
+   showing the whole picture.
+3. On any of them, press **Lay out by position**. Every screen on the canvas takes the part of
+   the picture it covers, judged by where the screens stand: left to right along the first
+   screen's wall line and top to bottom by height, so neighbours show neighbouring parts. A gap
+   between two screens is a gap in the picture too.
+
+While a screen is on a canvas, its **Media** rows edit the canvas's one source (so all its
+surfaces change together, and they play from the same show clock). The **Slot** row (L, T, R, B)
+is the part of the picture that screen shows and can be edited by hand; **Crop** and **Mask**
+still apply inside the slot. Projectors can join a canvas too (set their slot by hand). **Canvas
+name** renames it; **Delete canvas** frees its screens (they then have no media). Everything is
+saved in the drawing and one edit is one undo step.
 
 ### Sizes and limits
 
@@ -72,6 +118,19 @@ surface-aware keystone.
 
 Projectors show media in the Visualiser only. The drawing's own 3D view plays screen media
 with its **▶ Play** button but doesn't draw projector pictures.
+
+### Soft edge between two projectors
+
+Where two pictures overlap the light doubles, which shows as a bright band. Give each
+projector an **Edge blend** (Object Info ▸ Projector, L T R B as a percent of the picture's
+width or height) as wide as the overlap, on the sides that overlap: for a left and a right
+projector, the right edge of the left one and the left edge of the right one. Each picture
+fades over that width and the two add to one. The easiest way to keep the picture continuous is
+to put both projectors on one [media canvas](#one-picture-across-several-screens-media-canvas) and give
+their slots the same overlap. The edge blend is one undo step and is saved with the drawing.
+Pictures land on everything in front of the lens, the floor and set pieces included, and a
+nearer set piece shadows what is behind it (the Visualiser only; the 3D view does not draw
+projectors).
 
 ## Live sources
 
@@ -154,6 +213,8 @@ rate and dropped frames at 1080p60 are not yet measured.
   (the drawing's **Movie…** content, which needs ffmpeg, is separate: [Video](video.md)).
 - Live capture on Windows isn't available yet.
 - Software **Render Image** doesn't draw projector pictures.
+- Lay out by position places screens (not projectors), seen along one wall line, so screens on
+  different walls at an angle share the first screen's line.
 
 ## See also
 

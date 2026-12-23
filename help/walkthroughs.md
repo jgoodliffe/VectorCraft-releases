@@ -105,7 +105,7 @@ Every change is one undo step.
 - **⏹ Stop** goes back to the start.
 - Drag the time slider to scrub to any moment.
 
-Playback is always in perspective, in the view's current render mode. Lit (Showcase)
+Playback is always in perspective, in the view's current render mode. Lit (Live Preview)
 shows the rig lit as it plays.
 
 ## Orbit the model: Create Animation…
@@ -162,7 +162,7 @@ You need a grandMA3 console or onPC on the same network as your Mac.
    Leave multicast on.
 3. Turn on **Enable Output**. On onPC with no console or node, also turn on
    **Send sACN If Idle Master**.
-4. In VectorCraft choose **Spotlight ▸ Showcase ▸ Visualiser**.
+4. In VectorCraft choose **Production ▸ Live Preview ▸ Visualiser**.
 5. In the **Source** pop-up choose **Live DMX**, choose **sACN E1.31 (UDP 5568)**, then click
    **Start input**.
 6. Bring up a few fixtures at the desk.
@@ -220,7 +220,7 @@ generated signals.
 3. Choose your camera or capture card in the **Source** pop-up and, if you like, a mode
    (**1080p**).
 4. If the status says it has not been allowed yet, click **Allow camera** and allow it when macOS asks.
-5. Choose **Spotlight ▸ Showcase ▸ Visualiser**.
+5. Choose **Production ▸ Live Preview ▸ Visualiser**.
 
 **What you should see:** the status line reads "Receiving 1920 x 1080 …" and the wall shows the
 camera, brightly lit. Move in front of the camera and watch it follow.
@@ -244,13 +244,13 @@ This is for previewing and planning only. It is not a laser safety calculation.
    **Content**, or **ILDA…** for a file.
 4. Give it a **Universe** and **DMX Address** so it carries a patch.
 5. In the plan check the dashed scan edges point where you meant, then open the Visualiser
-   (**Spotlight ▸ Showcase ▸ Visualiser**) and look from **House left**.
+   (**Production ▸ Live Preview ▸ Visualiser**) and look from **House left**.
 
 **What you should see:** beams through the haze and the figure where it lands.
 
 6. Choose **File ▸ Export ▸ MVR…** and save the file.
 7. Import the MVR file in the console's patch ([Consoles](consoles.md)), or use
-   **Spotlight ▸ MVR-xchange ▸ MVR-xchange…** to publish it live.
+   **Production ▸ MVR-xchange ▸ MVR-xchange…** to publish it live.
 
 **If not:** no beams means little haze (raise **Haze**); a console that doesn't recognise the
 laser may need you to patch it by hand. Remember the generated GDTF has not yet been opened
@@ -297,5 +297,5 @@ panels per chain. If the pixel map refuses to export, the wall is over the size 
 - [3D views](3d.md)
 - [Rendering](rendering.md)
 - [Visualization tools](tools-visualization.md)
-- [Showcase](showcase.md): cues, live DMX and recordings
+- [Live Preview](showcase.md): cues, live DMX and recordings
 - [Saved views](saved-views.md)

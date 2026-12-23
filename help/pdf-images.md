@@ -132,7 +132,10 @@ and sheet setup, see [Sheets](sheets.md).
 
 ## Export PNG or JPEG
 
-Choose **File ▸ Export ▸ Image (PNG, JPEG)…**. In the **Export Image** dialog:
+Choose **File ▸ Export ▸ Image (PNG, JPEG)…**. At the top of the **Export Image** dialog
+pick **Sheets** (or **Design layers**), **Current view** or **Saved views**.
+
+For sheets or design layers:
 
 1. Tick the sheets to send (or, with no sheets, the design layers go out as one picture).
 2. **Resolution**: 72, 150 (default), 300 or 600 dpi, or type any value from 30 to 1200.
@@ -142,7 +145,48 @@ Choose **File ▸ Export ▸ Image (PNG, JPEG)…**. In the **Export Image** dia
 
 ![The Export Image dialog](../images/pdf-images-export-image.png)
 
-For a lit, rendered picture of a 3D view, use **File ▸ Export ▸ Render (lit 3D
+### The current view
+
+**Current view** saves what the drawing area shows now: the same area, zoom, plan rotation
+or 3D camera, hidden objects, grayed layers and data visualization. The grid, rulers, page
+edge, axes, selection marks and palettes are left out.
+
+- **Width**: 1600, 2400 or 4000 pixels, or type a value from 64 to 8000. The height follows
+  the shape of the drawing area.
+- **Background**: **As on screen**, **White** or **Transparent** (PNG only).
+- Picture text smaller than about three pixels is drawn as a faint bar. Use a wider picture
+  to read small labels.
+
+Some 3D render modes can't be copied exactly, and the dialog says so before you export:
+
+| Render mode | What is written |
+| --- | --- |
+| Wireframe, Hidden Line, Sketch | the lines as drawn |
+| Shaded and Unshaded modes | flat colours, without textures, smooth shading, shadows or moving DMX heads |
+| Lit (Live Preview) | a picture from the Export Render renderer, framed like the view, with its own lighting and dark background and without screen lines such as focus lines |
+
+While you edit a symbol, group or viewport annotation, only **Current view** is offered.
+
+### Several saved views
+
+**Saved views** writes a picture of each [saved view](saved-views.md) you tick, whether it is a
+plan, a 3D view or a place on a sheet.
+
+1. Tick the views, or use **All** and **None**. Beside each name is what it shows: **plan**,
+   **3D** or its sheet. **as seen now** is a view that doesn't save its place, so it is drawn
+   from where you are looking. A view whose sheet has been deleted can't be ticked.
+2. Choose the **Width**, format and **Background**, as for the current view. They apply to every
+   picture, and all of them have the shape of the drawing area.
+3. Click **OK**. For one view, choose the file to save. For several, choose a folder.
+
+Each file is named after its view, such as `Front of house.png`. Characters that a disk
+refuses, such as `/` and `:`, become `_`, and views with the same name are numbered. Files
+already in the folder are kept: the new ones are numbered instead.
+
+A bar shows which view is being drawn. **Cancel** (or `Esc`) stops before the next view and
+keeps the pictures already written. The drawing and the view on screen stay as they were.
+
+For a lit, rendered picture of a 3D view with all its options, use **File ▸ Export ▸ Render (lit 3D
 view)…** (see [Rendering](rendering.md)).
 
 ## Export SVG

@@ -31,7 +31,7 @@ aren't sure what the console is set to.
 
 ## Start listening (in the Visualiser)
 
-1. Choose **Spotlight ▸ Showcase ▸ Visualiser**.
+1. Choose **Production ▸ Live Preview ▸ Visualiser**.
 2. In the **Source** pop-up, choose **Live DMX**.
 3. Under it, choose the protocol (**Art-Net + sACN** is the default; see above).
 4. Click **Start input**. Until you do, the line below it reads "Shared input is off".
@@ -43,20 +43,20 @@ the protocol, the number of universes and a packet count (for example
 Click **Stop input** to stop. **Start input** is greyed out while a recording is running;
 stop the recording first.
 
-The receiver is shared with the Showcase palette. It stays on when you leave the
+The receiver is shared with the Live Preview palette. It stays on when you leave the
 Visualiser, so remember to stop it when you are done.
 
 ## Start listening (in the drawing)
 
-1. Choose **Window ▸ Palettes ▸ Visualization** and click **Showcase (DMX)**.
+1. Choose **Window ▸ Palettes ▸ Visualization** and click **Live Preview (DMX)**.
 2. Choose the **Protocol**, then click **Start Live DMX**.
-3. Click **Switch to Lit (Showcase) 3D** to see the lights.
+3. Click **Switch to Lit (Live Preview) 3D** to see the lights.
 
 The status shows a coloured dot. Orange says "Listening — waiting for DMX packets…". Green
 says "Live", the protocol, and the packet and universe counts. If a universe has stopped
 arriving it says how many are live and how many are held at their last levels, and names
 the held universes. Errors (such as a port already in use) show in red. The power button
-in the **Showcase** palette starts and stops listening too. See [Showcase](showcase.md) for
+in the **Live Preview** palette starts and stops listening too. See [Live Preview](showcase.md) for
 the rest of this palette, including **Read Back** to write the console's look into the
 plot.
 
@@ -86,15 +86,15 @@ A recording captures only the changes, so a long show stays small. It is saved i
 drawing.
 
 1. Start live input (above).
-2. Choose **Spotlight ▸ Showcase ▸ DMX Recording**. The window opens.
+2. Choose **Production ▸ Live Preview ▸ DMX Recording**. The window opens.
 3. Click **⏺ Record**. "● REC" appears with the time and the number of changes.
-   (It is greyed out, with the tip "Start live input in Showcase first", until you are
-   listening. **Open Showcase…** in the window takes you there.)
+   (It is greyed out, with the tip "Start live input in Live Preview first", until you are
+   listening. **Open Live Preview…** in the window takes you there.)
 4. Run the cues on the console.
 5. Click **Stop Recording**. The take is saved as "DMX Recording 1" (then 2, 3…).
 
-You can also record from the **Showcase** palette (the record button) and
-**Stop Recording** in the Showcase (DMX) tab. Stopping live input while recording ends
+You can also record from the **Live Preview** palette (the record button) and
+**Stop Recording** in the Live Preview (DMX) tab. Stopping live input while recording ends
 the take first. If the live input stops while recording, the window warns "Live DMX has
 stopped: nothing new is being recorded."
 
@@ -126,7 +126,7 @@ To turn a recording into a video, use **Export frames…**
 | "joined multicast… only unicast sACN" | The network or switch blocks multicast. Point the console at your Mac's address instead. |
 | Lights stay dark but packets arrive | The devices aren't patched, or their universe and address differ from the console's. Check the [DMX Patch](dmx-patch.md) map. |
 | One universe shows "held at last levels" | That universe stopped arriving. Check the console's output for it. |
-| A fixture moves the wrong way | In its Object Info, tick **Invert ▸ Pan** or **Tilt** ([Showcase](showcase.md)). |
+| A fixture moves the wrong way | In its Object Info, tick **Invert ▸ Pan** or **Tilt** ([Live Preview](showcase.md)). |
 
 ## Limits
 
@@ -143,6 +143,6 @@ real network with multicast switches. Try it on a small rig before you depend on
 
 - [The Visualiser](visualiser.md)
 - [Cue stack and timecode](cue-stack.md)
-- [Showcase](showcase.md)
+- [Live Preview](showcase.md)
 - [DMX patch](dmx-patch.md)
 - [Consoles and exchange](consoles.md)

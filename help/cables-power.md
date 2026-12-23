@@ -4,7 +4,7 @@
 
 Plan the power for a show: place distributors and dimmer racks, put devices on their circuits, check phase loads, then draw or run the cables and pull a stock list. All currents, voltage drops, inrush peaks and weights are planning estimates, not an electrical certificate.
 
-Both tools are in the **Cable/Power Planning** tool set: **Power Distributor** and **Cable**. The commands are under **Spotlight ▸ Cable/Power Planning**.
+Both tools are in the **Cable/Power Planning** tool set: **Power Distributor** and **Cable**. The commands are under **Production ▸ Cable/Power Planning**.
 
 ## Place a distributor or dimmer rack
 
@@ -47,7 +47,7 @@ Outputs take the phases in turn: output 1 on L1, 2 on L2, 3 on L3, 4 on L1 and s
 Build the power tree from the supply down:
 
 - In a distributor's Object Info, set **Fed From** to the feeding distributor and pick its output. A dimmer rack can't feed anything, a source or generator can't be fed, and a feed that would make a loop is refused with a message.
-- To feed several at once, select them and choose **Spotlight ▸ Cable/Power Planning ▸ Feed Selected From…**. This opens the **Power Report** window; at the top, under **Feed selected distributors from**, pick the distributor and output and click **Feed**. Choose **(none: clear feed)** to clear their feeds. It is one undo step; distributors that would make a loop are left out.
+- To feed several at once, select them and choose **Production ▸ Cable/Power Planning ▸ Feed Selected From…**. This opens the **Power Report** window; at the top, under **Feed selected distributors from**, pick the distributor and output and click **Feed**. Choose **(none: clear feed)** to clear their feeds. It is one undo step; distributors that would make a loop are left out.
 
 Loads add up the tree phase by phase, so an overloaded feeder output or a generator over its kVA rating is flagged.
 
@@ -68,7 +68,7 @@ Once saved, the phase each output is on follows its wiring, and the phase loads 
 A device is on a distributor's output when its **Circuit Name** is the distributor's name and its **Circuit Number** is the output number. You can type these in Object Info, or let VectorCraft balance them:
 
 1. Select the lighting devices (and, if you want a particular one, the distributor).
-2. Choose **Spotlight ▸ Cable/Power Planning ▸ Assign Selected Devices to Distributor Circuits**.
+2. Choose **Production ▸ Cable/Power Planning ▸ Assign Selected Devices to Distributor Circuits**.
 
 It uses the selected distributor, or else the one nearest the devices. Devices go on heaviest first, each on the least-loaded phase and that phase's least-loaded output it fits on without going over the output rating. Devices already on its outputs keep their places. The status bar says how many went on and how many were already on it or didn't fit.
 
@@ -76,9 +76,21 @@ On a dimmer rack, assigning also sets each device's **Dimmer**. Only lighting de
 
 Loudspeakers, video screens and projectors that draw power have their own **Circuit Name** and **Circuit Number** fields in Object Info and count as loads too.
 
+## Multi-circuit bars and drop boxes
+
+A circuit bar or drop box is a distributor with the **Circuit Bar** role, made with the **Multi-Circuit Object** tool (Lighting tool set, see [Lighting tools](tools-lighting.md#multi-circuit-object)). Its circuits work like a distributor's outputs: a device is on circuit *n* of bar CB1 when its Circuit Name is `CB1` and its Circuit Number is `n`. Each circuit has the rating and phase of an output, so they count in the Power Report and Power sheet (type **Circuit Bar**, with the circuits in use) and in the balancing and feeder planning.
+
+In Object Info a bar has, besides the distributor settings:
+
+- **Style**: bar (one row of outlets) or drop box (two rows). Changing the style or the **Outputs** count resizes the body.
+- **Hung On**: the position it hangs from, and **Assign Devices**, which puts the devices hung there that have no circuit on its circuits in order along the position.
+- **Circuit Labels**: a label for each circuit ("Stage left", "Down R"…). Labels show beside the circuit number in the Power Report's circuit list.
+
+In plan it draws as a body with numbered outlets; in 3D and MVR it is a box hung under its position. The ratings are planning figures: set the real ones from the maker's data in Object Info.
+
 ## Read the Power Report
 
-Choose **Spotlight ▸ Cable/Power Planning ▸ Power Report…**. The window shows:
+Choose **Production ▸ Cable/Power Planning ▸ Power Report…**. The window shows:
 
 - The connected load in kW, how many devices are on no circuit, and how many name a circuit that doesn't exist.
 - Each distributor in tree order (fed distributors indented under their feed), with its role, location, what feeds it, its kW, kVA against a generator's rating, and each phase's current and percentage of the feed.
@@ -94,7 +106,7 @@ Each output's switch-on peak is estimated from what is on it: about 12 times the
 
 ## Place a Power & Data Schematic
 
-Choose **Spotlight ▸ Cable/Power Planning ▸ Power & Data Schematic** (or click **Place Power & Data Schematic** in the Power Report). A live block diagram goes on the active layer: a summary line (connected load, distributors, DMX universes), the feeder tree with each distributor's phase load bars, each output in use with its devices, load and current, the cable that feeds it with its voltage drop, and a DMX section counting patched fixtures, universes and data cables. It updates as the drawing changes. It is also in **Spotlight ▸ Lighting Reports ▸ Place Report on Layer**. See [Paperwork](paperwork.md).
+Choose **Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Power & Data Schematic** (or click **Place Power & Data Schematic** in the Power Report). A live block diagram goes on the active layer: a summary line (connected load, distributors, DMX universes), the feeder tree with each distributor's phase load bars, each output in use with its devices, load and current, the cable that feeds it with its voltage drop, and a DMX section counting patched fixtures, universes and data cables. It updates as the drawing changes. See [Paperwork](paperwork.md).
 
 ## Draw a cable
 
@@ -163,7 +175,7 @@ For these CEE 125 A, Powerlock and Cam Lock types, connector names identify the 
 | Stock | The pieces to pull, such as "25+10 m". |
 | Weight | Stock length × weight per metre, plus any breakout. |
 | Conductor | Power cables: cross-section in mm² (2.5 for 16 A and multicore, 6 for 32 A, 16 for 63 A by default). |
-| Voltage Drop | Power cables plugged into a load: volts and percentage at the load's current, with a warning over 5%. |
+| Voltage Drop | Power cables plugged into a load: volts and percentage at the load's current, with a warning over 5%. It uses the same resistances as the [Power Planner](power-planner.md), for conductors at 70 °C. |
 
 In a worksheet database row, `=LENGTH` gives **Plan Length** and `=ROUTELENGTH` gives **With Rises**. The latter includes sloping runs, vertical segments and both connection tails before slack. Use the **Cable Route Length** data tag to show that distance in the drawing.
 
@@ -183,7 +195,7 @@ The first menu in the Cable tool's mode bar also draws **Cable Path** and **Cabl
 Instead of drawing each cable:
 
 1. Select the lighting devices (and the distributor, if you want a particular one).
-2. Choose **Spotlight ▸ Cable/Power Planning ▸ Run Cables from Distributor** and then:
+2. Choose **Production ▸ Cable/Power Planning ▸ Run Cables from Distributor** and then:
    - **One Cable per Selected Device**: a 16 A cable to each device, across the floor to it, or for a device on a hanging position, to the position's nearer end and along it.
    - **One Multicore per Position**: a multicore with a Socapex → 6× 16A breakout to the nearer end of each hanging position the devices hang on.
 
@@ -191,11 +203,11 @@ The distributor is the selected one, or else the one the devices' Circuit Name n
 
 ## Bundle cables
 
-Select two or more cables and choose **Spotlight ▸ Cable/Power Planning ▸ Bundle Selected Cables**. They go into a new bundle named B1, B2… (the status bar says which). You can also type a bundle name in a cable's **Bundle** field.
+Select two or more cables and choose **Production ▸ Cable/Power Planning ▸ Bundle Selected Cables**. They go into a new bundle named B1, B2… (the status bar says which). You can also type a bundle name in a cable's **Bundle** field.
 
 ## The Cable Report and inventory
 
-Choose **Spotlight ▸ Cable/Power Planning ▸ Cable Report…**. The **Cable Report** window lists:
+Choose **Production ▸ Cable/Power Planning ▸ Cable Report…**. The **Cable Report** window lists:
 
 - Totals for each cable type: **Cables**, **Run** metres, **Stock** metres, **Pieces** (such as "4 × 10 m") and **Weight**.
 - **Breakouts & Splitters**: each kind, its ways, quantity and weight.
@@ -207,7 +219,7 @@ For imported runs with part history, **VWX source parts** compares the original 
 
 **Export Parts CSV…** writes a separate comparison with the original run ID, ordered parts and adapter references. Import identifier columns as text in a spreadsheet to keep leading zeros. The original VWX total is in millimetres. The comparison columns use metres. Changing the route recalculates demand without reserving or replacing any Spotlight parts.
 
-**Export CSV…** writes every cable to a file (also **File ▸ Export ▸ Cable List (CSV)…**). **Place Inventory on Layer** puts a live **Cable Inventory** table (each type's pieces by length, totals and breakouts) on the active layer; it is also in **Spotlight ▸ Lighting Reports ▸ Place Report on Layer**.
+**Export CSV…** writes every cable to a file (also **File ▸ Export ▸ Cable List (CSV)…**). **Place Inventory on Layer** puts a live **Cable Inventory** table (each type's pieces by length, totals and breakouts) on the active layer; it is also in **Production ▸ Lighting Reports ▸ Place Report on Layer**.
 
 ## Limits
 

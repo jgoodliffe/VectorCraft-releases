@@ -8,13 +8,13 @@ behind. Labels read the device's fields, so they change when the data does.
 
 ## Open the Label Legend Manager
 
-Choose **Spotlight ▸ Lighting ▸ Label Legend Manager…** (⌥⇧⌘L).
+Choose **Production ▸ Lighting ▸ Label Legend Manager…** (⌥⇧⌘L).
 
 ![The Label Legend Manager](../images/label-legends-manager.png)
 
 - **Legend shown on plot** at the top picks the drawing's legend: the one every device
   uses unless it has its own. **None** shows no labels. (The same choice is **Label
-  legend** in Spotlight Preferences.)
+  legend** in Production Preferences.)
 - The **Legends** list on the left holds the drawing's legends. **New** adds an empty
   one, **Duplicate** copies the one picked, **Delete** removes it (there is always at
   least one).
@@ -33,6 +33,7 @@ Click **Add Label** for each piece of data, then set its row:
 | X, Y | The offset from the anchor in printed millimetres. −Y is towards the beam. |
 | Container | **None**, **Circle**, **Box**, **Hexagon**, or any symbol in the drawing. |
 | Size | Text height in printed millimetres. |
+| Turn | Degrees the label and its container are turned anticlockwise. |
 | Style | A menu: typeface (Sans, Serif, Mono), **Bold**, **Italic** and **Colour**. The button shows the choice (for example "Sans B ●"). |
 | Remove | Takes the label out. |
 
@@ -53,12 +54,64 @@ If a definition is missing, the manager flags the field as **(missing)** and
 leaves its label blank on the plot. Choose another field or restore the
 definition to show a label again.
 
-### Preview
+## Lay a legend out in the preview
 
 Under the table, the preview draws the legend round the selected device, or round a
 sample ellipsoidal with made-up data when no device is selected, as it prints at 1:50.
-The sample uses the defaults for custom parameters. Select a real device to
-check its values and see whether long labels fit.
+It shows the device's own symbol. A label whose field is empty on that device shows the
+field's name in grey, so that you can still place it.
+
+- **Click** a label to pick it. Its row in the table is highlighted.
+- **Drag** a label to move it; its **X** and **Y** follow. It snaps to the centres of the
+  other labels and to the device's two axes, and a dashed line shows what it has lined
+  up with.
+- With a label picked, the **arrow keys** move it 0.1 mm; hold **Shift** for 1 mm.
+- To add a label, choose its field in the menu above the preview, click **Place by
+  Clicking**, then click where it goes. It is measured from the nearest anchor. **Esc**
+  cancels.
+- **Show on** tries the layout on any fixture type in the drawing.
+- **−**, **Fit** and **+**, the scroll wheel or a pinch zoom the preview. Drag an empty
+  part of it to look elsewhere.
+
+Like the rest of the manager, changes apply to the drawing as you make them, and each
+drag is one step to undo. The sample uses the defaults for custom parameters. Select a
+real device to check its values and see whether long labels fit.
+
+## Show labels in 3D views
+
+Labels show only in plan until a legend asks for more. Set **In 3D views**, beside the
+legend's name, to:
+
+- **Facing the viewer**: the labels stand upright, laid out as in the preview, whichever
+  way you look.
+- **Flat, as in plan**: the labels lie level. From above they match the plot; they
+  foreshorten as the view tips and are left out when seen nearly edge-on, as from the front.
+- **Not shown**: the default.
+
+Each label stands at its device's height, with its container, colour, typeface and size.
+Hidden layers, classes and objects, Data Visualization and the Clip Cube apply to the
+labels as they do to the devices. Labels are drawn over the model, so a wall in front
+does not hide them.
+
+On screen, text never shrinks below a readable size: a legend that would be smaller is
+enlarged as a whole, and labels that would then cover one another are left out. Every
+device's first label (in **Standard**, the channel) is placed before any second one,
+nearest first. Zoom in to see the rest.
+
+3D viewports on sheet layers print the labels too, at their printed size. Nothing is left
+out there: a device's labels that would cover another's move together to the nearest clear
+place, with a thin line back to the device if they go far. Where there is no room they take
+the least covered place with a backing behind the text. In a very crowded view a larger viewport scale,
+a clip cube or a second legend still reads better. In printed views a flat label's text is
+turned and shortened to match its plane but not slanted.
+
+Pictures have them too. In **File ▸ Export ▸ Render** tick **Label legends** (off unless
+you do): the labels are drawn over the picture at its full size, so they stay sharp, and
+text never gets too small to read. The picture frames a little wider if a label would
+otherwise fall off the edge. As in the 3D view, scenery does not hide them, and labels
+that would cover one another are left out. Dark text with no container gets a white box,
+so that it reads on a dark picture. **Export Image ▸ Current view** has the labels as the
+view shows them, and a rendered viewport has them as other 3D viewports do.
 
 ## Give a device its own legend
 
@@ -66,7 +119,7 @@ Select one or more devices and either:
 
 - set **Label Legend** in Object Info to **Drawing's legend**, **No labels** or any
   other legend, or
-- choose **Spotlight ▸ Lighting ▸ Assign Legend to Lighting Devices…**, pick **The
+- choose **Production ▸ Lighting ▸ Assign Legend to Lighting Devices…**, pick **The
   drawing's legend**, a named legend or **No labels**, and click **OK**.
 
 Use this for a different legend on movers, or none on practicals.
@@ -85,7 +138,7 @@ has been moved).
 When you have dragged one device's labels into the arrangement you want:
 
 1. Select that one device.
-2. Choose **Spotlight ▸ Lighting ▸ Create Label Legend from Lighting Device…**.
+2. Choose **Production ▸ Lighting ▸ Create Label Legend from Lighting Device…**.
 
 3. Enter a name for the new legend. The suggestion is the device's legend with "-1"
    (or the next free number) added. Click **OK**.
@@ -100,7 +153,8 @@ no longer moved. Use **Assign Legend to Lighting Devices…** to give it to othe
 
 When you open or import a Vectorworks file, symbol definitions kept in a resource folder
 called **Label Legends** come in as label legends: each text object in the symbol, named
-after a device field, becomes a label at its place and size. Each device keeps the legend
+after a device field, becomes a label at its place and size, with its turn, typeface,
+colour and any circle, box or hexagon round it. Each device keeps the legend
 it used. A legend with the same name and the same labels as one you already have is
 reused; one with the same name and different labels is added under a new name. If the
 drawing had no devices yet, the legend most devices use becomes the drawing's. See
@@ -108,16 +162,18 @@ drawing had no devices yet, the legend most devices use becomes the drawing's. S
 
 ## Plain text labels
 
-**Spotlight ▸ Lighting ▸ Create Labels…** writes a one-off text object under each
+**Production ▸ Lighting ▸ Create Labels…** writes a one-off text object under each
 selected object instead (its name, type, class, layer or one device field). These don't
 update with the data. See [Lighting devices](lighting-devices.md).
 
 ## Limits
 
-- Labels are drawn in plan only, not in 3D.
-- There is no graphical layout editor: set positions by offset in the table, or drag
-  labels on a device and use Create Label Legend from Lighting Device….
-- From Vectorworks legends, containers, rotation, fonts and colours aren't brought in.
+- Changes in the manager apply at once; there is no Cancel. Use Undo.
+- The preview draws the fixture without its cells or accessories.
+- From Vectorworks legends: a circle, box or hexagon drawn round a text comes in as its
+  container, with the text's turn, typeface family, bold, italic, underline and colour.
+  Symbols and other shapes used as containers don't, and a text drawn black takes the
+  device's pen.
 
 ## See also
 

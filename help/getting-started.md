@@ -101,9 +101,9 @@ See [Lighting devices](lighting-devices.md) and [Resource Manager](resource-mana
 
 1. Select a device and set its **Purpose**, **Color** and the rest in Object Info.
    Select several to change a field on all of them at once.
-2. Choose **Spotlight ▸ Spotlight Numbering…** (⌥⇧⌘N) to number channels, units or
+2. Choose **Production ▸ Device Numbering…** (⌥⇧⌘N) to number channels, units or
    addresses in order.
-3. **Spotlight ▸ Lighting ▸ DMX Patch…** patches the rig.
+3. **Production ▸ Lighting ▸ DMX Patch…** patches the rig.
 
 See [Numbering](numbering.md) and [DMX patch](dmx-patch.md).
 
@@ -122,6 +122,21 @@ paperwork, see [Paperwork](paperwork.md).
 Press ⌘S and choose a name and place. Drawings are saved as `.vcd` files. Autosave keeps
 backup copies as you work: see
 [Open, save and back up drawings](opening-files.md#autosave-and-backups).
+
+## Where to go next
+
+Once the first plot works, these pages cover the usual next jobs. The contents page has
+more under [Common tasks](README.md#common-tasks).
+
+- **Aim the lights**: [Focus points](focus.md).
+- **Send the rig to a console or visualiser**: choose **File ▸ Export ▸ MVR…**, as in
+  [Export an MVR file](gdtf-mvr.md#export-an-mvr-file).
+- **See it lit**: [Show the rig lit](showcase.md#show-the-rig-lit) and
+  [The Visualiser](visualiser.md).
+- **Check the power and the rigging**: [Cables and power](cables-power.md) and
+  [Truss, rigging and hoists](rigging.md).
+- **Share the drawing with a team**: [Project Sharing](project-sharing.md).
+- **A word you do not know**: the [Glossary](glossary.md).
 
 ## Bring in a venue drawing
 

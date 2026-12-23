@@ -157,6 +157,32 @@ shape.
 
 A copy goes on every grid point that falls inside the shape.
 
+### Create Contours…
+
+Slices each selected solid at a regular height and draws the line where each cut meets
+the surface, like the contour lines on a map: for a stage set piece, a hill or a dome,
+the cut lines a shop cuts it from.
+
+1. Select one or more solids.
+2. Choose **Model ▸ Create Contours…**, set **Every** (the height between cuts) and choose
+   **3D polylines at their height** or **Flat 2D polylines**, and click **OK**.
+
+A cut is made at each multiple of the interval strictly between the solid's bottom and top,
+so a 1 m box cut every 250 mm gets three. A solid with a hole through it gives a line round
+the hole too. Each line is a closed polyline on the solid's own layer, named for its height
+(for example *Contour 500 mm*); the whole command is one undo step. At most 500 cuts are
+made at once.
+
+### Project to 2D…
+
+Draws the outline of the selected solids as seen from the **Top**, **Bottom**, **Front**,
+**Back**, **Left** or **Right**, as closed 2D polylines: a plan, or an elevation to dimension
+and print. Everything seen from that side is joined into one outline, with any hole as a
+ring of its own. With **Draw it beside the model** ticked (the default) the drawing is set to
+the right of the solids' plan, 1 m clear of it and level with its bottom edge; without it,
+a Top view lies exactly on the model, and the other views are drawn with the view's right
+and up as x and y. It is one undo step. This draws the silhouette, not the inner edges.
+
 ### Create Subdivision Primitive…
 
 **Model ▸ Create Subdivision Primitive…** makes a smooth **Cube**, **Sphere**,
@@ -244,7 +270,7 @@ along it. See [the Modify menu](modify.md).
 
 ## Give a solid a material
 
-Materials decide how a solid looks in Shaded, Shaded with Edges and Lit (Showcase) views
+Materials decide how a solid looks in Shaded, Shaded with Edges and Lit (Live Preview) views
 and in rendered images. To give one:
 
 - Select the objects, open **Object Info ▸ Render** and pick a **3D Material**, or

@@ -11,13 +11,14 @@ Lay out a room for an event: banquet tables with their chairs, theatre seating w
 | What | Where |
 |---|---|
 | **Table and Chairs** tool | Furn/Fixtures tool set |
+| **Dance Floor** and **Buffet** tools | Furn/Fixtures tool set: [how to use them](tools-furn-fixtures.md#dance-floor) |
 | **Seating Layout** tool | Event tool set (with Soft Goods and Stage Deck) |
-| Room, stage, stair, screen, lectern and views | **Spotlight ▸ Event ▸** |
-| Seat count against the exits | **Spotlight ▸ Event ▸ Event Capacity and Exits** |
-| Guest list | **Spotlight ▸ Event ▸ Import Guest List…** |
-| Reports | **Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸ Event Seating** and **Seating Report** |
+| Room, stage, stair, screen, lectern and views | **Production ▸ Event ▸** |
+| Seat count against the exits and the floor | **Production ▸ Event ▸ Event Capacity and Exits** |
+| Guest list | **Production ▸ Event ▸ Import Guest List…** |
+| Reports | **Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Event Seating** and **Seating Report** |
 
-Neither tool has a default key. Tables go in the class **Event-Tables** and seating layouts in **Audience-Seating**.
+None of these tools has a default key. Tables, dance floors and buffets go in the class **Event-Tables** and seating layouts in **Audience-Seating**.
 
 ## Place tables and chairs
 
@@ -158,15 +159,15 @@ Below 120 mm, **Auto-Rake** offers the smallest uniform rise in 5 mm steps
 that reaches the target in this section. Click once to set **Rise per Row**.
 Undo restores the previous setting.
 
-## Build the room with Spotlight ▸ Event
+## Build the room with Production ▸ Event
 
 Each command opens a small dialog, keeps its settings for next time, and makes its objects as one undo step. They work on a design layer, not a sheet.
 
-![The Spotlight ▸ Event menu](../images/event-design-menu.png)
+![The Production ▸ Event menu](../images/event-design-menu.png)
 
 ### Create Room…
 
-Choose **Spotlight ▸ Event ▸ Create Room…**. If a closed shape is selected, the walls follow it (**Footprint: from the selected shape**); otherwise type a **Width**, **Depth** and centre.
+Choose **Production ▸ Event ▸ Create Room…**. If a closed shape is selected, the walls follow it (**Footprint: from the selected shape**); otherwise type a **Width**, **Depth** and centre.
 
 - **Room name**: names the walls (“Room Wall 1”…) and the floor.
 - **Walls**: **Plain wall** with a **Thickness**, or a Wall Style from the file.
@@ -212,12 +213,13 @@ The same submenu also has **Create Deck from Shape** and **Replace with Stock Sy
 
 ## Check capacity and exits
 
-Choose **Spotlight ▸ Event ▸ Event Capacity and Exits**.
+Choose **Production ▸ Event ▸ Event Capacity and Exits**.
 
 ![The Event Capacity and Exits window](../images/event-design-egress.png)
 
 1. Enter how many people are **Standing**, on top of the seats.
-2. Set **Exit width per person** (5 mm by default).
+2. Set **Exit width per person** (5 mm by default) and **Floor per person standing** (0.5 m² by default). Both are common planning figures, not a rule.
+3. Tick **Dance floors: Count as standing room** if people may stand on them.
 
 The window shows:
 
@@ -226,20 +228,25 @@ The window shows:
 - **Exit width needed**: occupants × the width per person.
 - **Exits**: each door in a wall is one exit, with its width, and how many exits are needed: 1 for up to 60 people, 2 up to 600, 3 up to 1000, 4 above that.
 - **With the widest blocked**: the exit width left if the widest exit can't be used (with two or more exits).
+- **Floor taken**: what the tables with their chairs, the seating, the dance floors and the buffets with their queues take.
+- **Floor free**: what that leaves of the room, and how many can stand on it. The room is the closed room of walls, or the marquee, that they stand in.
+- **Buffets serve**: the covers of every buffet, and how long they need for all the occupants.
 
-A green tick means there are enough exits and enough width; otherwise each shortfall is listed in red. This is a planning check only: local codes and the licensing authority decide.
+It also lists seats that stand on a dance floor or in a buffet's queue, a buffet or its queue within 1.2 m of a door, and buffets with too few covers for the occupants.
+
+A green tick means there are enough exits, exit width and floor; otherwise each shortfall is listed in red. This is a planning check only: local codes and the licensing authority decide.
 
 ## Seat a guest list
 
 1. Number your tables (Object Info ▸ **Table Number**).
 2. Make a CSV, TSV or text file with one guest a line: the name, then the table number, separated by a comma, tab or semicolon. Quote names that contain commas. A header line (no digit in the table column) is skipped.
-3. Choose **Spotlight ▸ Event ▸ Import Guest List…** and pick the file.
+3. Choose **Production ▸ Event ▸ Import Guest List…** and pick the file.
 
 Each guest takes the next free chair at their table. A guest already seated anywhere is moved. The status bar says how many were seated and lists (up to four) who couldn't be, because there is no table of that number or it is full. The names land in each table's **Guests** field, where you can edit them; tick **Show names by the chairs** to draw them.
 
 ## Count seats in a report
 
-Choose **Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸ Event Seating**. It lists each kind of table (shape, size and chairs) with how many there are and their seats, adds a **Theatre seating** line for seating layouts, and totals the room's seats.
+Choose **Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Event Seating**. It lists each kind of table (shape, size and chairs) with how many there are and their seats, adds a **Theatre seating** line for seating layouts, and totals the room's seats.
 
 **Seating Report** in the same submenu lists every row of every seating layout: its seats, wheelchair spaces and the seat numbers it runs through (noting numbers left out), with totals. See [Paperwork](paperwork.md) for editing placed reports.
 

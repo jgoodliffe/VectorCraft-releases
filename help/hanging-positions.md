@@ -31,14 +31,14 @@ and Arc runs plus towers, profiles and widths: see [Rigging](rigging.md) and
 
 ## Make positions from existing drawing
 
-- **Spotlight ▸ Lighting ▸ Create Pipe from Shape**: each selected line or open polyline
+- **Production ▸ Lighting ▸ Create Pipe from Shape**: each selected line or open polyline
   becomes a pipe (a polyline's middle points become corners). The shapes are replaced.
-- **Spotlight ▸ Lighting ▸ Convert to Hanging Position**: selected lines, arcs and open
+- **Production ▸ Lighting ▸ Convert to Hanging Position**: selected lines, arcs and open
   polylines become positions in place. An arc becomes a bowed run, a polyline a cornered
   one. Loose devices in reach then hang on them.
 
 Both use the kind, diameter and Z set in the Lighting Pipe tool.
-**Spotlight ▸ Rigging/Braceworks ▸ Convert to Truss** turns selected lines, arcs and open
+**Production ▸ Rigging ▸ Convert to Truss** turns selected lines, arcs and open
 polylines into box truss instead.
 
 ## Set up a position in Object Info
@@ -99,13 +99,13 @@ A device placed with the Lighting Device tool near a position hangs on it. The
 tool's **Along Position** mode hangs a whole row in one click. See
 [Lighting devices](lighting-devices.md).
 
-If devices were placed first, or have come loose, select them and choose **Spotlight ▸
+If devices were placed first, or have come loose, select them and choose **Production ▸
 Lighting ▸ Attach Selected Devices and Hoists to Positions**. To even them out choose
 **Space Devices Evenly** (between the two end devices) or **Spread Devices Along
 Position** (over the whole run).
 
 A hung device follows its position when the position moves, is reshaped or changes
-height. **Select Lighting Devices on This Position** (Spotlight ▸ Lighting, or the
+height. **Select Lighting Devices on This Position** (Production ▸ Lighting, or the
 right-click menu) selects everything on the same position.
 
 ## Position Summary
@@ -117,6 +117,8 @@ it with how many and the total. Each line has a small key of that type's symbol.
   how it looks.
 - Drag its round handle to move it; it then follows the position at that offset.
   **Summary Placement ▸ Reset** puts it back beside the name.
+- Until you drag it, a summary that would cover something moves clear by itself (see
+  [Where labels go](rigging.md#where-labels-go)).
 
 ## Number the units on a position
 
@@ -124,17 +126,17 @@ Each position keeps its own unit numbering: **Auto Number from** (start) **by** 
 and **Numbering Direction** (From start or From end of the run). Click **Auto Number** to
 number the devices on it in order along it.
 
-**Spotlight ▸ Lighting ▸ Auto Number Positions** (⌥⇧⌘O) does the same for every
+**Production ▸ Lighting ▸ Auto Number Positions** (⌥⇧⌘O) does the same for every
 selected position, or every position in the drawing when none is selected. It is one
 undo step.
 
 To give each device the next unit number as it is hung, turn on **Number units on
-hanging positions** in **Spotlight ▸ Spotlight Settings ▸ Spotlight Preferences…**. For
+hanging positions** in **File ▸ Document Settings ▸ Production Preferences…**. For
 channels and other fields see [Numbering](numbering.md).
 
 ## Change Trim Height of System
 
-Select one level run and choose **Spotlight ▸ Rigging/Braceworks ▸ Change Trim Height of
+Select one level run and choose **Production ▸ Rigging ▸ Change Trim Height of
 System…** (also in Object Info and the right-click menu).
 
 1. **Move**: **Connected** (this run and those joined to it) or **Entire System**.
@@ -150,7 +152,7 @@ See [Rigging](rigging.md) for hoists and loads.
 A schematic view draws a position flat in 2D (a boom, tower or raked truss seen from the
 front, for example) while staying linked to the 3D rig.
 
-1. Choose **Spotlight ▸ Visualization ▸ Create Schematic View…** (available once the
+1. Choose **Production ▸ Visualization ▸ Create Schematic View…** (available once the
    drawing has a hanging position).
 2. Pick the **Hanging Position** and the **Projection**: Top, Front, Back, Left, Right or
    Unfolded Face.

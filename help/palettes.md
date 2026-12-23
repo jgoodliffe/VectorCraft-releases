@@ -11,7 +11,7 @@ arrange them: docked, floating, stacked as tabs or folded away to an edge tab.
 ## The default layout
 
 - **Left**: **Basic** at the top, **Tool Sets** under it.
-- **Right**: **Object Info**, **Showcase** and **Navigation**, one above the other.
+- **Right**: **Object Info**, **Live Preview** and **Navigation**, one above the other.
 - **Edge tabs**: the **Resource Manager** as a vertical tab on the drawing's right edge,
   and **Attributes** as a tab at the drawing's bottom left.
 - **Snapping** is a floating palette, hidden until you open it.
@@ -109,11 +109,11 @@ It starts as a vertical tab on the right edge of the drawing: click the tab to s
 out. See [Resource Manager](resource-manager.md), which also covers the larger
 **Resource Browser** (**Window ▸ Palettes ▸ Resource Browser**, ⌘R).
 
-## Showcase
+## Live Preview
 
-The **Showcase** palette drives DMX in the drawing: where it comes from (the console live,
+The **Live Preview** palette drives DMX in the drawing: where it comes from (the console live,
 or a recording), a timeline, and buttons for live DMX, rewind, play and pause, stop,
-loop, record, and a lit 3D view. See [Showcase](showcase.md).
+loop, record, and a lit 3D view. See [Live Preview](showcase.md).
 
 ## Visualization, Lights and Cameras
 
@@ -123,7 +123,7 @@ tab lists every lighting device (on or off, colour, level, cue, select and focus
 Lights** and **Cameras** open it at those tabs.
 
 **Window ▸ Palettes ▸ Walkthrough & Camera Paths** opens the **Walkthrough & Camera Paths**
-window. See [Showcase](showcase.md) and [Walkthroughs](walkthroughs.md).
+window. See [Live Preview](showcase.md) and [Walkthroughs](walkthroughs.md).
 
 ## Working Planes
 

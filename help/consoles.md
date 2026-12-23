@@ -76,7 +76,7 @@ In VectorCraft:
 
 1. Patch the drawing with the same universes and addresses as the desk. **File ▸ Export ▸
    grandMA Patch (CSV)…** writes a patch for the desk, or exchange the rig through MVR (below).
-2. Choose **Spotlight ▸ Showcase ▸ Visualiser**, set **Source** to **Live DMX**, choose
+2. Choose **Production ▸ Live Preview ▸ Visualiser**, set **Source** to **Live DMX**, choose
    **sACN E1.31 (UDP 5568)**, and click **Start input**.
 3. The status reads `sACN · N universes · N packets` once data arrives. VectorCraft joins the
    multicast group of each patched universe; if joining fails it says so and only unicast
@@ -116,7 +116,7 @@ plus supports, screens and lasers.
 
 MVR-xchange moves MVR commits between stations on your local network without saving files.
 
-1. Choose **Spotlight ▸ MVR-xchange ▸ MVR-xchange…**.
+1. Choose **Production ▸ MVR-xchange ▸ MVR-xchange…**.
 2. Under **Local Station (Host)** set the **Station Name**, **Group** and **TCP Port**, then
    click **Start MVR-xchange Station**. The line turns to "● Listening on …".
 3. Other stations on the network are listed under **Seen peers**. Click

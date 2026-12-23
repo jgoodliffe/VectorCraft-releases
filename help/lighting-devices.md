@@ -17,7 +17,7 @@ from a **fixture type** kept in the drawing.
 - **File ▸ Import ▸ GDTF Fixture Types…** (or **Import GDTF…** in the Resource Manager)
   reads `.gdtf` files you already have, with their DMX modes, wheels, plan view and 3D
   model.
-- **Spotlight ▸ GDTF ▸ From GDTF Share…** fetches types from gdtf-share.com with your own
+- **Production ▸ GDTF ▸ From GDTF Share…** fetches types from gdtf-share.com with your own
   account. See [GDTF and MVR](gdtf-mvr.md).
 
 The drawing's types are listed under **Fixture Types** in the Resource Manager. Click
@@ -29,7 +29,7 @@ outlines as ordinary symbols you can edit and use as device symbols.
 
 ## Place devices
 
-Pick the **Lighting Device** tool (Lighting tool set). Its Tool bar has three groups:
+Pick the **Lighting Device** tool (Lighting tool set). Its Tool bar has these groups:
 
 - **Insertion mode**: Single Click, Rotational or Distributed (below).
 - **Type** (Generic or one of the drawing's fixture types). For a fixture type, also
@@ -37,6 +37,10 @@ Pick the **Lighting Device** tool (Lighting tool set). Its Tool bar has three gr
   (Ellipsoidal, Fresnel, PAR, Flood / Cyc, LED Wash, Moving Spot, Moving Wash,
   Followspot) and an optional **Symbol** to draw with instead.
 - **Along Position**, with its own options.
+- **Automatic Numbering** (the 1 2 button): on, each device you place on a hanging
+  position takes the next unit number there. It is the drawing's **Number units on
+  hanging positions** setting in Spotlight Preferences, and starts off. A row hung
+  with Along Position is numbered by **Units from** instead.
 
 | Mode | What you do |
 |---|---|
@@ -46,9 +50,10 @@ Pick the **Lighting Device** tool (Lighting tool set). Its Tool bar has three gr
 | Along Position | Click a hanging position: a row of devices hangs along it (see below). |
 
 A device placed near a hanging position hangs on it: it takes the position's name and
-trim height and moves with it. The reach is about 8 printed millimetres (at least 14
-screen pixels). If **Number units on hanging positions** is on in Spotlight
-Preferences, each one also takes the next unit number on that position. See
+trim height and moves with it. **Pick radius**, in the tool's preferences (the button
+at the right end of the Tool bar), sets how near the click must be: 14 screen pixels,
+and never less than 8 printed millimetres, to start with. A larger or smaller radius
+changes both in proportion. It is remembered on this computer, not in the drawing. See
 [Hanging positions](hanging-positions.md).
 
 ### Hang a row of devices
@@ -64,9 +69,57 @@ Preferences, each one also takes the next unit number on that position. See
 With Number, each device sits centred in an equal share of the run. The devices face
 square off the run and are numbered along it. The whole row is one undo step.
 
-To tidy devices that are already hung, select them and choose **Spotlight ▸ Lighting ▸
+To tidy devices that are already hung, select them and choose **Production ▸ Lighting ▸
 Space Devices Evenly** (the end ones stay, the rest are spaced between) or **Spread
 Devices Along Position** (spread over the whole run).
+
+## Edit Lighting Device
+
+One window holds everything about a device. Open it by double-clicking a device with the
+Selection tool, with right-click ▸ **Edit Lighting Device…**, with **Edit Device…** at the
+top of Object Info, or from **Production ▸ Lighting**. Its pages are:
+
+| Page | What is on it |
+|---|---|
+| Identity & Patch | Type and DMX mode, unit number, channel, dimmer, address, circuit, purpose, wattage, stock and user fields. |
+| Position & Focus | Mounting, X, Y, Z, rotation, focus point or pan and tilt, throw, focus notes, hanger, safety bond and weight. |
+| Optics | Zoom within the lens's range, beam and field angle, falloff, a second angle for an oval beam and its turn, iris, edge softness, the four shutters with a picture of the gate, lamp, colour temperature and level. |
+| Colour & Gobos | Gel or wheel colour, gobos and their rotation, frame size and accessories. |
+| Cells & Parts | Each cell of a multi-cell unit, accessory data and the parts that turn on their own. One device at a time. |
+| 2D & 3D Look | Symbol or built-in outline, Draw Beam, Focus Line and Light On. |
+| Label Legend | Which legend the device uses, what it shows, Reset Labels, and **Edit Label Legends…**. |
+
+The picture beside the page follows what you type. **Beam** shows the light on the floor
+or a wall at its throw, with the beam edge solid, the field edge dashed and their sizes
+beneath. **Plan Symbol** shows the symbol with its labels.
+
+- **OK** applies everything as one undo step. **Cancel**, the close button or Escape leave
+  the drawing as it was. Return presses OK and Escape cancels while no box is being typed in.
+- A value that can't be used is explained beside its box, and OK waits until it is
+  corrected. A DMX address that overlaps another patch and a unit number already used on
+  the same position are warned of beside the box, and OK still accepts them.
+- With several devices selected, a box whose values differ reads **(varies)** and is left
+  alone unless you type in it. To empty it on all of them, right-click it ▸ **Clear on All**.
+- **⟲** beside a box takes back what you changed there.
+- Gobo pictures are loaded from Object Info; the window picks among those already there.
+  Custom record fields are edited in Object Info.
+
+### Beam and lens settings
+
+These are set per unit and shape the plan beam, the 3D beam, renders and light levels:
+
+- **Zoom**: where a zoom is set, between the two ends of its fixture type's range.
+- **Beam Angle** and **Falloff** (how far past the beam the field reaches, in percent)
+  replace the type's figures. Typing a **Field Angle** sets the falloff that reaches it.
+- **Beam Angle 2** makes the beam oval: Beam Angle is then across the light and this is the
+  other way. **Beam Turn** turns the oval, anticlockwise as seen from the light.
+- **Iris Closed** narrows the beam, to 15% of its width at 100.
+  The gobo and the shutters keep their size. A console with an iris channel sets the
+  iris instead.
+
+A light with a measured (IES) file uses a calculated beam instead once you set its own
+angles. A DMX look that changes zoom or frost takes the place of the oval.
+Pixel-mapped bars lit pixel by pixel keep their round pixel beams.
 
 ## Edit a device in Object Info
 
@@ -85,10 +138,11 @@ The top rows set how it is drawn and behaves:
 | Symbol / Outline | A symbol in the drawing to draw with, or **Built-in outline** and the outline to use. |
 | X, Y, Rotation | Where it is and which way it faces. |
 | Label Legend | The **Drawing's legend**, another legend, or **No labels**. See [Label legends](label-legends.md). |
+| Bar 1, Drum, Head 2 tilt… | Only for a fixture whose housing has parts that turn on their own: the angle of each, in degrees. See [Effect lights that turn](#effect-lights-that-turn). |
 | Draw Beam | Draws in plan where the beam (solid) and field (dashed) meet the focus point's height. |
 | Focus Line | With a focus set: draws this device's focus line even while Show Focus Lines is off. |
 | Light On | Off: the device gives no light in 3D views and renders. |
-| Invert Pan / Tilt | For live DMX, MVR and console exchange when the fixture is hung so its pan or tilt runs the other way. |
+| Invert (Pan, Tilt) | Two tick boxes. For live DMX, MVR and console exchange when the fixture is hung so its pan or tilt runs the other way. |
 | Labels: Reset Labels | Shown after you have dragged labels. Puts them back where the legend draws them. |
 
 Then come the data fields:
@@ -99,12 +153,45 @@ Then come the data fields:
 | Control | Channel, Dimmer, Address (universe.address), Universe, DMX Address, DMX Footprint, System |
 | Power | Circuit Name, Circuit Number, Wattage, Lamp |
 | Look | Color, Gobo 1, Gobo 2, Gobo Rotation, Color Temperature, Frame Size, Accessories |
+| Optics | Zoom, Beam Angle, Falloff, Beam Angle 2, Beam Turn, Iris Closed (see [Beam and lens settings](#beam-and-lens-settings)) |
 | Aim | Focus, Pan, Tilt, Z, Level (%) |
 | Stock | Weight (kg), Inventory Number, Purchase Price, Rental Price |
 | User | User Field 1 to User Field 10 |
+| Focus session | Shutter Top, Shutter Bottom, Shutter Left, Shutter Right, Edge Softness, Dimmer Law, Focus Notes |
+| Hanging hardware | Hanger, Hanger Quantity, Hanger Weight (kg), Safety Bond |
 
 Notes on some fields:
 
+- **Shutter Top, Bottom, Left** and **Right** are the framing shutter cuts, named as seen
+  from the light. Each has how deep the blade is in (0 to 100 percent) and how far it is
+  turned (-45 to 45 degrees). Typed as one value, as in a schedule or Find and Modify,
+  write `40% 10°` or just `40`. Object Info offers them for ellipsoidals and for fixture
+  types with a framing module. A type that doesn't say, such as one with no channel list,
+  gets them when it is drawn as a moving spot or followspot. A unit with cuts entered
+  always shows them.
+
+  The cuts shape the beam everywhere it is drawn: the outlines and light levels in plan,
+  the beams in 3D, Lit views and Render Image. A blade at 50% reaches the middle of the
+  beam, and a positive angle turns it anticlockwise as seen from the light. **Top** is the
+  top of the beam as you stand behind the light. When a console moves a head, its blades
+  turn with the head. A console can also move the blades themselves (below).
+- **Edge Softness** (0 to 100 percent) is how soft the beam is focused, for a unit focused
+  off the gate or with diffusion in. At 0, or empty, it is sharp. It softens the blades and
+  the gobo in pools on floors and walls and in haze, the blades in light levels, and both in
+  Render Image (whose haze shows the blades, not the gobo). A console's frost and focus
+  channels soften them too ([Focus and frost](showcase.md#focus-and-frost)), and the softest
+  applies.
+- **Dimmer Law** is Linear, Square Law, S Curve or Non-Dim. It is a record only. Views and
+  light levels use the curve of the dimmer the unit is patched to (see [Power planning](power-planner.md)).
+- **Focus Notes** say what to do with this unit at focus. The Focus Chart prints them
+  after the focus point's notes, and lists shutter cuts in a **Shutters** column.
+- A field left empty is not set, and nothing is printed for it.
+- **Hanger** is the clamp or hanger the unit hangs by: choose a generic kind from its
+  menu or type your own. **Hanger Weight (kg)** is what one weighs, and an empty **Hanger
+  Quantity** means one once either is filled in. VectorCraft holds no weights for hardware:
+  only a weight you enter is added to the device's total in rigging weights and load
+  reports. **Safety Bond** is Yes, No or not set. Select several devices to set them
+  together. The [Accessory Summary](paperwork.md) counts the hangers and safety bonds.
 - **Address** takes `1.101` (universe 1, address 101) or just an address. **Universe**
   and **DMX Address** are the same data split in two. See [DMX patch](dmx-patch.md).
 - **Color**: type a gel name. For a type whose GDTF has a colour wheel, **Wheel** picks
@@ -116,8 +203,10 @@ Notes on some fields:
 - **Pan** and **Tilt** aim a device that has no focus point: pan turns from the
   device's front, tilt rises from straight down (0° is down, 90° is level). With a focus
   point they read "Aimed at its focus point".
-- **Throw Distance** (shown under Tilt when it can be worked out) is the distance from
-  the lens to the focus point, or along the pan and tilt to the floor.
+- **Throw Distance** (shown under Tilt) is the distance from the lens, and says what it
+  was measured to: the focus, or along the pan and tilt the floor or a stage deck in the
+  way. Walls and scenery are not counted. A beam that never lands (level or upward) has
+  no throw. With several devices selected it gives the range, and how many never land.
 - **Level (%)** is the dimmer level used in photometric estimates. See
   [Photometrics](photometrics.md).
 
@@ -126,8 +215,8 @@ and the status bar says so.
 
 ### Organise device fields
 
-Choose **Edit…** beside **Parameters** in Object Info, or open **Spotlight ▸
-Spotlight Settings ▸ Spotlight Preferences… ▸ Lighting Device Parameters**.
+Choose **Edit…** beside **Parameters** in Object Info, or open **Production ▸
+File ▸ Document Settings ▸ Production Preferences… ▸ Lighting Device Parameters**.
 
 1. Select **All Fields** and click **New Layout**. Give it a name, such as
    *Electrician*. Use **Duplicate** to start from an existing layout.
@@ -144,7 +233,7 @@ schedules, CSV and Lightwright. You can undo layout changes.
 
 ### Add custom lighting parameters
 
-In **Spotlight Preferences ▸ Lighting Device Parameters**, choose **New Parameter
+In **Production Preferences ▸ Lighting Device Parameters**, choose **New Parameter
 Group…**. Name the group *Rental*, add a *Daily rate* number and a *Returned*
 Boolean, and set their defaults. Text, integer, dimension, pop-up and date fields
 are also available. You can also edit an existing record format and select
@@ -164,7 +253,7 @@ an unused User field](paperwork.md#map-custom-parameters).
 
 ### Share a layout between drawings
 
-1. In **Spotlight Preferences ▸ Lighting Device Parameters**, select a named
+1. In **Production Preferences ▸ Lighting Device Parameters**, select a named
    layout and choose **Export Layout…**. To start from **All Fields**, choose
    **New Layout** first.
 2. In the other drawing, choose **Import Layout…** and open the `.vclayout`
@@ -192,11 +281,79 @@ and is blank when they differ. Type a value and press Return to give it to all o
 (one undo step). The **Instrument Schedule** is another way to edit many devices: see
 [Paperwork](paperwork.md).
 
+## Effect lights that turn
+
+Some bundled effect lights have parts that move apart from the rest: the two bars of a
+spider, the drum of a derby, a dome, the mirror bars of the IVL Carré and the small heads
+of a party bar. Each such part has its own row in Object Info. The angle is measured from
+the pose the unit is drawn in; a part that goes right round takes any angle. Use it to set
+up a still picture, or for a unit that runs on its own programs.
+
+Where the fixture's DMX mode has channels for a part, live DMX and recorded DMX move it
+instead. Tilt and pan channels set the angle. A rotation channel turns the part at a speed
+that follows the channel. In a recording it is timed by the recording, so scrubbing shows the
+same angle every time, and a part keeps its place when the console changes its speed, as a
+rotating gobo does. No maker gives a speed, so half a turn a second at full is an estimate.
+
+Beams, haze, light levels and rendered images follow the part. The plan symbol shows the
+unit as drawn. The Carré's mirrors move, but the preview does not bounce its laser off
+them.
+
+## Shutters a console drives
+
+A profile whose DMX mode has blade channels takes its framing from the console. This
+happens wherever the console lights the drawing: live Art-Net or sACN in Lit (Live Preview)
+and the Visualiser, and DMX recordings played back.
+
+- While the console drives the unit, its blades replace the **Shutter** fields. A channel at
+  0 leaves that blade out, so a console that hasn't touched the blades shows an open beam.
+- When the console isn't driving the unit, the typed fields apply again. Nothing is written
+  to the drawing.
+- A mode without blade channels keeps the typed fields all the time.
+- Many library profiles come with their blade channels, among them Robe ESPRITE, FORTE,
+  T1 Profile and BMFL; Martin ERA, MAC Encore Performance, MAC Viper, MAC Ultra
+  Performance and MAC 2000 Performance II; Ayrton Diablo, Domino, Eurus, Ghibli, Huracán,
+  Khamsin, Levante, Perseo and Rivale; Chauvet Maverick Force, Force S, Storm 2 and MK3
+  Profile CX; and the GLP impression S500 Profile. Pick the mode the light is set to. Where
+  a maker doesn't say which way a blade or the frame turns, check it against the real light.
+
+The channels come from the library profile or the fixture's GDTF: **Blade1** to **Blade4** are the top, right,
+bottom and left blade, as seen from the light. In the channel list they read **Blade top,
+end A** and so on, and **Frame rotation** turns all four blades together. The gobo stays
+where it is. A GDTF can also give a second, soft-edged blade on a side (**BladeSoft1A** and
+the like); whichever of the two reaches further in is drawn, a soft one with a soft edge.
+
+A mode drives each blade in one of two ways:
+
+- **Two ends** (A and B). Each moves one end of the edge, so unequal values turn the blade.
+  GDTF doesn't say which end is A; VectorCraft takes the first one met going clockwise
+  round the beam as seen from the light (the left end of the top blade).
+- **Insertion and angle** (A and angle). A is how far in the blade is, and the angle turns
+  it about its middle, up to 45° either way.
+
+Positive angles and frame rotation turn anticlockwise as seen from the light. If the file
+gives no range, angles run from -45° to 45°. If your fixture moves the other way or from
+the other end, check its DMX chart. A library profile with no blade channels needs the
+maker's GDTF. A fixture type imported before blade channels were read
+has to be imported again.
+
+## Floor mounting
+
+A lighting device is **Hung** by default. Set **Mounting** to **Floor** in Object Info (or pick Floor in the Lighting Device tool's mode bar before placing) for a unit that stands on the floor, a deck or a stand: its base sits on the layer's elevation plus the device's **Z** (0 on the floor; set **On Surface** and it also stands on the top of the deck, platform, ramp, stair or site model under it, with Z the height above that. The Lighting Device tool sets On Surface for floor units), the yoke rises above it and the head sits on top, with the beam pointing straight up at rest. Pan and tilt, focus points, beams, shadows, the Visualiser, Lit view and Render Image all follow. **Tilt** for a floor unit without a focus point is measured from straight up.
+
+A conventional unit stands on a base plate and post instead of a clamp, a panel or blinder on one plate with a stirrup saddle, a long bar or batten on a wide plate at each end; a moving head stands on its own case; an imported model or linear bar with no base of its own is given generic plates. In plan a dashed outline shows the base for the family (a round plate, a plate at each end, or the rounded case). A focus point is hit exactly, hung or on the floor: the aim is solved through the lens, not the body's middle. A floor device is taken off any hanging position, adds nothing to a hoist or rig load, and is listed as **Floor** in the Position column (a "(Floor)" row in the channel map). In MVR it is written turned over and comes back as a floor unit. Changing Mounting is one undo step. Older drawings open with every device hung.
+
+## Wall mounting
+
+Set **Mounting** to **Wall** (Object Info, or Wall in the Lighting Device tool's mode bar) for a unit fixed to a wall. The wall is the plane **behind** the unit: its back faces the wall along its plan rotation, half the body's depth behind the position the plan symbol is drawn at (so a long followspot stands wholly in front of it), and the beam leaves the wall at rest, level toward the unit's front. **Z** is the mounting height above the layer's elevation (a unit changed to Wall from the floor or a position goes to 2.4 m). A pixel tube is held by a pair of tube clips near its ends (a small plate, a short post and a band round the tube). A conventional unit or bar hangs on a wall bracket (a plate with screws, an arm and a gusset; a bracket at each end of a long bar, one saddle under a panel); a moving head or imported model sits base to wall on a plate behind its base, the yoke pointing out, and its head clears the wall through the whole pan and tilt range. **Tilt** without a focus point is measured down from level, **Pan** turns it along the wall; a focus point is hit within a few millimetres. The unit number sits once on the body (on a thin tube or bar, centred on the bar itself) with a tight gap cut in the lines beneath it, as for a hung or floor unit. A fixture imported from an MVR whose file names no body style is drawn as the body its GDTF suggests (a long thin one as a bar or tube, a mover with pan and tilt as a moving head, by beam type for the rest), so a wall bar or panel arrives as a bar or panel. In plan the wall is a heavy line behind the unit, and the unit is drawn as its laid-back body seen from above (the outline of each solid, bracket and plate included, cut to what the print shows at 1:100), not as its hung top view. Its labels keep off the wall line and the bracket: those anchored at the back stand beside the bracket, the others are moved out in front of it, and labels that would meet are stacked toward the front. A wall unit is taken off any hanging position, adds nothing to a hoist or rig load, and is listed as **Wall** in the Position column (a "(Wall)" row in the channel map). In MVR it is written laid back against its wall with the origin on the wall and comes back a wall unit. Older drawings open with every device hung.
+
 ## Accessories
 
 Add top hats, half hats, barn doors, irises, gobo rotators and colour scrollers to a
 device:
 
+- with the **Lighting Accessory** tool, pick the kind and click the device (see
+  [Lighting tools](tools-lighting.md#lighting-accessory));
 - click **+** beside **Accessories** in Object Info and pick one (its typical weight is
   shown), or
 - type names into the Accessories field, separated by commas (`Top Hat, Scroller`).
@@ -231,33 +388,37 @@ and they are checked for patch overlaps. A GDTF type whose DMX mode has several 
 emitters gives its devices that many cells automatically, left to right; changing to a
 mode without them clears the cells.
 
-With **Fill devices with their colour** on in Spotlight Preferences, each cell fills its
+With **Fill devices with their colour** on in Production Preferences, each cell fills its
 part of the body with its own gel colour.
 
 ## Replace, convert and tidy
 
-- **Spotlight ▸ Lighting ▸ Replace Lighting Device…** (⌥⇧⌘R): makes the selected devices
+- **Production ▸ Lighting ▸ Replace Lighting Device…** (⌥⇧⌘R): makes the selected devices
   another type. Choose the type and mode (or outline and symbol) in the dialog. Unit
   numbers, channels, patch, circuits, position and focus stay; tick **Colour**,
   **Gobos**, **Purpose** and **Accessories** to keep those too.
-- **Spotlight ▸ Lighting ▸ Convert to Lighting Device**: each selected symbol becomes a
+- **Production ▸ Lighting ▸ Convert to Lighting Device**: each selected symbol becomes a
   device drawn by that symbol, hung on a position in reach. Record fields named like
   device fields (Channel, Unit Number and so on) fill the device's data. If you select
   loose drawing instead of symbols, it becomes one device drawn by a new symbol (the
   symbol goes in the Resource Manager).
-- **Spotlight ▸ Lighting ▸ Lighting Symbol Maintenance…**: a window listing each type of
+- **Production ▸ Lighting ▸ Lighting Symbol Maintenance…**: a window listing each type of
   device in the drawing, how many there are, the symbols they draw with and what they
   disagree on (symbol, weight, wattage, DMX footprint). **Make Consistent** brings every
   device of that type into line with the most common value (a blank never wins over a
   set value).
-- **Spotlight ▸ Lighting ▸ Attach Selected Devices and Hoists to Positions** hangs
+  A drawing keeps the fixture symbols it was saved with. If the library now has a modelled
+  body for some of them, **Redraw Symbols** draws those from the body, seen from above.
+  Symbols you edited, or that an earlier version drew differently, are counted apart under
+  **Redraw Edited Symbols**, which replaces your changes. Either is one undo step.
+- **Production ▸ Lighting ▸ Attach Selected Devices and Hoists to Positions** hangs
   selected loose devices on the position in reach.
 
 ![Lighting Symbol Maintenance](../images/lighting-devices-maintenance.png)
 
 ### Select devices
 
-From **Spotlight ▸ Lighting** (all but the first are also in the **Lighting Device**
+From **Production ▸ Lighting** (all but the first are also in the **Lighting Device**
 submenu of a device's right-click menu):
 
 - **Select All Lighting Devices**
@@ -266,9 +427,22 @@ submenu of a device's right-click menu):
 - **Turn Lighting Devices On/Off**: switches the selected devices off, or on again if
   they are all off.
 
+### Locate Symbol and Edit
+
+Right-click a device ▸ **Lighting Device** (or **Production ▸ Lighting**):
+
+- **Locate Symbol** opens the Resource Manager at the device's fixture type, or for a
+  Generic device drawn by a symbol, at that symbol.
+- **Edit Fixture Type…** opens the type's editor in the Resource Manager; **Edit Symbol**
+  opens the symbol on the canvas.
+
+With several devices selected they need to share one type or symbol. Both items are
+greyed, with the reason shown when you point at them, for devices that differ and for a
+Generic device with a built-in outline.
+
 ### Create Labels…
 
-**Spotlight ▸ Lighting ▸ Create Labels…** puts a plain text object under each selected
+**Production ▸ Lighting ▸ Create Labels…** puts a plain text object under each selected
 object, showing its Name, Object type, Class or Layer, or a device's Channel, Unit
 Number, Position, Purpose, Color or Address. Set the text height in printed millimetres.
 These labels are ordinary text and don't update. For labels that follow the data, use a
@@ -313,7 +487,7 @@ In a 3D view, **View ▸ Show ▸ Show Light Beams** draws beams sized from each
 
 ## Inventory and Equipment List
 
-**Spotlight ▸ Lighting Reports ▸ Inventory and Equipment List…** counts everything the
+**Production ▸ Lighting Reports ▸ Inventory and Equipment List…** counts everything the
 drawing uses (devices by type, accessories, truss, hoists, rigging points, cables and
 more) against what you own. Type how many you own in **Owned**; **Short** shows in red
 what you need to hire in. **Copy as CSV** copies the list. For other reports see
@@ -321,16 +495,14 @@ what you need to hire in. **Copy as CSV** copies the list. For other reports see
 
 ## Limits
 
-- Devices have about 40 data fields; Vectorworks keeps more (shutter cuts, template,
-  dimmer law and others). Record formats can stand in for missing ones. See
-  [Records](records.md).
+- Devices have about 50 data fields; Vectorworks keeps more (template and others). Record
+  formats can stand in for missing ones. See [Records](records.md).
 - Cells on a second DMX break get no address, and devices drawn from a symbol aren't
   filled per cell.
 - The Lighting Device tool has no hanging-hardware option, no pick-radius setting and
-  no automatic-numbering toggle of its own (use Spotlight Preferences).
+  no automatic-numbering toggle of its own (use Production Preferences).
 - The fixture library's types draw from the eight built-in outlines unless they come
   from GDTF.
-- There is no Device Edit dialog or Locate Symbol command.
 
 ## See also
 

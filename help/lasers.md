@@ -2,15 +2,14 @@
 
 [← Guide](README.md)
 
-> **Safety: this is a visual preview, not a laser safety calculation.** VectorCraft does
-> not work out maximum permissible exposure (MPE), nominal ocular hazard distance, a laser
-> class, or the rules for scanning the audience. The power you type only sets how bright the
-> preview looks. Do not use VectorCraft to approve a laser show. Laser safety belongs to a
-> qualified laser safety officer and your local regulations.
+> **Safety:** the beams are a visual preview. The [safety planning aid](#safety) estimates
+> hazard distances, but laser safety belongs to a qualified laser safety officer and your
+> local regulations. Do not use VectorCraft to approve a laser show.
 
 A Laser object lets you place a laser in the plan, aim it, give it a figure or an ILDA show,
 patch it, and see its beams cutting through haze and its figure landing on scenery in the
-[Visualiser](visualiser.md) and in the drawing's Lit view.
+[Visualiser](visualiser.md). [Laser fixtures from the library](#laser-fixtures-from-the-library)
+throw beams there too.
 
 ![A laser placed in plan, with its scan edges dashed, and the three lasers of the demo rig](../images/laser-plan.png)
 
@@ -29,7 +28,7 @@ There are two ways.
 
 **From the menu**
 
-1. Choose **Spotlight ▸ Effects ▸ Add Laser**.
+1. Choose **Production ▸ Effects ▸ Add Laser**.
 2. A laser appears at the middle of the view, aimed down the plan toward the audience, and is
    selected.
 
@@ -56,15 +55,33 @@ Select the laser. Object Info shows:
 | **Refresh** | Points in the longest frame and the repeat rate it gives. Turns to a warning colour below about 25 Hz, when a real figure flickers |
 | **Channel**, **Universe**, **DMX Address** | Its patch, if any |
 | **DMX Mode** | The seven channels (below) |
-| **Safety** | "Visual preview only. Not an MPE or hazard-distance calculation." |
+| **Divergence**, **Beam Diameter**, **Audience Below**, **Show in plan** | Inputs for the [safety planning aid](#safety): NOHD and audience result are shown below them. |
 
 Built-in figures in the **Content** pop-up are Dot, Fan, Circle, Square, Triangle, Star,
 Cross and Wave.
 
+## Laser fixtures from the library
+
+A laser in the fixture library, such as a Laserworld CS-1000RGB or a GLP impression Laser, is placed,
+hung, focused, patched and counted like any other lighting device. In the Visualiser it throws a
+fan of beams from its window along its aim, and it lights no pool on the stage.
+
+- **Color** in Object Info colours its beams. **Channel** puts it in cues.
+- With live or recorded DMX it reads its own mode: dark when all its channels are at zero, else at
+  its dimmer, in the colour it mixes. A moving head turns. Channels that choose or move a figure
+  are not followed.
+- It can have a track on the [effects timeline](#effects-timeline), which can play any figure on it.
+- Power and scan angle are the maker's where we have them. Otherwise they are the same as a new
+  Laser object's.
+- The [safety planning aid](#safety) does **not** assess it, and says so. For that, add a Laser object
+  with the figures from the maker's data sheet.
+
+Units that are mostly LED effects with a small laser added light the stage as LED fixtures do.
+
 ## Play an ILDA show
 
 1. Select the laser (or several lasers).
-2. Choose **Spotlight ▸ Effects ▸ Import ILDA Show…**, or click **ILDA…** beside Content in
+2. Choose **Production ▸ Effects ▸ Import ILDA Show…**, or click **ILDA…** beside Content in
    Object Info.
 3. Choose a `.ild` file.
 
@@ -102,7 +119,7 @@ that channel, and a laser with no channel is not cued and stays on. **Master** a
 
 ## See it in the Visualiser
 
-1. Choose **Spotlight ▸ Showcase ▸ Visualiser**.
+1. Choose **Production ▸ Live Preview ▸ Visualiser**.
 2. Raise **Haze** if the beams look faint (the default 18% shows them).
 
 ![A fan, a circle and a star from three lasers in haze, with the figures landing on the scenery](../images/laser-lit.png)
@@ -125,9 +142,76 @@ carries a universe and address. A step-by-step recipe is in
 console or another visualiser). Treat the laser as a placeholder fixture there until you have
 checked it.
 
+## Effects timeline
+
+The **Effects timeline** in the Visualiser inspector plays timed laser clips, and clips for
+[water, flame and pyro devices](effects.md#effects-timeline), on the show
+clock, the same clock the cue stack and recorded clips use.
+
+### Build a timeline
+
+1. Place one or more lasers (the Laser tool, or laser fixtures from the library) and open the Visualiser.
+2. Under **Effects timeline**, choose **Add track** and pick a laser. Each track drives one laser.
+3. Press **Add clip**. A four second clip lands at the playhead on the chosen track (click a track name to choose it).
+4. Select the clip to set what it plays: **Own content** (the laser's ILDA show, or its pattern), a **Frame range** of that show, or a built-in figure. A frame range loops at the laser's frame rate.
+5. Set **Fade in** and **out** in seconds.
+6. For keyframes, pick a parameter (Intensity, Red, Green, Blue, Size, Rotation, Offset X, Offset Y), set the value, move the playhead inside the clip and press **Key at playhead**. Each key has its own easing to the next one; before the first key and after the last the value holds. Offsets shift the figure before size and rotation apply, so they turn with Rotation.
+
+### Edit on the timeline
+
+| Do | To |
+|---|---|
+| Click the ruler, or drag along it | Scrub the show clock |
+| Drag a bar | Move the clip, also to another track |
+| Drag a bar's left or right end | Trim it. Trimming the start keeps the content where it was on the clock |
+| Scroll sideways | Pan |
+| Pinch, or Ctrl-scroll | Zoom. **-**, **+** and **Fit** do the same |
+| **Snap** | Clip starts always land on frames of the show clock. With Snap on, lengths do too |
+
+Each drag is one undo step, made when you let go. Every change is undoable and saved with the drawing. Older drawings open with an empty timeline.
+
+### How it joins the other inputs
+
+- While a clip is playing on a laser, the timeline sets that laser's content, level, colour, size and rotation. The chosen Source (plot, fade, cue stack, console, recording) is not read for that laser, so it shows even with no console connected.
+- Outside its clips a laser follows the Source as before.
+- **Master** and **Blackout** always apply.
+- On one track, the clip that started last plays alone. On two tracks that drive the same laser, the lower track wins.
+- Clips end exclusive, so clips placed edge to edge hand over on one frame.
+- With MTC or LTC chasing, the timeline follows the incoming timecode exactly as cues do.
+
+## Safety
+
+**This is a planning aid only. It is not a substitute for a laser safety officer, a
+site-specific risk assessment, an approval where one is needed, or local regulation. Do
+not use it to approve a show.**
+
+Enter what the laser's data sheet says: the three powers, **Divergence** (mrad) and **Beam
+Diameter** (mm). VectorCraft then shows, in Object Info:
+
+- **NOHD**, the nominal ocular hazard distance: how far from the laser the beam can still
+  exceed the exposure limit for a 0.25 s blink. Shown static (the scan has stopped) and
+  with the scan running.
+- **Audience**: whether the hazard zone reaches the audience, and by how many metres.
+
+The audience is every seat of every visible **Seating Layout** (a head 1.7 m above the
+seat's floor). For a standing audience tick **Audience Below** and set a height above the
+layer. Tick **Show in plan** to draw the hazard zone in the plan view.
+
+In the Visualiser inspector, **Laser safety** lists every laser with power, NOHD and
+margin, draws the hazard zones in red (brighter where they reach people), and can copy or
+save a text report. The check assumes full output, full scan, no scenery in the way, and
+the static NOHD.
+
+It does not cover pulsed or non-visible lasers, mirrors and reflective surfaces, aircraft,
+binoculars, equipment failure, or beam attenuation and interlocks. The formulas are listed
+in the Laser safety section of docs/VISUALISER.md.
+
 ## Limits
 
-- No hazard calculation of any kind (see the safety note).
+- The effects timeline has tracks for lasers and effect devices only (not lights), with no per-track merge mode, no
+  crossfade between overlapping clips and no audio waveform. A clip plays the laser's own
+  ILDA show, not another file. A track whose laser was deleted shows a red mark and plays nothing.
+- The safety planning aid covers visible continuous lasers only; see [Safety](#safety) for what it leaves out.
 - The preview does not model a real projector's brightness, colour accuracy or scanning on
   curved surfaces. For an ILDA file with several projector numbers, only the first one's frames play.
 - Windows and Vulkan are not checked on a real system. No physical laser or laser controller

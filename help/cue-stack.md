@@ -15,12 +15,12 @@ right-hand column ([The Visualiser](visualiser.md)).
 ## Look first: the drawing's cues
 
 A cue in the stack recalls a **look**: one of the drawing's own lighting cues (the levels
-by channel you made in **Spotlight ▸ Visualization ▸ Cues…**, see
-[Showcase](showcase.md#use-cues)). Make the looks first, then string them into the stack.
+by channel you made in **Production ▸ Visualization ▸ Cues…**, see
+[Live Preview](showcase.md#use-cues)). Make the looks first, then string them into the stack.
 
 ## Make a cue stack
 
-1. Open the Visualiser: **Spotlight ▸ Showcase ▸ Visualiser**.
+1. Open the Visualiser: **Production ▸ Live Preview ▸ Visualiser**.
 2. Under **Cue stack**, click **Add cue**. It takes the look you are working with (the
    crossfade target, the active stack look, or the drawing's active look) and numbers
    itself after the last cue.
@@ -153,9 +153,9 @@ can run under timecode with no console.
 ### Record a clip
 
 1. Start live input ([Live DMX](live-dmx.md)). Keep the Visualiser's Source on
-   **Live DMX**, or use **Start Live DMX** in the Showcase palette.
+   **Live DMX**, or use **Start Live DMX** in the Live Preview palette.
 2. Under **Recorded clips**, tick **Arm**. (It reads "Start listening to Art-Net or sACN
-   in Showcase to record." until you are listening.)
+   in Live Preview to record." until you are listening.)
 3. Click **Record**. A red line shows the time and where on the timeline it began.
 4. Run the lighting from the console.
 5. Click **Stop**.
@@ -216,4 +216,4 @@ a clip holds dark may not take over from a cue.
 - [The Visualiser](visualiser.md)
 - [Live DMX](live-dmx.md)
 - [Walkthroughs: Record a rehearsal and play it back from timecode](walkthroughs.md#record-a-rehearsal-and-play-it-back-from-timecode)
-- [Showcase](showcase.md)
+- [Live Preview](showcase.md)

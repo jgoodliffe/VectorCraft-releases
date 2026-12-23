@@ -23,7 +23,7 @@ What VectorCraft reads from a GDTF file:
 - the DMX modes, with their channels, footprints and every DMX break;
 - power, weight, luminous flux, beam and field angles, zoom range, pan and tilt ranges;
 - the colour and gobo wheels: colour swatches, and gobo pictures from the `wheels` folder
-  (PNG, JPEG or SVG), which the type's devices project in Lit (Showcase);
+  (PNG, JPEG or SVG), which the type's devices project in Lit (Live Preview);
 - emitters and filters, used to colour what a mode's channels mix;
 - the 3D model, used in 3D views, and its overall height;
 - the SVG Top view, used as the plan symbol (otherwise an outline sized from the model).
@@ -44,7 +44,7 @@ device of that type and click **Edit GDTF Data…** in Object Info; see
 GDTF Share (gdtf-share.com) holds fixture files published by makers and users. You need
 your own free account there.
 
-1. Choose **Spotlight ▸ GDTF ▸ From GDTF Share…** (or click **GDTF Share…** in the
+1. Choose **Production ▸ GDTF ▸ From GDTF Share…** (or click **GDTF Share…** in the
    Resource Manager's fixture section).
 2. Type your **User name** and **Password** and click **Sign In**. The password goes only
    to gdtf-share.com; VectorCraft keeps the session, not the password.
@@ -91,6 +91,7 @@ second copy, because objects are matched by UUID.
 ## Lasers, LED walls and aiming in MVR
 
 - **Lasers** go out as fixtures with a generated GDTF and come back as lasers ([Lasers](lasers.md)).
+- **Water jets, flame projectors and pyro** go out as fixtures with a generated GDTF per kind and come back as effect devices with their type, DMX patch and settings ([Effects](effects.md#mvr)).
   That GDTF has not yet been opened in another program.
 - **LED walls** keep their tile, pitch, bow, omitted panels and data and power setup
   ([LED walls](led-walls.md)). Another program reads the wall as plain geometry.
@@ -148,9 +149,9 @@ the file is written:
 You need to be signed in to GDTF Share. The update runs in the background, as one undo
 step, then the export goes ahead.
 
-## Send to Vision
+## Send to Vectorworks Vision
 
-**File ▸ Send to Vision** exports the whole drawing as an MVR (glTF models, GDTF fixtures)
+**File ▸ Send to Vectorworks Vision** exports the whole drawing as an MVR (glTF models, GDTF fixtures)
 into a "VectorCraft Vision" folder in the system's temporary folder, and opens it in
 Vision if an app whose name starts with "Vision" is in Applications. Otherwise the status
 bar says where the file is, for Vision or another visualiser.
@@ -201,7 +202,7 @@ Interoperability with an external audio application still needs confirmation.
 
 ## MVR-xchange
 
-Open **Spotlight ▸ MVR-xchange ▸ MVR-xchange…**. Use a trusted network.
+Open **Production ▸ MVR-xchange ▸ MVR-xchange…**. Use a trusted network.
 Other stations can request the published drawing. Choose **Local only**
 before starting for a private exchange on this computer. In that mode
 use a numeric loopback address such as `127.0.0.1:5801`. Each station
@@ -255,6 +256,6 @@ needs a different listening port. Discovery and advertising stay off.
 - [Lighting devices](lighting-devices.md)
 - [Consoles and exchange](consoles.md)
 - [Live DMX](live-dmx.md)
-- [Showcase](showcase.md) for live DMX from a console
+- [Live Preview](showcase.md) for live DMX from a console
 - [Files](files.md) for every format
 - [Opening files](opening-files.md)

@@ -21,6 +21,10 @@ images, prints and published sets.
 **With a viewport**: on a design layer, choose **View ▸ Create Viewport…** and pick **New
 sheet layer…**. Type the sheet number, name and paper there. See [Viewports](viewports.md).
 
+**With the plot and the model on it**: **View ▸ New Plot and Model Sheet…** makes the sheet and
+both viewports, and works out the scales. See
+[Viewports](viewports.md#a-plot-sheet-and-a-model-sheet).
+
 **In Tools ▸ Organization…**: the Sheet Layers tab has **New…**, **Duplicate** (copies the
 sheet and what is on it) and **Delete**.
 
@@ -54,7 +58,7 @@ sets the design layers' page instead: see [Layers and classes](layers-classes.md
 
 - **Viewports** of the design layers, at any scale: see [Viewports](viewports.md).
 - **The title block**: see [Title blocks](title-blocks.md).
-- **Paperwork**: schedules, keys, hookups and worksheets placed with **Spotlight ▸ Lighting
+- **Paperwork**: schedules, keys, hookups and worksheets placed with **Production ▸ Lighting
   Reports ▸ Place Report on Layer** stay linked to the drawing. See
   [Paperwork](paperwork.md).
 - Notes, dimensions and anything else you draw, in paper millimetres.
@@ -87,7 +91,8 @@ sheet layers, the design layers go out as one page at the active layer's scale.
 - **PNG** or **JPEG** (with **Quality** 10–100).
 
 One sheet saves as one file; several go into a folder you choose, named after the drawing
-and each sheet. For a lit 3D picture use **File ▸ Export ▸ Render (lit 3D view)…**: see
+and each sheet. It can also draw the current view, or several saved views in one go: see
+[PDF and images](pdf-images.md). For a lit 3D picture use **File ▸ Export ▸ Render (lit 3D view)…**: see
 [Rendering](rendering.md).
 
 ![The Export Image dialog](../images/sheets-image.png)
@@ -134,7 +139,10 @@ printers are found, the dialog says so; use Open in Preview.
 - **Images, one per sheet**, with the same resolution and format choices as Export Image.
 - **DWG of the drawing** and **Vectorworks (.vwx) of the drawing**.
 - **Saved views**: tick views to send each as a PDF of the drawing as that view shows it
-  (or of its sheet, if the view's active layer is a sheet).
+  (or of its sheet, if the view's active layer is a sheet). A view that holds a 3D view is
+  sent as that view, fitted to one page whose size you choose beside **Page for 3D views**
+  (A3 landscape to begin with). Wireframe, hidden-line and shaded views go as line and
+  colour drawings; a Lit view is rendered into a picture, which takes a moment.
 
 Tick the sheets, choose what to write, click **OK** and pick a folder. Files are named
 after the drawing and each sheet or view, for example `Hamlet - LX-1 Lighting Plot.pdf`.

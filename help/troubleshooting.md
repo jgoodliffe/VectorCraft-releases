@@ -17,6 +17,8 @@ VectorCraft and click **Open Anyway**. Full steps: [Install and update](install.
   silicon and Intel). An older release may say "Apple silicon only" in its notes.
   **Apple menu ▸ About This Mac** shows "Chip: Apple M…" on Apple silicon.
 - VectorCraft needs macOS 11 or later.
+- On an Intel Mac, versions 0.9.40, 0.9.41 and 0.9.42 do not open. Download 0.9.43 or later
+  by hand.
 - Download the zip again and unpack it with Finder; some unzip tools break the app's
   signature.
 
@@ -58,8 +60,8 @@ symbols, record formats and empty layers) and **Tools ▸ Compress Images…**.
 ## The 3D view is slow
 
 - Try another render style (**View ▸ Render Style**, or the View bar). Wireframe and Shaded
-  are the lightest; Lit (Showcase) is the heaviest.
-- In Lit (Showcase), only the sixteen brightest lights cast shadows (up to 1,024 lights are drawn). Turning off
+  are the lightest; Lit (Live Preview) is the heaviest.
+- In Lit (Live Preview), only the sixteen brightest lights cast shadows (up to 1,024 lights are drawn). Turning off
   **View ▸ Show ▸ Show Light Beams** saves work too.
 - Show less: **View ▸ Layer Options ▸ Active Only** (`⌥⌘3`), or hide layers and classes
   you don't need in 3D.

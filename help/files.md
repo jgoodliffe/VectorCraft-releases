@@ -35,7 +35,7 @@ format, the menu item for it, and where to read more.
 | grandMA patch CSV | | **grandMA Patch (CSV)…** | [Paperwork](paperwork.md) |
 | Cable list CSV | | **Cable List (CSV)…** | [Cables and power](cables-power.md) |
 | Record data CSV | **Tools ▸ Database ▸ Import Records from CSV…** | **Tools ▸ Database ▸ Export Records to CSV…** | [Records](records.md) |
-| Worksheets: CSV, Excel `.xlsx` | worksheet **Import…** (also `.xls`, tab-separated, DIF, SYLK) | worksheet **Export ▸ CSV…** / **Excel Workbook (.xlsx)…** | [Worksheets](worksheets.md) |
+| Worksheets: CSV, Excel `.xlsx` | **File ▸ Import ▸ Worksheet…** (also `.xls`, tab-separated, DIF, SYLK) | **File ▸ Export ▸ Worksheet…** (CSV, tab-separated, `.xlsx`) | [Worksheets](worksheets.md) |
 
 ![File ▸ Export: every format VectorCraft writes](../images/files-menu-export.png)
 
@@ -82,7 +82,7 @@ they go straight to the save dialog, named after the drawing (for example
 
 - **Lightwright XML** exchanges instrument data with Lightwright. Export it, edit in
   Lightwright, and import it back: rows are matched to devices by their ID (or by
-  position and unit number). For a live two-way link, use **Spotlight ▸ Lighting
+  position and unit number). For a live two-way link, use **Production ▸ Lighting
   Reports ▸ Lightwright Data Exchange…**. See [Paperwork](paperwork.md).
 - **Console patches** go out as ETC Eos CSV (for Eos, Nomad, Gio and Apex), USITT ASCII
   (`.asc`), or grandMA CSV (grandMA2 and grandMA3, with positions in metres).

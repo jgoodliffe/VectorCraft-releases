@@ -19,6 +19,14 @@ No. Download it from the
 [releases page](https://github.com/jgoodliffe/VectorCraft-releases/releases/latest);
 there is no licence key or account.
 
+### Is it open source?
+
+It has an open-source licence, the GNU Affero General Public License, version 3. You can
+use, change and share it. If you share it, pass on the same licence and the source code.
+The source code is not published online yet; you can ask about it on the
+[issues page](https://github.com/jgoodliffe/VectorCraft-releases/issues). The drawings and
+exports you make are yours and are not covered by it. See [Licence and terms](terms.md).
+
 ### Which computers does it run on?
 
 Macs with macOS 11 or later, Apple silicon or Intel: the download is one universal
@@ -141,7 +149,7 @@ VectorCraft**. Only attach drawings you are free to share publicly. More in
 
 ### Is there help inside the app?
 
-**Help ▸ VectorCraft Help** gives a short tour, **Help ▸ Keyboard Shortcuts** lists every
+**Help ▸ VectorCraft Manual** (⇧⌘/) opens this manual inside the app, with search, **Help ▸ Keyboard Shortcuts** lists every
 key, and **Help ▸ Release Notes** opens the notes for each version.
 
 ## See also

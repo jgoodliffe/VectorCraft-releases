@@ -154,9 +154,14 @@ are numbered 2.1, 2.2 and so on, and the row's own line (marked ▾) holds its f
    - **Record**: objects with this record format attached;
    - **Class**, **Layer**: objects in this class or on this layer;
    - **Type**: the object type, as Object Info names it ("Hoist", "Lighting Device"…).
+   - **Symbol**: placed instances of this symbol.
+
+   **Add Search Conditions** adds conditions like those of Custom Selection.
 4. Optionally choose a **Sort** column and **Descending**.
 5. Optionally choose **Summarise by**: one sub-row per value of that column. Numbers in the
-   other columns are added up, and text shows only where every object agrees.
+   other columns are added up, and text shows only where every object agrees. **And by…**
+   adds further columns that must match too, and **Add up…** limits the totals to the columns
+   you tick.
 6. Optionally type a condition in **And where**: a formula worked out for each object.
    Only the objects for which it is true are listed, for example
    `AND('Rigging Hire'.'Day Rate'>10, HASRECORD("Rigging Hire"))`.
@@ -203,17 +208,29 @@ totals over every object the condition holds for: `=AREA(ISTYPE("Space"))`, or
 
 ## Make a report with Create Report…
 
-**Spotlight ▸ Lighting Reports ▸ Create Report…** makes a worksheet with a heading row and
-one database row, then opens it.
+**Tools ▸ Create Report…** builds a worksheet for you in four steps. The first rows of the
+report show under the steps as you choose, and you can go back to any step.
 
 ![Create Report](../images/worksheets-create-report.png)
 
-1. Type a **Name**.
-2. Choose **Objects of type** (or Any), **In class** (or Any) and **With record** (or
-   None).
-3. Under **Columns**, tick the standard columns: Name, Type, Class and Layer.
-4. For lighting devices, tick the device fields you want as columns.
-5. Click OK. The record's fields are added as columns too.
+1. **What to list**: all objects, a type of object, a symbol (its placed instances), a record
+   format (the objects carrying it) or what a search finds. A search takes the same conditions
+   as **Tools ▸ Custom Selection…**, and **Use a Saved Selection** copies one of those. You can
+   also keep to one class or layer.
+2. **Columns**: tick fields from those the listed objects have: name, quantity, type, class,
+   layer, size and place, lighting device fields, record fields and plug-in parameters. **Up**
+   and **Down** set their order.
+3. **Group and total**: objects that match in every **Group** column share a row. **Add up**
+   totals a column's numbers in those rows and in a totals row at the bottom. A column that
+   is neither shows only what every object in the row agrees on. **Sort by** orders the rows.
+4. **Name**: **Place on Drawing** makes the worksheet and puts it on the active layer as a
+   live table. **Keep as Resource** only makes the worksheet, and opens it.
+
+For a count of each kind of fixture, list the type *Lighting Device*, choose the instrument
+type and **Quantity**, group by the type and add up the quantity.
+
+The result is an ordinary worksheet with a heading row, a database row and, when a column
+adds up, a totals row. Edit it like any other. One Undo takes the report away.
 
 ## Put a worksheet on a drawing
 
@@ -222,7 +239,7 @@ as a live table, with its formats, merged cells, column widths and row heights. 
 layer it is placed inside the top-left corner of the title block border; on a design
 layer, at the centre of the view.
 
-**Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸ Worksheet** places the file's
+**Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Worksheet** places the file's
 first worksheet. To show another one, choose it from the **Worksheet** pop-up in Object
 Info.
 
@@ -231,20 +248,32 @@ drawing changes and prints in the PDF.
 
 ![The sample's sheet LX-4: Rigging Costs worksheet and Record Report](../images/worksheets-lx4.png)
 
-## Export
+## Export a worksheet
 
-Choose **Export ▸ CSV…** or **Export ▸ Excel Workbook (.xlsx)…** in the worksheet window.
-Both save the worksheet as it prints, with each database row replaced by its objects. The
-`.xlsx` file keeps numbers as numbers, with the cell formats, merged cells and column
-widths.
+Choose **File ▸ Export ▸ Worksheet…**, **Export…** in the worksheet window, or **Export…** on
+a worksheet in the Resource Manager. In **Export Worksheet**, choose:
+
+- **File**: CSV, tab-separated text (`.tsv`) or an Excel workbook (`.xlsx`).
+- **Cells**: the whole sheet, or the cells selected in the worksheet window. A selected
+  database row brings every object it lists.
+- **Formulas**: write their results as shown, or keep the formulas. Text files keep a formula
+  only if a spreadsheet understands it; the others are written as results. A selection, and a
+  sheet with database rows, are always written as results, because the formulas would point
+  at other cells.
+
+A workbook keeps numbers as numbers, with the cell formats, merged cells and column widths.
+The text files are UTF-8 with a byte-order mark, so Excel reads accents. In them, text that
+starts with `=`, `+`, `-` or `@` gets an apostrophe in front, so a spreadsheet doesn't run
+it as a formula. Importing the file here shows the text as it was.
 
 ## Import a spreadsheet
 
 You can import CSV, tab-separated text (`.tsv`, `.txt`), Excel (`.xlsx`, `.xls`), DIF
-(`.dif`) and SYLK (`.slk`) files.
+(`.dif`) and SYLK (`.slk`) files. Text files may be UTF-8, Excel's "Unicode Text" (UTF-16)
+or Windows text. Their cells come in as text and numbers, never as formulas.
 
-- **Into a new worksheet**: click **Import…** under Worksheets in the Resource Manager. The
-  new worksheet is named after the file.
+- **Into a new worksheet**: choose **File ▸ Import ▸ Worksheet…**, or click **Import…** under
+  Worksheets in the Resource Manager. The new worksheet is named after the file.
 - **Into the open worksheet**: click **Import…** in the worksheet window. The cells go in
   from the selected cell.
 

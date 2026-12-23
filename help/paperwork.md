@@ -6,12 +6,12 @@ Schedules, hookups, pull lists, magic sheets and console patch files, all made f
 lighting devices in the drawing. Reports placed in the drawing follow the plot as it
 changes and print with their sheet.
 
-Everything here is under **Spotlight ▸ Lighting Reports**, except the file exchanges,
+Everything here is under **Production ▸ Lighting Reports**, except the file exchanges,
 which are in **File ▸ Import** and **File ▸ Export**.
 
 ## The Instrument Schedule window
 
-**Spotlight ▸ Lighting Reports ▸ Instrument Schedule…** opens a spreadsheet of every
+**Production ▸ Lighting Reports ▸ Instrument Schedule…** opens a spreadsheet of every
 lighting device: Position, Unit Number, Inst Type, Wattage, Purpose, Channel, Address,
 Dimmer, Color, Gobo 1, Focus and Notes.
 
@@ -30,7 +30,7 @@ Each change is one undo step.
 
 ![The Instrument Summary & Patch Check window over the Instrument Schedule](../images/paperwork-windows.png)
 
-**Spotlight ▸ Lighting Reports ▸ Instrument Summary & Patch Check…** counts the devices by
+**Production ▸ Lighting Reports ▸ Instrument Summary & Patch Check…** counts the devices by
 type and wattage, with a total, and shows:
 
 - **Connected load** in kW (from each type's wattage) and the total device weight.
@@ -42,7 +42,7 @@ For the full patch, see [DMX patch](dmx-patch.md).
 ## Place a report in the drawing
 
 1. Make the sheet or design layer you want it on the active layer.
-2. Choose **Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸** and a report.
+2. Choose **Production ▸ Lighting Reports ▸ Place Report on Layer ▸** and a report.
 
 On a sheet layer the table goes inside the top-left corner of the border; on a design
 layer it goes in the middle of the view. It is selected, so you can set it up straight
@@ -67,16 +67,19 @@ away in Object Info. Drag it like any other object.
 | Seating Report | Every row of the seating layouts, with its seats and their numbers. |
 | Video Report | Every video screen: image size, projector, brightness, LED tiles and power. |
 | Video Signal Flow | Each media source and the screen it feeds, with resolution, position and circuit. |
+| Site Equipment | Every site object (marquees, cabins, mats, fencing, cable ramps) with count, length and weight, and totals by type. |
+| Space Report | Every room (from the [Space tool](tools-building-shell.md#space)) by number, with name, use, ceiling height, area, perimeter and volume, then a total for each use and for all spaces. Flags a number used twice or missing, a very small room and a low ceiling. |
+| Mic Patch | Each microphone, the stage-box input it is on and its console channel, in box and input order, with clashes flagged; then how full each stage box is. See [Audio/Video tools](tools-audio-video.md#microphone). |
 | Door and Window Schedule | Every door and window in the walls (D1…, W1…) with its size. |
-| Accessory Summary | Every accessory hung on the devices, counted, with weight. |
+| Accessory Summary | Every accessory hung on the devices, counted, with weight; then the clamps and hangers (with any weights you entered) and safety bonds recorded on them. |
 | Shop Order | Devices by type, accessories, gel and gobos to order, each with spares added. |
 | Channel Map | A row per position with its channels in order along the run. |
 | Focus Chart | Devices grouped by focus point, for the focus session. |
 | Record Report | Every object with a chosen record format attached, a column per field. |
 | Worksheet | One of the file's worksheets (see [Worksheets](worksheets.md)). |
 
-Power & Data Schematic is also in **Spotlight ▸ Cable/Power Planning**, and Hoist Report in
-**Spotlight ▸ Rigging/Braceworks Reports**.
+Power & Data Schematic is also in **Production ▸ Cable/Power Planning**, and Hoist Report in
+**Production ▸ Rigging Reports**.
 
 ![A channel hookup, colour pull, key and cable inventory placed on sheet LX-3](../images/paperwork.png)
 
@@ -108,7 +111,7 @@ Select the table and use Object Info. What it offers depends on the report.
 The schedule-style reports (Cable Inventory, Power & Data Schematic, Line-Set Schedule,
 Hoist Report, Truss Inventory, the seating and video reports, Door and Window Schedule,
 Accessory Summary, Sheet Transmittal, Focus Chart, Record Report and Worksheet), Shop
-Order, Channel Map, Cut Sheets and Video Signal Flow have fixed columns and show only
+Order, Channel Map, Cut Sheets, Site Equipment, Space Report, Mic Patch and Video Signal Flow have fixed columns and show only
 their row count.
 
 ### Split a long report over sheets
@@ -143,7 +146,7 @@ layout in the **Layout** pop-up to apply it to the selected table.
 
 ## Generate Paperwork
 
-**Spotlight ▸ Lighting Reports ▸ Generate Paperwork…** makes several reports at once, each
+**Production ▸ Lighting Reports ▸ Generate Paperwork…** makes several reports at once, each
 on a sheet layer of its own. It needs at least one lighting device in the drawing.
 
 1. Tick the reports under **Schedules and reports**: Instrument Schedule, Channel Hookup,
@@ -178,7 +181,7 @@ They don't follow later changes to the plot: generate again to bring them up to 
 
 ![The Inventory and Equipment List window](../images/paperwork-inventory.png)
 
-**Spotlight ▸ Lighting Reports ▸ Inventory and Equipment List…** lists what the drawing
+**Production ▸ Lighting Reports ▸ Inventory and Equipment List…** lists what the drawing
 uses, by category (lighting devices, accessories, truss, hoists, rigging points, cables,
 audio, power, video, scenery), against what you own.
 
@@ -189,17 +192,9 @@ What you own is saved with the drawing.
 
 ## Create Report
 
-**Spotlight ▸ Lighting Reports ▸ Create Report…** builds a worksheet that lists objects:
-
-1. Give it a **Name**.
-2. Choose which objects: **Objects of type**, **In class** and **With record** (each can be
-   Any or None).
-3. Tick the **Columns**: Name, Type, Class and Layer, plus device fields when the type is
-   Lighting Device, plus every field of the chosen record.
-4. Click OK. The new worksheet opens.
-
-Place it in the drawing with **Place Report on Layer ▸ Worksheet**, or from the
-[Worksheets](worksheets.md) window.
+**Tools ▸ Create Report…** builds a worksheet that lists and totals the objects you choose,
+such as a count of fixtures by type. See
+[Make a report with Create Report](worksheets.md#make-a-report-with-create-report).
 
 ## Exchange device data as CSV
 
@@ -218,7 +213,7 @@ Keep the `__UID` column as the first column, or the import is refused.
 
 ## Lightwright
 
-**Spotlight ▸ Lighting Reports ▸ Lightwright Data Exchange…** keeps the drawing and a
+**Production ▸ Lighting Reports ▸ Lightwright Data Exchange…** keeps the drawing and a
 Lightwright show in step through Lightwright's Automated Actions XML file. Devices are
 matched by their UID, including multi-cell rows and accessory rows.
 

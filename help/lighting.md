@@ -4,7 +4,7 @@
 
 VectorCraft's Spotlight features take a lighting plot from an empty venue to the
 paperwork and the console. This page shows the usual order of work, with a link to the
-page for each part, the layout of the **Spotlight** menu and what Spotlight Preferences
+page for each part, the layout of the **Spotlight** menu and what Production Preferences
 set.
 
 ## The order of work
@@ -41,7 +41,7 @@ or focus along a path. See [Focus](focus.md).
 
 ### 5. Numbers and patch
 
-Number channels, units, dimmers and circuits with Spotlight Numbering, then patch DMX
+Number channels, units, dimmers and circuits with Device Numbering, then patch DMX
 addresses in the DMX Patch window and check for conflicts. See [Numbering](numbering.md)
 and [DMX patch](dmx-patch.md).
 
@@ -68,7 +68,7 @@ cables cut to stock lengths. Place loudspeakers, screens, projectors and LED wal
 
 Estimate light levels with photometers and photometric grids, and look at the rig in a
 lit 3D view, following a console live over sACN or Art-Net. See
-[Photometrics](photometrics.md) and [Showcase](showcase.md).
+[Photometrics](photometrics.md) and [Live Preview](showcase.md).
 
 ### 9. Paperwork and exchange
 
@@ -86,36 +86,35 @@ place them on sheet layers, and send the rig to a console, Lightwright or Vision
 
 | Item | What is in it |
 |---|---|
-| **Spotlight Settings ▸ Spotlight Preferences…** | Settings for the whole drawing (below). |
-| **Spotlight Numbering…** (⌥⇧⌘N) | Number devices: [Numbering](numbering.md). |
+| **Device Numbering…** (⌥⇧⌘N) | Number devices: [Numbering](numbering.md). |
 | **Find and Modify…** | Find objects by their data and change them: [Selection](selection.md). |
 | **Lighting ▸** | DMX Patch…, Auto Number Positions (⌥⇧⌘O), Focus Lighting Devices… (⌥⇧⌘F), Focus Lighting Devices Along Path…, Replace Lighting Device… (⌥⇧⌘R), Convert to Lighting Device, Convert to Hanging Position, Label Legend Manager… (⌥⇧⌘L), Create Label Legend from Lighting Device…, Assign Legend to Lighting Devices…, Create Labels…, Lighting Symbol Maintenance…; then Attach Selected Devices and Hoists to Positions, Create Pipe from Shape, Space Devices Evenly, Spread Devices Along Position, Turn Devices to Their Focus Points, Show Focus Lines; then the Select … Lighting Devices commands and Turn Lighting Devices On/Off. |
-| **Lighting Reports ▸** | Generate Paperwork…, Instrument Schedule…, Instrument Summary & Patch Check…, Place Report on Layer ▸ (every report), Lightwright Data Exchange…, Inventory and Equipment List…, Create Report…: [Paperwork](paperwork.md). |
-| **Showcase ▸** | DMX Recording: [Showcase](showcase.md). |
+| **Lighting Reports ▸** | Generate Paperwork…, Instrument Schedule…, Instrument Summary & Patch Check…, Place Report on Layer ▸ (every report), Lightwright Data Exchange…, Inventory and Equipment List…: [Paperwork](paperwork.md). |
+| **Live Preview ▸** | DMX Recording: [Live Preview](showcase.md). |
 | **Cable/Power Planning ▸** | Power Report…, Cable Report…, circuit assignment, running and bundling cables, Power & Data Schematic: [Cables and power](cables-power.md). |
-| **Rigging/Braceworks ▸** | Change Trim Height of System…, truss, house points, drops, bridles, loads, Reset Braceworks IDs: [Rigging](rigging.md). |
-| **Rigging/Braceworks Reports ▸** | Load Overview, Rigging Report…, Hoist Report: [Rigging](rigging.md). |
+| **Rigging ▸** | Change Trim Height of System…, truss, house points, drops, bridles, loads, Reset Rigging IDs: [Rigging](rigging.md). |
+| **Rigging Reports ▸** | Load Overview, Rigging Report…, Hoist Report: [Rigging](rigging.md). |
 | **Event ▸** | Create Room…, Stage…, Stair…, Screen…, Lectern…, Views…, decks from shapes, Event Capacity and Exits, Import Guest List…: [Event design](event-design.md). |
-| **Visualization ▸** | Create Schematic View… ([Hanging positions](hanging-positions.md)) and Cues… ([Showcase](showcase.md)). |
+| **Visualization ▸** | Create Schematic View… ([Hanging positions](hanging-positions.md)) and Cues… ([Live Preview](showcase.md)). |
 | **GDTF ▸** | From GDTF Share…: [GDTF and MVR](gdtf-mvr.md). |
 | **MVR-xchange ▸** | MVR-xchange…: [GDTF and MVR](gdtf-mvr.md). |
 
 The Spotlight tools are in the **Lighting** tool set (Lighting Device, Focus Point,
-Spotlight Numbering, Photometer, Photometric Grid) and the **Rigging** tool set (Straight
+Device Numbering, Photometer, Photometric Grid) and the **Rigging** tool set (Straight
 Truss, Lighting Pipe, Hoist, Rigging Point, Insert Load). See
 [Lighting tools](tools-lighting.md) and [Rigging tools](tools-rigging.md).
 
-## Spotlight Preferences
+## Production Preferences
 
-**Spotlight ▸ Spotlight Settings ▸ Spotlight Preferences…** holds settings that are saved
+**File ▸ Document Settings ▸ Production Preferences…** holds settings that are saved
 in the drawing, so everyone who opens it gets the same.
 
-![Spotlight Preferences](../images/lighting-prefs.png)
+![Production Preferences](../images/lighting-prefs.png)
 
 | Section | Setting |
 |---|---|
-| Classes | The class new **lighting devices**, **hanging positions**, **focus points** and **data tags** go in, whatever class is active. **Standard** uses VectorCraft's own class for each. |
-| Placing devices | **Number units on hanging positions**: a device hung on a position takes the next unit number there. **Label legend**: the drawing's legend ([Label legends](label-legends.md)). **Fill devices with their colour**: in plan, print and export each device's body takes the colour of the gel in its Color field. |
+| Classes | The class new **lighting devices**, **hanging positions**, **focus points** and **data tags** go in, whatever class is active. **Standard** uses VectorCraft's own class for each. **Devices' class from** a field (Position, Purpose or any other) with a **Class prefix** puts each device in the class named by the prefix and the field's value, such as `Use-Front`, and keeps it there as the field changes. A missing class is made with the look of the class devices otherwise use. A device with the field empty keeps its class, and so does a locked one. |
+| Placing devices | **Number units on hanging positions**: a device hung on a position takes the next unit number there. **Label legend**: the drawing's legend ([Label legends](label-legends.md)). **Fill devices with their colour**: in plan, print and export each device's body takes the colour of the gel in its Color field. A device drawn by a symbol has the symbol's largest closed outline filled; its smaller parts, and a body drawn solid black, keep their own colours. |
 | Focus | **Turn devices to their focus points** (auto-focus) and **Show focus lines**: see [Focus](focus.md). |
 | Universes | A name, system, protocol and notes for each DMX universe: see [DMX patch](dmx-patch.md). |
 | Lighting Device Parameters | Save [Object Info layouts](lighting-devices.md#organise-device-fields) with named groups, field order and visibility for lighting devices. |
@@ -124,7 +123,7 @@ Changes take effect straight away and can be undone.
 
 ## Limits
 
-- Spotlight Preferences can't set a class by field value, and devices drawn from a
+- Production Preferences can't set a class by field value, and devices drawn from a
   custom symbol aren't filled with their colour.
 - Load and light-level figures are planning estimates. They don't replace a rigger's or
   engineer's calculation, or a light meter.
@@ -137,4 +136,4 @@ Changes take effect straight away and can be undone.
 [Data visualization](data-visualization.md) · [Photometrics](photometrics.md) ·
 [Rigging](rigging.md) · [Soft goods](soft-goods.md) · [Stage decks](stage-decks.md) ·
 [Loudspeakers](loudspeakers.md) · [Video](video.md) · [Cables and power](cables-power.md) ·
-[Event design](event-design.md) · [Showcase](showcase.md) · [GDTF and MVR](gdtf-mvr.md)
+[Event design](event-design.md) · [Live Preview](showcase.md) · [GDTF and MVR](gdtf-mvr.md)

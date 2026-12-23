@@ -105,7 +105,7 @@ The instrument data exchange (**File ▸ Export ▸ Instrument Data (CSV)…** a
 - **Worksheets**: a database row can list the objects carrying a format, and read fields as
   `'Rigging Hire'.'Day Rate'`. `RECORDFIELD("Record", "Field")` reads a field outside a
   database row. See [Worksheets](worksheets.md).
-- **Record Report**: **Spotlight ▸ Lighting Reports ▸ Place Report on Layer ▸ Record
+- **Record Report**: **Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Record
   Report** places a table listing every object with a format: Object, Layer, Class, then
   one column per field. Choose the format from the **Record** pop-up in Object Info, and
   tick **Hide Empty Columns** to drop columns with no values. See
@@ -117,7 +117,7 @@ The instrument data exchange (**File ▸ Export ▸ Instrument Data (CSV)…** a
 - **Label legends** can show a record field on lighting devices as `Record.Field`. See
   [Label legends](label-legends.md).
 - **Tools ▸ Custom Selection…** selects by record field values, and
-  **Spotlight ▸ Find and Modify…** sets a record field on every object it finds. See
+  **Production ▸ Find and Modify…** sets a record field on every object it finds. See
   [Selection](selection.md).
 
 ![Sheet LX-4 in the sample: the Rigging Hire Record Report beside the Rigging Costs worksheet](../images/worksheets-lx4.png)

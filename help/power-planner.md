@@ -1,0 +1,99 @@
+# Power planner
+
+[← Guide](README.md)
+
+**Production ▸ Cable/Power Planning ▸ Power Planner…** plans where a show's power comes from and
+goes to. It builds on the distributors described in [Cables and power](cables-power.md).
+
+> The planner is a planning aid only. Have a qualified electrician check the power design
+> before it is built. Every sheet it makes says so.
+
+## Supplies
+
+Choose a preset and **Place supply**: generators by kVA, single-pole connector supplies and
+venue supplies, for UK or EU 230/400 V and US 120/208 V. A generator's kVA is checked against
+its load. The ratings are generic, not any maker's.
+
+## The kit library
+
+The kit library holds your own distros and breakouts: name, standard, input connector and
+rating, rows of output ways (count, connector, rating) and how many you own. It is saved in
+the VectorCraft settings folder. **Import…** merges a library file; items with the same name
+are replaced. **Export…** writes one. **Place selected** copies the item into the drawing and
+places one, so the file stays complete without your library. Ways may differ in rating; a
+way is overloaded against its own rating.
+
+## Power-patch
+
+**Power-patch unpatched loads** puts each load that is not yet on a way onto a distro:
+
+- Devices on one hanging position stay together on the nearest distro with room.
+- A position too big for any one distro is split, each load going to the nearest with room.
+- Each load goes on the least-loaded leg, so L1, L2 and L3 stay balanced.
+- Loads with no wattage are skipped and listed as warnings. Dimmer racks and supplies are not used.
+
+The whole patch is one undo step.
+
+## Feeder lengths
+
+A feeder's length is plan distance × factor + height difference + slack. Set the factor and
+slack in the planner, and a distro's height in its feed point. To follow a real run instead,
+select an open polyline and the distro it feeds, then **Use selected polyline as route**: the
+length is the line's length plus height and slack.
+
+## Voltage drop and changes of voltage
+
+Give each feeder's **size** (mm²) and **conductor** in the planner's *Voltage drop* table, or
+in the fed distro's Object Info. The table shows, for each feeder, the current, the volts and
+per cent lost along it, and the per cent lost all the way from the supply. A total over the
+**Drop limit** (5 % unless you change it) is marked there, in the warnings, on the cable
+schedule and on the one-line diagram.
+
+A circuit is listed too when a power cable is drawn from its distro to its loads: its own
+cables are added to the distro's total. The schedule only counts the circuits with no figure; the planner says why for
+each. Each of those cables needs its size stated in Object
+Info; **Confirm** accepts the usual size for that kind of cable.
+
+A distro whose voltage differs from that of the one feeding it is worked as a transformer:
+the power passes on, so the current in its feeder goes as the voltages (20 A at 115 V is
+10 A at 230 V). A warning asks you to check that there really is one.
+
+There is no figure, and the reason is given, when a size is missing or is not one that
+IEC 60228 lists (AWG sizes are not), when aluminium is below 16 mm², when a three-phase
+distro is fed from a single-phase one, or when the chain does not reach a supply. One missing
+feeder leaves everything beyond it without a total. **≥** (*at least*, *min.* on sheets) means
+a load on the way has no wattage.
+
+How it is worked out, so you can check it:
+
+- Resistance: IEC 60228's maximum d.c. resistance at 20 °C (flexible class 5 copper, class 2
+  aluminium), taken to a conductor temperature of 70 °C.
+- IEC 60364-5-52 annex G, with a reactance of 0.08 mΩ/m, which suits conductors laid
+  together. Single cores laid apart drop more.
+- The length is the stock length to lay, not the measured length.
+- The power factor is the fed distro's. Loads further down with a lower one are not added in.
+- A three-phase feeder counts its unbalanced neutral current, with the neutral the same size
+  as the phases. The worst phase is shown, and totals add the worst of each cable.
+- Harmonics, joints, connectors, temperature above 70 °C and the transformer's own drop and
+  losses are not counted.
+
+## Warnings
+
+The planner flags overloaded ways, overloaded legs, phase imbalance (percent between the
+busiest and quietest leg), neutral current (percent of the phase rating; resistive estimate),
+a generator over its kVA, fixtures without a wattage, loads on unknown ways, and more kit
+used than owned. Thresholds are settable.
+
+## Sheets
+
+**Place Power Sheet**, **Place Power Cable Schedule** and **Place Power One-Line Schematic**
+put live tables and a drawing on the active layer, which can be a sheet layer. The sheet has
+each distro's leg amps, neutral, kW, ways used, totals and the kit list; the cable schedule
+has each feeder, its length, the stock length to cut, its size, current and voltage drop, a
+cut list and the circuits with drawn cables. The one-line diagram writes each feeder's drop
+beside it.
+
+## See also
+
+- [Cables and power](cables-power.md)
+- [Paperwork](paperwork.md)

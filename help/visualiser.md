@@ -24,11 +24,11 @@ much rig it can show. The other parts of a rehearsal have their own pages:
   objects (the sample plot is a good start: **File ▸ Open Sample Lighting Plot**).
 - Lighting devices must be in the drawing and, to be driven by DMX, patched
   ([DMX patch](dmx-patch.md)). A device with a GDTF fixture type and mode is decoded
-  exactly; others are guessed from their footprint. See [Showcase](showcase.md#what-dmx-drives).
+  exactly; others are guessed from their footprint. See [Live Preview](showcase.md#what-dmx-drives).
 
 ## Open and leave it
 
-1. Choose **Spotlight ▸ Showcase ▸ Visualiser**.
+1. Choose **Production ▸ Live Preview ▸ Visualiser**.
 2. The workspace replaces the plotting window: the stage fills the middle, a column of
    controls is on the right, the camera buttons are along the top and the transport (the
    time slider) is along the bottom.
@@ -59,17 +59,17 @@ drawing.
 | **File ▸ Open Twin-Lens Rehearsal** | One head with two lenses driven by different DMX values |
 
 **File ▸ Open DMX Scenery** is a different sample: a scenic panel that moves and glows
-with DMX, played from the Showcase palette in the drawing (see [Showcase](showcase.md)).
+with DMX, played from the Live Preview palette in the drawing (see [Live Preview](showcase.md)).
 
 ## Wireframe, Lit and the Visualiser
 
 VectorCraft shows 3D in two places, and they are easy to mix up.
 
 - **The drawing's own 3D view** has render styles under **View ▸ Render Style**:
-  **Wireframe**, **Hidden Line**, **Shaded** and others, up to **Lit (Showcase)**.
-  Wireframe is for plotting: lines only, fast, no light. **Lit (Showcase)** shows each
+  **Wireframe**, **Hidden Line**, **Shaded** and others, up to **Lit (Live Preview)**.
+  Wireframe is for plotting: lines only, fast, no light. **Lit (Live Preview)** shows each
   lighting device as a spotlight in your plot's own view, which you can keep working in.
-  See [Showcase](showcase.md).
+  See [Live Preview](showcase.md).
 - **The Visualiser** is always lit. It has no wireframe mode: it is the rehearsal room,
   with its own camera, haze, exposure, cues and recordings. Use the drawing's view to
   build the plot, and the Visualiser to judge the show.
@@ -120,7 +120,7 @@ The camera is worked out from the time alone, so scrubbing backwards shows exact
 playing forwards showed. If you delete a shot a path used, that step says **Missing shot**
 and playback skips it. Every edit is one undo step.
 
-Paths made in **View ▸ Walkthrough & Camera Paths** also appear under **Camera path**
+Paths made in **Window ▸ Palettes ▸ Walkthrough & Camera Paths** also appear under **Camera path**
 once they have keyframes: choose one, set the **Lens** in millimetres, and the camera
 follows it. Choose **Free camera** to take control again. See
 [Cameras and walkthroughs](walkthroughs.md).
@@ -170,7 +170,7 @@ Glossy surfaces also show soft reflected hot spots; there is nothing to set for 
 In the Lit view a gobo's pattern runs through the beam as streaks and gaps, and gobos
 break the haze into shafts that shadows can cut. This detail is drawn for rigs of up to
 32 lights. Above that the beams are plain cones, to keep the frame rate up. Custom
-picture gobos (loaded in Object Info, see [Showcase](showcase.md#gobos)) project more
+picture gobos (loaded in Object Info, see [Live Preview](showcase.md#gobos)) project more
 sharply than before.
 
 ## Playback quality and speed
@@ -224,7 +224,8 @@ Leave the window size alone while you export if you chose **Stage size**.
 - Camera memories are per tab and not saved. Saved shots and shot paths are saved.
 - The Visualiser never sends DMX.
 - Rigs of over 32 lights lose gobo streaks in haze; over 1,024 lights, the extra lights
-  are left out.
+  are left out. A derby, moonflower or mirror-ball effect counts as one light for each of its
+  beams, up to 48. Its beams don't rotate.
 
 **Not yet checked with real hardware:** the picture has been compared with generated
 recordings and test drawings, not side by side with a real rig or a real console.
@@ -236,5 +237,5 @@ recordings and test drawings, not side by side with a real rig or a real console
 - [Video and media](media-video.md)
 - [LED walls](led-walls.md)
 - [Lasers](lasers.md)
-- [Showcase](showcase.md)
+- [Live Preview](showcase.md)
 - [Cameras and walkthroughs](walkthroughs.md)

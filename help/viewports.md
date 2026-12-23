@@ -18,12 +18,17 @@ you the plot, the section and the rigging plan.
    |---|---|
    | Sheet layer | An existing sheet, or **New sheet layer…** (then **Sheet number**, **Sheet name** and **Paper**, with **Landscape**). |
    | Drawing title | Printed under the viewport with its scale. Empty: no label. |
+   | Drawing number | Printed before the title, and shown by detail callouts and reference markers that point at the viewport. Empty: none. |
    | Scale 1: | The viewport's scale. Starts at the active layer's. |
    | From view | Only when the drawing has saved views: **The drawing as it is**, or a saved view whose layers, classes, Data Visualization and 3D view the viewport takes. |
+   | View | **Top/Plan** or a standard 3D view. Starts as the view the drawing is in. A 3D view adds **Projection**, **Rendering** and **Light beams**. A section or elevation keeps its own view, and a detail stays a plan. |
+   | Layers | **All visible design layers**, or untick it and tick the ones to show. |
+   | Classes | **As in the drawing**, or open it to hide, gray or restyle classes in this viewport only. |
 
-4. Click **Create**.
+4. Click **Create**. A viewport whose rendering is **Lit** then needs its picture rendered: see
+   [Rendered viewports](#rendered-viewports).
 
-The viewport shows every visible design layer, framed to the drawing's extents, and fits
+The viewport is framed to everything it shows, or to the detail if you made it from one, and fits
 inside the space the title block leaves. VectorCraft switches to the sheet and selects it.
 If you were in a 3D view, the viewport shows the same view.
 
@@ -48,15 +53,18 @@ Select the viewport (click its frame) and use **Object Info**:
 | Field | What it does |
 |---|---|
 | Drawing title | The label under the viewport. |
+| Drawing number | Printed before the title, and shown by detail callouts and reference markers linked to this viewport. |
 | Scale 1: | The scale. |
 | X, Y, Width, Height | Where the frame sits on the sheet, and its size. |
 | View centre X, Y | The model point at the centre of the frame. |
 | Border | Draws the frame. |
-| View | **Top/Plan** or a standard 3D view. A 3D view adds **Projection**, **Rendering** (with **Sketch style** for Sketch) and **Light beams**. |
+| View | **Top/Plan** or a standard 3D view. A 3D view adds **Projection**, **Rendering** (with **Sketch style** for Sketch) and **Light beams**. **Lit** adds the [rendered picture](#rendered-viewports). |
 | Data Visualization | A visualization used only in this viewport, or None. **Key** prints its colour key in the viewport's top-left corner. |
 | Layers | **All visible design layers**, or untick it and tick the layers to show. |
 | View rotation | Turns the drawing inside the frame about its centre. |
 | Line weight scale | Multiplies every line weight inside the viewport. |
+| Fixtures | On a level 3D view drawn in lines (elevations and sections). **Draw as outlines**: see [Fixtures from the side](#fixtures-from-the-side). |
+| Layer colours | **As in the drawing**, **On** or **Off**: whether each [layer's colours](layers-classes.md#layer-colours) show in this viewport. |
 | Crop | Rectangle, or the shape it is cropped to (with **Remove**). |
 | Annotations | How many, and **Edit Annotations**. |
 | Classes | Class visibility and overrides for this viewport. |
@@ -77,16 +85,37 @@ the class tree with three cells per class: visible, invisible and gray.
 - Click a cell to set that class for this viewport only. On a branch it sets every class
   in it.
 - Click **…** beside a class for graphic overrides in this viewport: **Pen**, **Fill**,
-  **Opacity** and **Line Weight**. Tick one to override it.
+  **Opacity**, **Line Weight** and **Line Type**. Tick one to override it; an unticked one
+  stays as in the drawing. The sample above them shows how the lines will look.
 - Overridden classes show in bold, with **Reset**. **Reset All** clears every class
   override.
 
 Classes hidden in the drawing can show in a viewport, and the other way round.
 
 **Layer overrides** works the same way for each design layer the viewport shows: **…**
-for pen, fill, opacity and line weight, **Reset** to clear.
+for pen, fill, opacity, line weight and line type, **Reset** to clear. Where a class and a
+layer both set something, the class wins.
 
-3D viewports take the class visibility and the class and layer overrides too.
+3D viewports take the class visibility and the class and layer overrides too. There a line
+type that is made of shapes draws them along each edge separately, so it suits dashes better.
+
+To give other viewports the same settings, click this one with the
+[Eyedropper](tools-basic.md#eyedropper), then click the others (**Viewport Overrides** on):
+class and layer settings, line weight scale, layer colours and fixture detail go across.
+
+## Fixtures from the side
+
+In a level 3D view drawn in Hidden Line, Dashed Hidden Line, Wireframe or Sketch (front,
+back and side elevations and sections), each lighting device is drawn as its silhouette and
+main edges. Fins, screws, guard wires and other parts too small to read at the viewport's
+scale are left out. A larger scale shows more.
+
+Round lenses and barrels print round. Where a lamp has several lenses, each one shows while
+there is paper between it and the next at the viewport's scale. Smaller lenses show as even
+dots, or as the area they cover where dots would run together.
+
+Printing, PDF, DXF and DWG match the sheet. Untick **Draw as outlines** to draw every edge of
+the body instead.
 
 ## Crop a viewport
 
@@ -129,6 +158,7 @@ All on the **View** menu, from a design layer:
 | Create Section Viewport | A section line (or a plain line) selected | A section through the model along the line, looking the way the line points. From a section line, the viewport turns with the line and the line takes the sheet number. |
 | Create Horizontal Section Viewport | Something in 3D | The plan seen from above with everything more than 1.2 m above the active layer cut away. |
 | Create Multiple Viewports | Something on the design layers | A new A3 sheet with Top/Plan, Front, Right and Right Isometric viewports, two by two, at standard scales. |
+| New Plot and Model Sheet… | Something on the design layers | The plot and a 3D view of it, each as large as the paper allows. See below. |
 
 Draw section lines with the Section Line tool: see
 [Dimensions and notes](dimensions-notes.md).
@@ -137,11 +167,52 @@ Draw section lines with the Section Line tool: see
 
 ![Create Multiple Viewports](../images/viewports-multiple.png)
 
+## A plot sheet and a model sheet
+
+**View ▸ New Plot and Model Sheet…** makes a finished sheet from the visible design layers: a
+plan of the plot and a 3D view of the same layers.
+
+1. Pick the **Paper**. It starts as the paper your sheets already use.
+2. Under **Sheets**, choose **Both on one sheet** or **A sheet for each**.
+3. **Model from** is the 3D view on screen if you are in one, otherwise Right Isometric. Pick
+   another standard view, its projection and its rendering if you like.
+4. **Scales** shows what you will get. Click **OK**.
+
+Each drawing takes the largest usual scale at which all of it fits inside the border and clear
+of the title block: 1:50, 1:75, 1:100 and so on, or 1:24, 1:48, 1:96 and so on when the drawing
+is in feet or inches. On a shared sheet the plot has at least half the space and its scale comes
+first. The status bar says which scales were chosen.
+
+The sheets take the next free numbers and a copy of the title block your other sheets have. If
+your sheets have none, neither do these. The new sheet opens with its viewports selected, and
+one Undo removes it all.
+
 ## Update viewports
 
 Viewports redraw as the model changes. **View ▸ Update Selected Viewports** and **View ▸
 Update All Viewports** also turn section and elevation viewports to what their markers
-show now, if you moved or turned the markers.
+show now, if you moved or turned the markers, and render again any
+[rendered viewport](#rendered-viewports) whose drawing has changed.
+
+## Rendered viewports
+
+Set a 3D viewport's **Rendering** to **Lit** to show a rendered picture on the sheet, in its
+PDF and in print. Until you render it, the viewport shows flat colours.
+
+| Field | What it does |
+| --- | --- |
+| Lit by | **Stage lighting** uses the rig at its levels and the drawing's own lights. **Even light** is soft light from beside the viewer on white, for showing the set and the equipment on paper. |
+| Ambient light, Exposure, Haze, Shadows | As in File ▸ Export ▸ Render. Only for stage lighting. |
+| Background | The colour behind the model. |
+| Resolution | Pixels per printed inch, from 50 to 600. The longest side stops at 8,000 pixels. |
+| Picture | **Render** makes the picture, and **Update** makes it again. You can go on working while it renders, or press **Stop**. The line below says whether it is up to date. |
+
+![A sheet with a viewport in stage light, one in even light and one cropped to an oval](../images/viewports-rendered.png)
+
+The picture is kept in the drawing. It stays as it is when the model changes, and **Picture**
+then says so. If you change the view itself, the viewport goes back to flat colours until you
+update it. The viewport's own layers, classes and data visualization apply to the picture and
+to what lights it.
 
 ## Data tags through viewports
 
@@ -151,8 +222,6 @@ does. See [Data tags](data-tags.md).
 
 ## Limits
 
-- The Create Viewport dialog has no layer or class choices of its own; set them in Object
-  Info afterwards, or pick a saved view under **From view**.
 - Detail, section, horizontal section and multiple viewports have no settings dialog
   (the horizontal section's cut height is fixed at 1.2 m above the layer).
 - Viewport border styles and drawing label styles can't be chosen.

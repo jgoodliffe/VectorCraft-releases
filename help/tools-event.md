@@ -10,7 +10,7 @@ None of these tools has a default key; give them one in the Workspace Editor (se
 
 Draws a curtain on a batten. Pick the kind in the Tool bar's first mode group (`U` steps it): **Border**, **Leg**, **Traveller**, **Cyclorama**, **Drape** or **Pipe and Drape**. Picking a kind sets its usual height and fullness. Then click one end of the batten, and the other end. Bow a cyclorama or open a traveller afterwards in Object Info.
 
-No mode groups. Preferences:
+Preferences:
 
 | Field | Sets |
 |---|---|

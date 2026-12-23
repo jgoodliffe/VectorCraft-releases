@@ -31,8 +31,16 @@ Basic palette. The rest are in the **Dims/Notes** tool set.
 Snap to object points as you click (see [Snapping](snapping.md)). For a curved wall, Arc
 Length measures its centre line or either face.
 
-The **Angular Dimension** tool (⇧N, Dims/Notes) makes the same angular dimensions
+The **Angular Dimension** tool (`.`, Dims/Notes) makes the same angular dimensions
 without changing the Dimension tool's mode.
+
+The **Radial Dimension** and **Diameter Dimension** tools (Dims/Notes) are the Radial and
+Diameter modes as tools of their own.
+
+The **Ordinate Dimension** tool (Dims/Notes) is the Ordinate mode as a tool of its own: the datum, where
+the values go, then the points. Points placed on objects' snap points stay tied, so the values follow the objects.
+
+The **Arc Length Dimension** tool (Dims/Notes) is the Arc Length mode as a tool of its own.
 
 ![The Dimension tool's modes on the Tool bar](../images/dimensions-notes-dimension-tool.png)
 
@@ -73,6 +81,10 @@ spacing follows later changes in radius.
 Straightening the curve leaves the last measurement in place. Changing
 the number of polyline vertices or switching between open and closed
 also releases the link. Use **Let Go** to freeze a measurement yourself.
+
+**Radial** and **Diameter** dimensions are tied to their circle, arc, polyline corner or
+curved wall the same way: edit the source and the radius, centre and text position follow,
+through Undo and after reopening the drawing.
 
 ### Dimension standards and settings
 
@@ -193,6 +205,25 @@ sheet and writes the sheet number back into the bubbles.
 
 In Object Info: **Label**, **Sheet**, **Looks** (its direction) and **Create Elevation
 Viewport…**, which shows everything that way, uncut, on a sheet.
+
+### Detail Callout and Reference Marker
+
+The **Detail Callout** circles an area (click its centre, a point on its edge, then where the
+bubble goes). The **Reference Marker** is a bubble with a leader and no boundary (click the
+tip, then the bubble). Both show a drawing number over a sheet number. In Object Info, choose
+the **Viewport** they refer to and the number and sheet follow that viewport's **Drawing
+number** and sheet, so they stay right when either changes. **Create Detail Viewport…**
+(Detail Callout) makes a viewport of the circled area and links it.
+
+### Hyperlink
+
+The **Hyperlink** tool places text that opens a web address, a file, a sheet or a saved view
+when you double-click it with the Selection tool. See [Dims/Notes tools](tools-dims-notes.md).
+
+### Break Line
+
+The **Break Line** tool draws a break symbol (single or double zig-zag, or a curve for round sections) across
+an object that is shown cut short, optionally masking what is behind it. See [Dims/Notes tools](tools-dims-notes.md).
 
 See [Viewports](viewports.md) for the viewports these make.
 

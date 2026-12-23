@@ -39,6 +39,24 @@ inside a group steps one level deeper, and Exit Group steps one level back out. 
 **Window ▸ Exit Group Options…** puts an **Exit Group** (or **Exit Symbol**) button over
 the top right or top left of the drawing while you edit a group or symbol.
 
+## Create Similar Object
+
+Select one object and choose **Modify ▸ Create Similar Object**, or the same command in
+its right-click menu. VectorCraft takes up the tool that draws that kind of object, set up
+like it: its sizes and type on the Tool bar (and the mode, where the object shows it), and
+on everything you then draw its class, attributes and the other settings the Tool bar
+doesn't show, such as a truss model, a fabric or a fixture's colour and purpose. Numbers,
+channels, addresses and patching are not copied.
+
+The settings stay until you take up another tool. Change a setting on the Tool bar and your
+choice wins; choose another type there (another fixture type, say, or wall style) and the
+old type's own settings are left behind.
+
+The command is greyed out with more than one object selected, and for things no tool draws:
+groups, pictures, viewports, title blocks, schedules and scaffold or other structures. A
+double line, spiral or regular polygon is stored as a polyline or polygon, so it gives the
+Polyline or Polygon tool.
+
 ## Lock and unlock
 
 **Modify ▸ Lock** protects the selection from changes to its position and
@@ -84,6 +102,22 @@ moved, turned or mirrored position go with it.
 on the layer plane (see [Working planes](working-planes.md)).
 
 ## Align and distribute
+
+**Modify ▸ Align ▸ Align and Distribute…** (⌘=) arranges both directions at once. For
+**Horizontal** and for **Vertical** choose one of:
+
+- **Leave as is**.
+- **Align** by left or right (top or bottom) edges, or by centres.
+- **Distribute** evenly by centres, evenly by edges (equal space between neighbours), or
+  with a **Set gap** you type. The outermost two stay put when spreading evenly; with a set
+  gap the leftmost or lowest one stays.
+
+**Align to** picks what aligning lines up with: the selection, the first object you clicked
+into the selection (which stays put), or the page (the paper on a sheet layer). The picture
+shows each object's box where it is now in grey, and where it will go in blue. **OK** is one
+undo step.
+
+The one-step commands below do a single thing at once.
 
 **Modify ▸ Align ▸** lines up two or more selected objects:
 
@@ -156,7 +190,8 @@ The copies become the selection. Copied lighting devices hang on copied position
 | **Compose** | ⌥⇧⌘P | Joins selected lines, arcs and open polylines whose ends touch into polylines (closed when they come back to the start). |
 | **Decompose** | | Breaks polygons, polylines, rectangles and rounded rectangles into separate lines (curves into short lines). |
 | **Join** | ⌘J | With two walls selected, joins them. With two lines, carries them on or cuts them back to meet at a corner. With a line, arc or open polyline and another path, joins them into one polyline. |
-| **Trim** | | Picks the Trim tool: click the parts of objects to cut away at their crossings. |
+| **Component Join** | | Joins building parts where they meet so their layers connect: two walls (an L or T, then their matching layers connect), two slabs at one level (united into one slab), or a roof with the walls under it (their tops clipped to its underside). One undo step. See [Walls](tools-building-shell.md#component-join). |
+| **Trim** | ⌘T | Picks the Trim tool: click the parts of objects to cut away at their crossings. |
 
 ## Change what objects are
 

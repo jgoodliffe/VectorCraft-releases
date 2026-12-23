@@ -8,7 +8,7 @@ class, and the commands that copy attributes from one object to another.
 
 ## Open the Attributes palette
 
-Choose **Window ▸ Palettes ▸ Attributes** or **Modify ▸ Attributes ▸ Attributes**. In
+Choose **Modify ▸ Attributes ▸ Attributes**. In
 **Object Info**, a selected shape also shows a one-line summary (pen and fill swatches,
 weight and style); click **Edit in Attributes palette** to open the palette.
 
@@ -67,7 +67,8 @@ open polylines that take the class's attributes and have no markers of their own
 ## Set the attributes for new shapes
 
 1. Click an empty part of the drawing so nothing is selected.
-2. In the Attributes palette, untick **New shapes take their class's attributes**.
+2. In the Attributes palette, untick **New shapes take their class's attributes**. (A class
+   set to [Use at creation](layers-classes.md#use-at-creation) overrides this.)
 3. Set the pen, fill, weight and style. Every shape you draw from now on starts with them.
 
 While the box is ticked (the default), new shapes take the active class's attributes; the

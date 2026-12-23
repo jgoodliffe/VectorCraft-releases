@@ -107,13 +107,13 @@ Below these:
 
 By default calculations use each device's own Level. To light a particular state:
 
-1. Choose **Spotlight ▸ Visualization ▸ Cues…** (or click **Cues…** in the photometric
+1. Choose **Production ▸ Visualization ▸ Cues…** (or click **Cues…** in the photometric
    tools' mode bar).
 2. Click **New**, name the cue, and type its levels one a line as `channel @ level`, for
    example `12 @ 80`. Channels the cue doesn't list are out.
 3. Tick **Use in calculations**, or choose the cue in **Levels** in the mode bar.
 
-The same cue also lights the Lit (Showcase) view; see [Showcase](showcase.md).
+The same cue also lights the Lit (Live Preview) view; see [Live Preview](showcase.md).
 
 ## Limits
 
@@ -127,5 +127,5 @@ The same cue also lights the Lit (Showcase) view; see [Showcase](showcase.md).
 
 - [Lighting devices](lighting-devices.md) for Level, gel and Draw Beam
 - [Focus](focus.md)
-- [Showcase](showcase.md)
+- [Live Preview](showcase.md)
 - [Lighting tools](tools-lighting.md)

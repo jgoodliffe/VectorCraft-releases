@@ -49,12 +49,39 @@ import again and change **File units**. If it lies on its back, change **Up axis
 - **OBJ**: one mesh for each group or object in the file, named after it.
 - **FBX**: one mesh for each model in the file, placed, turned and scaled as in the
   file, named after it. Binary FBX from version 6.1 to 7.7 is read.
-- **glTF** and **3DS**: the whole file as one mesh, named after the file.
+- **glTF** and **3DS**: one mesh for each material the file uses (a model with one material is one
+  mesh), named after the file.
 - **STL**: one mesh, named after the file. Binary and text STL are both read.
+
+### Materials and pictures
+
+What a model says of a surface comes in as a material (Resource Manager ▸ Materials) assigned to
+the mesh: its colour, metallic, roughness, opacity and glow, its picture, and its normal and
+roughness maps. The mesh's own texture coordinates (OBJ `vt`, glTF `TEXCOORD_0`, FBX UV layer,
+3DS mapping) lay the pictures (**Object Info ▸ Render ▸ Texture Mapping ▸ From mesh (UV)**; a mesh
+with no coordinates takes the material's own mapping).
+
+| Format | What is read |
+|---|---|
+| glTF | Base colour and its texture, metallic and roughness with their texture (the texture's metallic channel is averaged into one value), alpha when the material blends, emission and the normal texture. A colour that tints a picture is baked into the picture. Images inside the file or beside it. |
+| OBJ | From the `.mtl` files `mtllib` names: `Kd`, `d` or `Tr`, `Pr`, `Pm`, `Ke`, `map_Kd`, `map_Pr`, `norm`, and `map_Bump` or `bump` when the picture is a normal map (a grey height map is left out). An object that uses several materials becomes one mesh for each. |
+| FBX | A model's first material: diffuse colour, opacity or transparency, shininess (as roughness), reflection factor (as metallic), emission, and the textures on the diffuse, normal map, bump and shininess slots, embedded or linked. |
+| 3DS | Diffuse colour, transparency, shininess, self-illumination and the texture map's file. |
+
+A glTF or 3DS file is split by material, so each part wears its own. Files are only looked for
+**in the folder of the model itself**: a path in the file is ignored but for the last part of the
+name (a name written on Windows finds its file here, whatever its case). PNG and JPEG pictures are
+kept as they are; BMP (1, 4, 8, 24 and 32-bit, uncompressed), TGA (plain or run-length coded) and
+TIFF (8 or 16-bit grey or colour, with or without transparency) are read and kept as PNG. A picture that is missing or unreadable is left out. Materials that look the same are one
+material, importing the same model again reuses it, and a name the drawing already uses for another
+look is numbered.
 
 ### What doesn't come across (yet)
 
-- Colours, materials and textures in the file.
+- An FBX model's second and later materials.
+- Compressed BMP, palette, CMYK and separate-plane TIFF, and other picture formats (DDS, WebP).
+- Occlusion maps, a normal map's strength, texture transforms and second coordinate sets, and
+  glows that light only part of a surface.
 - Cameras, lights, animation and bones.
 - Text (ASCII) FBX files: save them as binary FBX first.
 - Editable history: a mesh can't be turned back into the solids it was modelled from.
@@ -88,15 +115,15 @@ lines, text, dimensions) and the ground are not included.
 
 | Format | How it is organised |
 |---|---|
-| glTF | One node per object, named after it, with a material for each colour (double-sided). |
-| OBJ | One group per object, named after it, and a material for each colour in an `.mtl` file saved beside the `.obj` with the same name. Keep the two files together. |
-| FBX | One model per object, with its geometry and a material of its colour. |
+| glTF | One node per object, named after it, with a material for each colour or drawing material (double-sided), with its settings. A material with pictures goes out with texture coordinates and the pictures embedded (base colour, normal and metallic-roughness textures, repeating). |
+| OBJ | One group per object, named after it, and a material for each colour or drawing material in an `.mtl` file saved beside the `.obj` with the same name. A drawing material keeps its settings; one with pictures gets `vt` coordinates, `map_Kd`, `map_Pr` and `norm`, and the pictures are saved beside the files. Keep them together. |
+| FBX | One model per object, with its geometry and a material of its colour or its drawing material. A material with pictures gets a UV layer and the pictures embedded, on the diffuse colour and normal map slots. |
 | STL | One mesh of triangles; no colours. |
-| 3DS | One mesh; no object names or colours. |
+| 3DS | One mesh; no object names or colours. A material with a picture goes out as a textured material with mapping coordinates, and the picture is saved beside the `.3ds`. |
 
 ### What doesn't go out (yet)
 
-- Textures and image fills: objects carry flat colours only.
+- Image fills of 2D shapes. 3DS and STL carry no normal or roughness maps. FBX has no standard roughness slot, so the roughness map goes out on a property only VectorCraft reads (the roughness value itself goes out as shininess). The coordinates follow the object's texture mapping (its projection, offset, turn, stretch and flip, or the coordinates an imported mesh came with); a mapping that wraps round an object is unwrapped across its seam, so one triangle never spans the whole picture.
 - Light beams, light sources, cameras and animation.
 - Live objects: everything goes out as plain meshes.
 
@@ -107,13 +134,13 @@ lines, text, dimensions) and the ground are not included.
   Vision** does it in one step. See [GDTF and MVR](gdtf-mvr.md).
 - For 3D printing a model of the set, export STL in millimetres with Z up, and export
   **Selected objects only** to print one piece.
-- When a program shows an OBJ in grey, check that the `.mtl` file is next to the `.obj`.
+- When a program shows an OBJ in grey, check that the `.mtl` file is next to the `.obj`; when it shows a textured one flat, check the picture files saved with them are there too. Importing works the same way: keep the pictures in the folder of the model file.
 
 ## Limits
 
-- Imported models lose their colours, materials and textures.
+- Imported materials keep what is listed under Materials and pictures above; the rest of a material is not read.
 - glTF, FBX and 3DS units and axes are fixed on export.
-- 3DS and STL exports carry no colours or names.
+- 3DS and STL exports carry no colours or names (a 3DS carries textured materials).
 
 ## See also
 
