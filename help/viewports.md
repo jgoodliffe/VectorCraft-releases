@@ -64,6 +64,8 @@ Select the viewport (click its frame) and use **Object Info**:
 | View rotation | Turns the drawing inside the frame about its centre. |
 | Line weight scale | Multiplies every line weight inside the viewport. |
 | Fixtures | On a level 3D view drawn in lines (elevations and sections). **Draw as outlines**: see [Fixtures from the side](#fixtures-from-the-side). |
+| Drop shadows | Untick **Show** to leave out the plan [shadows](attributes.md#drop-shadows) of what the viewport shows and of its annotations. |
+| Cut faces | On a section or a Clip Cube view. **Fill by class** gives each cut object its own or its class's fill and hatch, or the viewport's class or layer fill where one is set; off, every cut is solid gray. An object with no fill cuts white. Lit viewports keep their rendered picture. |
 | Layer colours | **As in the drawing**, **On** or **Off**: whether each [layer's colours](layers-classes.md#layer-colours) show in this viewport. |
 | Crop | Rectangle, or the shape it is cropped to (with **Remove**). |
 | Annotations | How many, and **Edit Annotations**. |
@@ -160,6 +162,9 @@ All on the **View** menu, from a design layer:
 | Create Multiple Viewports | Something on the design layers | A new A3 sheet with Top/Plan, Front, Right and Right Isometric viewports, two by two, at standard scales. |
 | New Plot and Model Sheet… | Something on the design layers | The plot and a 3D view of it, each as large as the paper allows. See below. |
 
+A floor, ground cloth or other filled flat shape shows in a section as a line where the cut
+passes through it. A flat shape with no fill shows only its outline beyond the cut.
+
 Draw section lines with the Section Line tool: see
 [Dimensions and notes](dimensions-notes.md).
 
@@ -189,10 +194,11 @@ one Undo removes it all.
 
 ## Update viewports
 
-Viewports redraw as the model changes. **View ▸ Update Selected Viewports** and **View ▸
-Update All Viewports** also turn section and elevation viewports to what their markers
-show now, if you moved or turned the markers, and render again any
-[rendered viewport](#rendered-viewports) whose drawing has changed.
+Viewports redraw as the model changes. Work on the sheet itself, such as moving a note, leaves
+them as they are drawn, so the sheet of a big rig stays quick. **View ▸ Update Selected
+Viewports** and **View ▸ Update All Viewports** draw them all again. They also turn section and
+elevation viewports to what their markers show now, if you moved or turned the markers, and
+render again any [rendered viewport](#rendered-viewports) whose drawing has changed.
 
 ## Rendered viewports
 

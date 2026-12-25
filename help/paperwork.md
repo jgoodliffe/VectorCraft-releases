@@ -196,20 +196,39 @@ What you own is saved with the drawing.
 such as a count of fixtures by type. See
 [Make a report with Create Report](worksheets.md#make-a-report-with-create-report).
 
-## Exchange device data as CSV
+## Exchange device data as CSV or Excel
 
 **File ▸ Export ▸ Instrument Data (CSV)…** writes one row per lighting device: a `__UID`
 column, then every device field, then every field of each record format attached to a
 device (headed `Record.Field`).
 
-Edit it in a spreadsheet, then **File ▸ Import ▸ Instrument Data (CSV)…** reads it back:
+**File ▸ Import ▸ Instrument Data (CSV, Excel)…** updates devices from that file once you have
+edited it, or from any other table: an Excel workbook (`.xlsx`, `.xls`) or comma- or
+tab-separated text. **Review Instrument Data** opens and shows what would change. Nothing
+changes until you click **Apply**, which is one undo step.
 
-- Rows are matched to devices by `__UID`. Rows with no match are skipped; no devices are
-  added or deleted.
-- Columns are matched by heading; unknown columns and read-only fields are ignored.
-- The whole import is one undo step. The status bar says how many devices were updated.
+| Setting | Does |
+|---|---|
+| **Sheet** | Which sheet of the workbook to read |
+| **Headings in row** | The row with the column headings. The devices are in the rows below it |
+| **Match devices by** | **__UID** for a table that Export wrote, or **Channel**, or **Position and unit number** |
+| **Empty cells** | Ticked, an empty cell clears the field. Otherwise it leaves the field alone |
+| **Columns** | The field each column goes to, or **Not used**. The first value under each heading is beside it |
 
-Keep the `__UID` column as the first column, or the import is refused.
+The headings Export writes, and common ones such as *Ch*, *DMX* or *Colour*, are recognised.
+Check the rest: a *Weight* or *Height* column isn't set for you, since it may not be in
+kilograms or millimetres.
+
+The list below the settings names each change, and what is left out:
+
+- **Rows not matched** have no device, or fit several (two units on one channel). No devices
+  are added or deleted.
+- **Not brought in** lists cells a field can't take. Excel turns an address typed as `2/1` into
+  a date, and `2.100` into 2.1. These are left out because the address you meant can't be told.
+  Format the column as Text before typing, or use separate Universe and DMX Address columns.
+
+Formulas give the values Excel last worked out. If you open the exported CSV in Excel, it can
+turn the Address column into dates; the Universe and DMX Address columns still come in.
 
 ## Lightwright
 

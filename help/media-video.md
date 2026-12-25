@@ -93,8 +93,16 @@ saved in the drawing and one edit is one undo step.
 ### Sizes and limits
 
 - Frames are decoded into a shared cache of at most 24 frames and 48 MiB, oldest out first.
-- On a screen or LED wall each frame is shrunk to 96 pixels on its long side, and each pixel
-  becomes one lit cell. That is enough to judge look and colour, not to check detail.
+- In the **Visualiser**, **Render Image**, final renders and camera path exports, a screen shows as
+  many pixels as it has: one for each LED of a wall (up to 3840 along it), and 1920 along the
+  longer side of a monitor or projection screen. Go close to an LED wall in the Visualiser and you
+  see its LEDs.
+- In the drawing's own 3D views each frame is shrunk to 96 pixels on its long side, and
+  each pixel becomes one lit cell. That is enough to judge look and colour, not to check detail.
+- While a show plays, a screen keeps its last picture until the next one is ready. Files that are
+  much larger than the screen take longer to read, so if the picture stutters, save them at the
+  screen's own size.
+- A folder that is missing, or a live source that sends nothing, leaves the screen dark in renders.
 - A projector's picture is one 1024 × 1024 layer. Up to four projectors can show pictures at
   once.
 
@@ -204,7 +212,7 @@ rate and dropped frames at 1080p60 are not yet measured.
 | "…has not been allowed yet" | Click **Allow camera**, or turn it on in **Privacy & Security ▸ Camera** |
 | "No capture devices found" | Plug the device in; wait a few seconds; **Retry** |
 | NDI source missing | Check both computers are on the same network, NDI Tools is installed, and (signed build) see above |
-| The picture is soft | Screens use 96 cells on the long side by design |
+| The picture is soft | The drawing's own 3D views show 96 cells on the long side. The **Visualiser** and **Render Image** show every pixel of the screen. A movie kept in the drawing has at most 96 pixels a side: use a folder, NDI or a capture device. A picture put in with an earlier version has too: choose it again |
 | A projector shows nothing | Lower **Ambient light**; check **Lumens** isn't 0 and that the projector points at a surface |
 
 ## Limits

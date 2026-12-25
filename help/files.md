@@ -19,7 +19,7 @@ format, the menu item for it, and where to read more.
 | PDF | **PDF…** | **PDF…** | [PDF and images](pdf-images.md), [Sheets](sheets.md) |
 | PNG, JPEG | **Image…** | **Image (PNG, JPEG)…** | [PDF and images](pdf-images.md) |
 | Rendered picture of a 3D view | | **Render (lit 3D view)…** | [Rendering](rendering.md) |
-| SVG | | **SVG…** | [PDF and images](pdf-images.md) |
+| SVG | **SVG…** | **SVG…** | [PDF and images](pdf-images.md) |
 | MVR | **MVR…** | **MVR…** | [GDTF and MVR](gdtf-mvr.md) |
 | GDTF fixture types | **GDTF Fixture Types…** | inside MVR | [GDTF and MVR](gdtf-mvr.md) |
 | IFC | **IFC…** | **IFC…** (IFC4) | [IFC](ifc.md) |
@@ -28,7 +28,7 @@ format, the menu item for it, and where to read more.
 | STL | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **STL 3D Model…** | [3D models](3d-formats.md) |
 | FBX | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **FBX 3D Model…** | [3D models](3d-formats.md) |
 | 3D Studio `.3ds` | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **3DS 3D Model…** | [3D models](3d-formats.md) |
-| Instrument data CSV | **Instrument Data (CSV)…** | **Instrument Data (CSV)…** | [Paperwork](paperwork.md) |
+| Instrument data: CSV, Excel `.xlsx` and `.xls` | **Instrument Data (CSV, Excel)…** | **Instrument Data (CSV)…** | [Paperwork](paperwork.md) |
 | Lightwright XML | **Lightwright XML…** | **Lightwright XML…** | [Paperwork](paperwork.md) |
 | ETC Eos patch CSV | | **ETC Eos Patch (CSV)…** | [Paperwork](paperwork.md) |
 | USITT ASCII (`.asc`) | | **USITT ASCII Showfile (.asc)…** | [Paperwork](paperwork.md) |
@@ -101,7 +101,9 @@ they go straight to the save dialog, named after the drawing (for example
   plus a `Record.Field` column for each field of any record attached to a device. A
   hidden `__UID` column identifies each device. Edit the file in a spreadsheet and import
   it again to update the devices: rows are matched by that ID, so import updates the
-  devices you have and adds none.
+  devices you have and adds none. Import also reads Excel workbooks and other tables, matched
+  by channel or by position and unit number. See
+  [Paperwork](paperwork.md#exchange-device-data-as-csv-or-excel).
 - **Cable List (CSV)** lists the cables in the drawing.
 - Records and worksheets have their own CSV commands (see the table above).
 
@@ -119,7 +121,7 @@ progress window, so VectorCraft keeps responding while it works.
 
 - Console patch files (Eos, USITT ASCII, grandMA) can be written, and read back with **File ▸ Import ▸ Console Patch (ASCII / Eos / grandMA)…**: see [Consoles](consoles.md). Import changes universe and address only; it does not touch fixture modes or labels.
 - Instrument data CSV import updates existing devices only; it does not create new ones.
-- SVG is export only, and writes the design layers (not sheet layers) at the active
+- SVG export writes the design layers (not sheet layers) at the active
   layer's scale. For sheets, use PDF.
 - Export dialog choices are forgotten when you quit.
 

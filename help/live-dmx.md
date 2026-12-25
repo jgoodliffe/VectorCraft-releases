@@ -82,8 +82,8 @@ sACN reaches you. In that case point the console at your Mac's address.
 
 ## Record DMX
 
-A recording captures only the changes, so a long show stays small. It is saved in the
-drawing.
+A recording has every packet the console sends, at the time it came in, however busy the
+window is. It keeps only the changes, so a long show stays small. It is saved in the drawing.
 
 1. Start live input (above).
 2. Choose **Production ▸ Live Preview ▸ DMX Recording**. The window opens.

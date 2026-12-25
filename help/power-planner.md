@@ -37,9 +37,18 @@ The whole patch is one undo step.
 ## Feeder lengths
 
 A feeder's length is plan distance × factor + height difference + slack. Set the factor and
-slack in the planner, and a distro's height in its feed point. To follow a real run instead,
-select an open polyline and the distro it feeds, then **Use selected polyline as route**: the
-length is the line's length plus height and slack.
+slack in the planner, and a distro's height in its feed point.
+
+To follow a real run instead, draw it with the
+[Feeder Route tool](tools-cable-power.md#feeder-route). The planner then measures the drawn
+cable: its route, the rise or drop at each end and its own slack. Reshape the cable and the
+length follows. If the line is already in the drawing, select it (an open polyline) and the
+distro, then **Draw feeder to … along selected polyline**. The distro needs its **Fed From** set
+first.
+
+Moving a distro leaves its feeder where it was, as with any cable. A warning lists feeders
+with an end that is no longer at its distro. Routes set in a drawing by an earlier version are
+still measured until a feeder is drawn in their place.
 
 ## Voltage drop and changes of voltage
 
@@ -90,8 +99,18 @@ used than owned. Thresholds are settable.
 put live tables and a drawing on the active layer, which can be a sheet layer. The sheet has
 each distro's leg amps, neutral, kW, ways used, totals and the kit list; the cable schedule
 has each feeder, its length, the stock length to cut, its size, current and voltage drop, a
-cut list and the circuits with drawn cables. The one-line diagram writes each feeder's drop
-beside it.
+cut list and the circuits with drawn cables.
+
+The one-line schematic is a box per supply and distro. Under its name, leg amps and power, each
+way in use has a line with a circuit breaker symbol, its number (the dimmer number on a rack),
+its rating and tripping curve (*16 A C*, or a dimmer's kW), its phase (*3~* for a three-phase feed), what is on it
+and its current. Loads on one hanging position are written together (*LX1 ×3*), and spare ways
+are counted by rating. A feeder is drawn from its own breaker to the box it feeds, with its
+connector, length and drop beside it. Overloaded ways are red.
+
+- Circuit bars, drop boxes and kit breakouts have plain lines: their circuits are protected
+  where they start.
+- No tripping curve is given above 125 A, where the B, C and D curves of IEC 60898-1 don't apply.
 
 ## See also
 

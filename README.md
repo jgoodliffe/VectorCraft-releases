@@ -11,7 +11,7 @@ Exchange files in `.vwx`, DWG, MVR and GDTF formats.
 [Release notes](https://github.com/jgoodliffe/VectorCraft-releases/releases) ·
 [Report a problem](https://github.com/jgoodliffe/VectorCraft-releases/issues)
 
-> **Status: 0.9.43, early and under heavy development.** A lot works, and a lot is still
+> **Status: 0.9.44, early and under heavy development.** A lot works, and a lot is still
 > rough or missing ([Known limits](#known-limits)). Keep copies of anything that matters.
 
 ## Install

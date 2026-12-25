@@ -17,7 +17,9 @@ its focus point, or by its pan and tilt). For each device VectorCraft uses:
 - **A measured distribution**, if its fixture type has an IES or EULUMDAT file attached
   (see below), or
 - **A modelled beam** from the type's beam and field angles and output: half the peak at
-  the beam angle and a tenth at the field angle. The output is the type's luminous flux,
+  the beam angle and a tenth at the field angle. A spot, a profile or a beam has a gate,
+  which cuts its light off there, and the little that a real one spills past the edge is
+  not counted. A wash, a PAR or a Fresnel fades out. The output is the type's luminous flux,
   else its power, else the device's Wattage, times a typical efficacy for that kind of
   fixture. GDTF types with a beam get a modelled table of this kind when imported.
 

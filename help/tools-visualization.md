@@ -43,7 +43,7 @@ Places a plain render light: a source for the **Lit** 3D view, **Render Image** 
 | Colour | The colour of the light |
 | Lumens / Lux | Lumens for a point or spot light; lux on the scene for a directional one |
 | Beam angle, Field angle | Spot only: the angle at half intensity and where it fades to a tenth |
-| Cast shadows | Whether it casts shadows in views that have shadows on (the 16 brightest shadowed lights per GPU view) |
+| Cast shadows | Whether it casts shadows in views that have shadows on (up to 512 lights that reach the picture, in each GPU view) |
 
 In plan it is a small symbol: a circle with rays for a point light, a lamp with its cone for a spot, a lamp over three arrows for a directional light, with its aim dashed to a cross. Drag its handles to move it and its target. Lumens give an estimate of the on-axis intensity (the lumens over the cone's solid angle).
 

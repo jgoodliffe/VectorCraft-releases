@@ -98,7 +98,7 @@ format: the object's Id, name and type, then one column per field.
 the values in a spreadsheet between the two steps.
 
 The instrument data exchange (**File ▸ Export ▸ Instrument Data (CSV)…** and
-**File ▸ Import ▸ Instrument Data (CSV)…**) also carries every record attached to a lighting device, as `Record.Field` columns.
+**File ▸ Import ▸ Instrument Data (CSV, Excel)…**) also carries every record attached to a lighting device, as `Record.Field` columns.
 
 ## Use records elsewhere
 

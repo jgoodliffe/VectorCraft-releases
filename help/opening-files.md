@@ -66,6 +66,16 @@ time (VectorCraft Document, MVR, Vectorworks, DWG or DXF, IFC, GDTF).
 | `.ifc` | Imported straight away. |
 | `.gdtf` | Added to the open drawing as a fixture type. The Lighting Device tool then places it. |
 
+### Links to a drawing
+
+A link that begins with `vectorcraft://open` opens a drawing on this computer and selects objects in it.
+**Show in VectorCraft** in the Visualiser app makes them.
+
+- If the drawing isn't open yet, VectorCraft shows where it is and asks first. Open it only if you know it.
+- If it is open, VectorCraft goes to its tab, and changes you haven't saved stay as they are.
+- A link only opens and shows. It can't save, change, import or print anything.
+- A link that comes while a dialog is open or DMX is being recorded waits until that is done.
+
 ### What happens with another app's file
 
 A Vectorworks, MVR, DWG, DXF or IFC file never replaces itself on disk. It becomes a new,

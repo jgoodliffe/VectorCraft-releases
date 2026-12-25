@@ -61,8 +61,8 @@ symbols, record formats and empty layers) and **Tools ▸ Compress Images…**.
 
 - Try another render style (**View ▸ Render Style**, or the View bar). Wireframe and Shaded
   are the lightest; Lit (Live Preview) is the heaviest.
-- In Lit (Live Preview), only the sixteen brightest lights cast shadows (up to 1,024 lights are drawn). Turning off
-  **View ▸ Show ▸ Show Light Beams** saves work too.
+- In Lit (Live Preview), up to 1,024 lights are drawn, and as many as 512 of those that reach the picture cast
+  shadows. Turning off **View ▸ Show ▸ Show Light Beams** saves work.
 - Show less: **View ▸ Layer Options ▸ Active Only** (`⌥⌘3`), or hide layers and classes
   you don't need in 3D.
 - Each view pane keeps its own copy of the model on the graphics card. On a large file use
@@ -73,8 +73,8 @@ symbols, record formats and empty layers) and **Tools ▸ Compress Images…**.
 
 - Set **Playback quality** to **Auto** or **Performance** and the target to 30 fps, and
   turn **Shadows** and **Beams** off. Pause to see full detail. See [The Visualiser](visualiser.md#playback-quality-and-speed).
-- It draws at most 1,024 lights, and the 16 brightest cast shadows. Gobo streaks in haze
-  are drawn for rigs of up to 32 lights.
+- It draws at most 1,024 lights, and up to 512 of those that reach the picture cast shadows. Gobo
+  streaks in haze are drawn for rigs of up to 32 lights.
 - The Visualiser needs GPU 3D. If your Mac can't start it, the plain 3D views still work.
 
 ## Live DMX, timecode or video isn't arriving

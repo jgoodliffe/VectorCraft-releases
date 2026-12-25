@@ -32,7 +32,7 @@ In Lit (Live Preview):
   wheel slot.
 - Its brightness comes from its **Level** field, or from its channel's level in the active
   cue, through any non-linear dimmer curve. Devices turned off give no light.
-- Up to 1,024 devices light the view. The 16 brightest cast shadows.
+- Up to 1,024 devices light the view. The 512 that light most of the picture cast shadows.
 - Live or recorded DMX, when there is some, takes over (see below).
 
 ## Gobos
@@ -128,6 +128,7 @@ and stops live DMX too.
 When a device's fixture type has a DMX mode with known channels (from GDTF), DMX drives:
 
 - intensity, and the shutter (closed is dark; a strobe flashes at a rate from the channel);
+- each part of a GLP JDC1 or JDC2 IP in its pixel modes: the white line and the coloured plates;
 - colour mixing, colour wheel slots and CTO;
 - pan and tilt: the fixture body turns as well as the beam;
 - zoom (across the type's zoom range), iris, frost and [focus](#focus-and-frost);
@@ -207,7 +208,7 @@ A recording chosen here plays while the palette is showing.
 
 - Strobe flashing and gobo spin are shown live and in playback, but stand still in
   exported renders.
-- Up to 1,024 devices light the view, and only 16 cast shadows.
+- Up to 1,024 devices light the view, and only 512 cast shadows.
 - Read-back uses each device's main address; cells patched separately aren't read back.
 
 ## See also

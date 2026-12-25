@@ -45,9 +45,20 @@ a size, the first frame is still being drawn.
 **If it doesn't open:** the Visualiser needs the GPU 3D view. If your Mac can't start it,
 the menu command does nothing useful; see [Troubleshooting](troubleshooting.md).
 
+### Go to the Visualiser app
+
+If you have the VectorCraft Visualiser app, **View ▸ Open in Visualiser** opens the drawing there,
+with what is selected picked out.
+
+- The app reads the drawing's file. If the drawing has changes that aren't saved, click **Save and Open**,
+  or **Cancel** to stay.
+- It never writes to your drawing. When you save the drawing again, the app shows the new version.
+- In the app, **Show in VectorCraft** brings you back to the drawing, with the fixture you clicked selected.
+- If the app isn't installed, VectorCraft says so.
+
 ### Try a sample rehearsal
 
-The **File** menu has four rehearsals that need no console and no extra files. Each opens
+The **File** menu has seven rehearsals that need no console and no extra files. Each opens
 in a new tab with a short recording. Press Space to play and Escape to return to the
 drawing.
 
@@ -57,6 +68,13 @@ drawing.
 | **File ▸ Open 36-Head Rehearsal** | 36 moving washes in three colour groups, a good test of how your Mac copes |
 | **File ▸ Open GDTF Rehearsal** | One imported fixture's lens following a cue |
 | **File ▸ Open Twin-Lens Rehearsal** | One head with two lenses driven by different DMX values |
+| **File ▸ Open Arena Concert Rehearsal** | A band on an arena stage with 63 moving heads, strobes, blinders and moving pictures on an LED wall, through eight looks in 36 seconds |
+| **File ▸ Open Theatre Rehearsal** | A room set in front of a cyc, lit with profiles, fresnels, colour units and a followspot, through seven looks in 40 seconds |
+| **File ▸ Open Lighting Effects Rehearsal** | A dark stage and runway with a crowd of 900 in front, under 100 moving heads, a wall of 48 strobes and 25 blinders. It runs twenty-five looks of four seconds each: colour washes, crossing beams, fans, chases, sparkle, a white hit, a blackout with one beam, the whole rig together, and heads that turn over the audience one after another. Nine saved shots show it from the house, wide and close, from inside the crowd, from each end, from the stage, from far away and right in front of two of the strobes. There is no light in the room but the rig's, so it is black between looks. The people are on a layer of their own, **Audience**; hide it for an empty room |
+
+The last three are whole drawings you can look round and change. They open on
+their first shot; the others are under **Saved shots** in the right column, and a slow camera
+move is under **Camera path**.
 
 **File ▸ Open DMX Scenery** is a different sample: a scenic panel that moves and glows
 with DMX, played from the Live Preview palette in the drawing (see [Live Preview](showcase.md)).
@@ -80,13 +98,39 @@ Both use the same lights and the same limits (see [How much rig](#how-much-rig-i
 
 Along the top of the Visualiser:
 
-- **Audience**, **House left**, **House right** and **Overhead** jump to those views.
-- **Fit** frames the whole stage again.
+- **Audience** sits you down in the middle of the house, far enough back to see the whole
+  stage, looking up at it. **House left**, **House right** and **Overhead** look down on it.
+- **Fit** fills the picture with the stage from the way you are looking.
 - **Reset** (small, at the right) clears every preview override and returns the camera.
 - **Output** (at the right) sets the picture size for stills and sequences (below).
 
 Drag with the main button to orbit, drag with the secondary button to pan, scroll to
 zoom, double-click to fit.
+
+These views frame the stage itself. Seats and people in front of it, hidden layers and
+anything left far away in the drawing don't make it smaller, so some of them may be out of
+the picture. If the auditorium has a back wall, **Audience** stays in front of it and uses a
+wider lens.
+
+### The floor and the room
+
+Under **Surroundings** in the right column, choose what stands round the stage. The first
+menu has:
+
+- **Automatic**: a floor, if the drawing has none of its own. This is what every drawing
+  starts with.
+- **None**: only what you drew.
+- **Floor**: always a floor. It fades away into the dark some way past the stage.
+- **Black box**: a dark room round the stage, with a floor, walls and a ceiling. Walls
+  between you and the stage are left out when you look from outside.
+
+The second menu is what the floor is made of: **Matt black**, **Polished concrete** or
+**Gloss black**.
+
+Light, shadows and haze fall on the floor and the walls as on anything you drew. They are kept with the
+drawing, and changing them is one undo step, but they are seen only in the Visualiser. They
+are not on the plan, in the drawing's own 3D view, in a Final render or in anything you
+export, and can't be selected.
 
 ### Camera memories
 
@@ -102,7 +146,7 @@ saved shots.
 3. Click **Save shot**.
 
 Shots are kept in the drawing and survive saving and reopening. Use **Recall** beside a
-shot to return to it and **Delete** to remove it.
+shot to return to it, with the lens it was saved with, and **Delete** to remove it.
 
 ### Shot paths
 
@@ -149,29 +193,52 @@ preview only; the plot and the recording are never altered.
   mutes them all.
 - **Colour override**: **Plot** shows the true colours. **Split**, **Ice** and **Gold**
   recolour the whole rig for a quick look at a different palette.
-- **Beams**: shows the light cones. **Shadows** lets objects block light.
+- **Beams**: shows the light in the haze. **Shadows** lets objects block light, for the
+  [512 lights that matter most to the picture](#how-much-rig-it-can-show).
 - **Haze**: how much haze is in the air, 0 to 100% (the default is 18%). Haze is what
   makes light shafts, gobo patterns and laser beams visible: with none, you see lit
-  surfaces only. Beams fade through haze naturally, and dense rigs thin their cones so
-  they don't wash to white.
+  surfaces only. A beam leaves the lens as wide as the glass, fades along its throw, and
+  is much brighter when it turns toward the camera than from the side. It is as strong in
+  a rig of a thousand as on its own.
+- **Haze texture** and **Haze drift**: real haze hangs in wide, soft clouds, and beams
+  brighten and fade where they pass through them. **Haze texture** sets how strong that is
+  (the default is 75%; at 0% the haze is even), and **Haze drift** how fast the clouds move,
+  up to 1 m/s. They move with the show: pause it and they stand still, and the same moment
+  always looks the same. With **Live DMX** they keep moving. They are saved with the drawing,
+  and Final and Render Image show them too.
+- **Haze machines**: put a hazer or a fogger in the drawing and the haze is thickest round it
+  and thinner over the house. With none it is as thick everywhere.
+- The air between beams glows softly in their colour, most where many beams are close together.
 - **Ambient light**: fill light so scenery and the audience read when the stage is dark.
-  At the default 15% walls and seats show as a soft grey.
+  At the default 8% walls and seats only just show. Raise it to see the room. With
+  **Bounced light** on, it is darker in corners and close behind things. At 0 whatever no
+  lamp lights is black.
 - **Exposure reference** and **Auto**: the slider sets, in lux, how bright a surface must be
-  to look white. With **Auto** ticked, the Visualiser meters the rig and raises the
-  reference for a dense rig so colour and beams stay readable; it settles smoothly as
-  you work. The slider is then the floor. Untick **Auto** for a fixed exposure.
-- **Glow**: lenses, LED walls and very bright floor highlights spill soft light around
-  them. Untick it for crisp edges or to save a little time.
+  to look white. With **Auto** ticked, the Visualiser works out how bright your whole rig is
+  at full and sets the exposure for it, whether that is six lamps or a thousand. Cues,
+  flashes and blackouts don't change it, so a quiet look stays quiet and a full hit is much
+  brighter. It settles smoothly when you change the drawing or the haze. The slider then
+  makes the picture darker (up) or brighter (down) from there. If a look that uses only a
+  few lights of a big rig is too dark, lower it. If blinders or beams that face the camera
+  fog the whole picture, turn those lamps down: their lenses stay white well below full.
+- **Bounced light**: light carries on from what it lands on, so a beam on the floor lights the
+  set round it, a red wall tints what stands beside it, and LED walls and screens light the
+  stage in front of them. Glossy floors and panels mirror the set and the lit lenses. It
+  follows the show exactly: a flash, a blackout or a new colour bounces in the same frame.
+  After you open or change a drawing the light fills in over a second or two while you carry
+  on working. A line in the panel says which kind of ray tracing is in use, or why there is no
+  bounced light. Untick it to save time: surfaces then get the plain **Ambient light**.
+- **Glow**: lamps, flames and bright screens spread soft light round themselves, more the
+  brighter they are. A lamp flares when it points at you. Untick it for crisp edges.
 
-Glossy surfaces also show soft reflected hot spots; there is nothing to set for that.
+Glossy surfaces also show soft reflected hot spots, with or without **Bounced light**.
 
 ### Gobos in haze
 
-In the Lit view a gobo's pattern runs through the beam as streaks and gaps, and gobos
-break the haze into shafts that shadows can cut. This detail is drawn for rigs of up to
-32 lights. Above that the beams are plain cones, to keep the frame rate up. Custom
-picture gobos (loaded in Object Info, see [Live Preview](showcase.md#gobos)) project more
-sharply than before.
+In the Lit view a gobo's pattern runs through the beam as shafts and gaps, and shutters
+cut the beam in the air where they cut it on the floor. This is so in a rig of any size. What
+stands in a beam cuts its shadow out of the haze as it does on the floor. Custom picture gobos (loaded in Object
+Info, see [Live Preview](showcase.md#gobos)) show in the haze like the built-in ones.
 
 ## Playback quality and speed
 
@@ -187,15 +254,61 @@ Under **Playback quality**:
 
 Stills and sequences always use the output size you chose, not the preview size.
 
+### Strobes
+
+A strobe's flash lasts as long as the real one's where the maker says how long that is. Otherwise it is
+25 thousandths of a second for LEDs and 60 for lamps behind shutter blades, which are estimates, and shorter when the
+flashes come fast. Random strobes have uneven gaps, and no two fixtures flash together for long. The same moment of a show
+always looks the same, so you can stop, go back and export it.
+
+On a GLP JDC1 and a JDC2 IP the strobe channels also play random parts, ramps, double, triple and (on the JDC1)
+quadruple flashes, lightning, spikes, and runs along the white line. GLP names these and doesn't publish their timing, so the
+steps and the speed are close to the real ones and not the same.
+
+### Built-in effects
+
+A Martin MAC Aura PXL in its Basic, Extended and Ludicrous modes plays its own effects when a console calls them up: chases, random
+pixels, rings, lines, letters, lightning, colour effects such as fire and water, and those for Beam, Aura and zoom together. Channel 23 keeps
+units in step, sets them apart or lets each run by itself. The numbers are Martin's. Martin describes each effect in a few words, so the patterns,
+colours and speeds are close to the real ones and not the same.
+
+A GLP KNV Cube or KNV Arc plays its strobe patterns too: lines, dots, circles, a snake, a spiral, raindrops and random pixels, with the flare, crossfade,
+orientation and colours that you set on its other channels. To run one pattern through a row of units, give them all the same length and
+each a later offset: with a line on six units, a length of 30 and offsets of 1, 6, 11, 16, 21 and 26. Rates and flash lengths are GLP's. How each pattern is
+drawn, and how fast its steps go, is close to the real one and not the same.
+
+### Real head speed
+
+A real moving head needs time to get to its next position. With **Real head speed** ticked,
+as it is to begin with, heads in the Visualiser do too. On live DMX, a recording or a
+recorded clip, pan and tilt speed up, travel and slow to a stop on their mark, and a new cue
+half way through a move turns the head from where it is. Zoom, focus, iris, frost and framing
+blades take their time as well. Dimmers, strobes, cells, colour and wheels change at once, in
+the same frame as their DMX.
+
+Untick it and every head jumps straight to where its channels ask.
+
+- **How fast:** the times in the fixture's own GDTF, if it gives any. For a few heads, the
+  pan and tilt times their maker publishes. Otherwise an estimate for that kind of head: beam,
+  wash, spot or large profile.
+- A moment in a recording always looks the same, whether you play to it, scrub to it or save
+  it as a still.
+- Cues made in VectorCraft, the drawing's own 3D view, Render Image and light levels always
+  show heads at their final position.
+- A movement speed channel on the fixture is not followed.
+
 ### How much rig it can show
 
-The Visualiser (and the Lit view in the drawing) lights up to **1,024 light sources**, of
-which the **16 brightest cast shadows**. Beyond that the extra lights are left out. A
+The Visualiser (and the Lit view in the drawing) lights up to **1,024 light sources**. Beyond
+that the extra lights are left out. Up to **512 of them cast shadows**: the ones that light most of what
+the camera sees, so a dim lamp on a face comes before a bright one that points out of the
+picture. In a larger rig the shadows of the least of those 512 are lighter, so that none comes or goes
+with a jump as heads and camera move. A
 rig of 512 or 1,024 lights draws in well under half the time it did before 0.9.39, but a
 large rig on an older Mac can still fall short of 60 fps. If playback is choppy:
 
 1. Switch **Playback quality** to **Auto** or **Performance** and the target to 30 fps.
-2. Turn **Shadows** off, then **Beams**.
+2. Turn **Bounced light** off, then **Shadows**, then **Beams**.
 3. Close other busy apps.
 
 ## Save a still or a sequence
@@ -211,7 +324,8 @@ Choose **Output** to set the size: **Stage size**, **HD · 1280 × 720**,
 the **Frame rate** and **Output**, then click **Choose folder…**. VectorCraft makes a new
 subfolder for each take and writes a `sequence.json` with it. **Cancel · Esc** stops an
 export and keeps the frames already written. The result is silent, and video screens show
-their saved stills (live sources use the newest frame at that moment).
+their saved stills (live sources use the newest frame at that moment). To have a screen's own
+video run with the show, select the screen and tick **Play with the show** in Object Info.
 
 Leave the window size alone while you export if you chose **Stage size**.
 
@@ -223,9 +337,8 @@ Leave the window size alone while you export if you chose **Stage size**.
   values are estimates.
 - Camera memories are per tab and not saved. Saved shots and shot paths are saved.
 - The Visualiser never sends DMX.
-- Rigs of over 32 lights lose gobo streaks in haze; over 1,024 lights, the extra lights
-  are left out. A derby, moonflower or mirror-ball effect counts as one light for each of its
-  beams, up to 48. Its beams don't rotate.
+- Over 1,024 lights, the extra lights are left out. A derby, moonflower or mirror-ball effect
+  counts as one light for each of its beams, up to 48. Its beams don't rotate.
 
 **Not yet checked with real hardware:** the picture has been compared with generated
 recordings and test drawings, not side by side with a real rig or a real console.

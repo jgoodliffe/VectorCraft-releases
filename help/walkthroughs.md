@@ -124,13 +124,20 @@ and loops. The Walkthrough & Camera Paths window opens with it, ready to play or
 Under **Export Animation (PNG Sequence)**:
 
 1. Pick a size: **640 × 360 (Draft)**, **1280 × 720 (HD)** or **1920 × 1080 (Full HD)**.
-2. Pick **AA** (anti-aliasing): **1×** or **2×**.
+2. Pick **Draft** or **Final**. Draft takes a second or so a frame; pick its **AA**
+   (anti-aliasing), **1×** or **2×**. Final adds soft shadows and bounced light
+   ([Final quality](rendering.md#final-quality)); set its samples for each pixel, 48 to start.
 3. Click **Export N PNG Frame(s)…** (it says how many frames the path makes at its FPS)
    and choose a folder.
 
 The frames are written as `frame_0001.png`, `frame_0002.png` and so on. They render in
 the background while you go on working; a progress bar shows how far it has got, and
 **Cancel Export** stops it. The status bar says when it is done.
+
+Final is for short moves. A 1280 × 720 frame of a small stage took about 14 seconds at 48 samples
+on a busy 10-core Mac, so ten seconds at 24 frames a second is about an hour. The window says how
+long is left. Render one view with **File ▸ Export ▸ Render (lit 3D view)…** first to choose the
+samples: with too few, the picture shimmers from frame to frame.
 
 Each frame is a lit render, like **File ▸ Export ▸ Render (lit 3D view)…**: every
 lighting device is a spotlight in its gel colour, with the ambient light, exposure, haze

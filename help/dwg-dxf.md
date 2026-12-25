@@ -122,7 +122,19 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
 - The dialog says how many pictures were found. A missing one comes in as an outline of
   the right size, labelled with its file name. PNG, JPEG, BMP, TIFF and TGA are read, up
   to 40 MB each.
-- PDF underlays are still skipped; import the PDF with **File ▸ Import** instead.
+
+**PDF underlays (DXF only)**
+
+- The page comes in as lines, shapes, text and pictures you can edit, in one group on the
+  underlay's own layer. It keeps its size, rotation, mirroring, clip and fade (as opacity).
+- The PDF is looked for in the same folders as pictures, up to 40 MB each. A missing or
+  unreadable one leaves a label, with an outline if the underlay was clipped. The page's
+  size isn't in the DXF, so check it against a known length.
+- An underlay that was switched off isn't imported. Monochrome, contrast and inside-out
+  clips aren't applied; each is counted. **Draw everything in black** leaves the page's own
+  colours.
+- PDF underlays in a DWG are skipped and counted. Import the PDF with **File ▸ Import**
+  instead.
 
 **Dimension styles**
 
@@ -206,7 +218,7 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
 - A viewport's per-layer colours, line types and line weights.
 - SHX stroke fonts (shown in VectorCraft's sans-serif face), MTEXT columns, and mixed
   fonts within one MTEXT.
-- ACIS 3D solids, PDF underlays and external references (xrefs).
+- ACIS 3D solids, external references (xrefs), and PDF underlays in DWG files.
 
 ## Export a DWG or DXF file
 
@@ -269,10 +281,13 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
   objects, some of them go out on a second layer, named for what tells them apart. For
   example, with layers from classes, a viewport showing only the Rig design layer can
   give **Walls** and **Walls (Ground)**. Grayed classes aren't frozen: they print in
-  their own colours. A class or layer hidden in the drawing but shown in one viewport
-  is still left out of the file (**All objects** includes it, but then shows it in
-  every viewport that doesn't hide it itself). With **Symbols** off, a class hidden
-  only for part of a symbol isn't kept.
+  their own colours. With **Symbols** off, a class hidden only for part of a symbol
+  isn't kept.
+- A class or design layer hidden in the drawing but shown in a viewport goes out too,
+  frozen in the viewports that hide it. CAD can't freeze a layer in the Model tab
+  alone, so other programs show it there. VectorCraft hides it again on import. To
+  leave it out, untick **As paper-space layouts with viewports** or hide it in the
+  viewport.
 - Lighting devices, positions and other objects go out as the 2D graphics they draw.
 - Attached records use extended data under the application name VECTORCRAFT.
   Short, plain fields use `Record.Field=Value`. Long, multiline, non-ASCII or
@@ -303,7 +318,7 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
 ## Limits
 
 - DWG from R13/R14 and password-protected DWG aren't read.
-- Xrefs, PDF underlays and ACIS solids don't import; images don't export.
+- Xrefs, ACIS solids and the PDF underlays of a DWG don't import; images don't export.
 - Only the Dimension tool's aligned dimensions (and imported plain ones) go out as
   AutoCAD dimensions; other kinds, and their standards, go out as lines and text.
 - DXF export writes AutoCAD 2004 only.

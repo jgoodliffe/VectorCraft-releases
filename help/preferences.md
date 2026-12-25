@@ -152,6 +152,7 @@ is one undo step.
 | **Black and white only** | Lines and text in black, fills in white, on screen and in PDF and SVG. DXF and DWG keep their colours |
 | **Zoom line thickness** | Line weights get thicker as you zoom in, as they will print |
 | **Adjust flipped text** | Text that would read upside down, on rotated symbols and labels, is turned to read |
+| **Show drop shadows** | The [shadows](attributes.md#drop-shadows) given to plan shapes and text, on screen and in print |
 | **Use layer colours** | Each design layer's objects in the layer's own pen and fill colours. When on, a table lists the design layers: tick **Pen** or **Fill** and pick the colour |
 
 **Dimensions** sets how dimensions look. Sizes are as printed; the layer scale enlarges

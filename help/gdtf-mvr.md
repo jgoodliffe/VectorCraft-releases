@@ -22,6 +22,7 @@ What VectorCraft reads from a GDTF file:
 - name, manufacturer, description and FixtureTypeID;
 - the DMX modes, with their channels, footprints and every DMX break;
 - power, weight, luminous flux, beam and field angles, zoom range, pan and tilt ranges;
+- where the shutter is open, closed and strobing, and how fast: regular, random and pulse strobes;
 - the colour and gobo wheels: colour swatches, and gobo pictures from the `wheels` folder
   (PNG, JPEG or SVG), which the type's devices project in Lit (Live Preview);
 - emitters and filters, used to colour what a mode's channels mix;
@@ -76,6 +77,8 @@ What comes in:
 
 - fixtures as lighting devices, with their GDTF types, patch (including several DMX
   breaks), gel colours and the Spotlight data VectorCraft itself wrote;
+- where a lamp without pan and tilt points, from the way its body is turned in the file (a
+  moving head's place in the file is that of its base);
 - focus points;
 - trusses as hanging positions measured from their model (a truss sent as a GDTF of its
   own is read from that GDTF's model);
@@ -87,6 +90,21 @@ What comes in:
 
 Importing an MVR that came back from a console updates the plot rather than adding a
 second copy, because objects are matched by UUID.
+
+### Fixtures without their GDTF
+
+Some programs name a fixture's GDTF file in the MVR and don't put the file in, or put in one
+that has a body and no DMX channels. VectorCraft then looks for the same maker and model in
+its own library, or for the fixture's name if the file says no more than that. It never takes
+a model that is only similar. The fixture keeps its address, ID, name and place, and the
+status bar says how many were found.
+
+- **In a guessed mode:** the library has no mode of that name or number of channels, so the
+  fixture has the model's mode of the same number, or its first one. Check it in Object Info.
+- **Drawn as generic lights**, or **with the body in the file:** the library doesn't have the
+  model. Import its GDTF file and choose that type in Object Info.
+
+If you import the same MVR again, the types and modes you corrected stay.
 
 ## Lasers, LED walls and aiming in MVR
 

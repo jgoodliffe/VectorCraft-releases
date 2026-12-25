@@ -2,8 +2,8 @@
 
 [← Guide](README.md)
 
-Bring in a venue plan that only exists as a PDF, place a photo or a scan, and send your
-drawing out as PDF, PNG, JPEG or SVG.
+Bring in a venue plan that only exists as a PDF, a logo drawn as SVG, a photo or a scan,
+and send your drawing out as PDF, PNG, JPEG or SVG.
 
 ## Import a PDF
 
@@ -62,6 +62,45 @@ length you know, and type that length.
 - Imported text takes the nearest of VectorCraft's faces, not the PDF's own font.
 - Curves become polylines; arcs and circles are not rebuilt as arcs and circles.
 - A PDF has no idea of scale: you set it on import (or afterwards, as above).
+
+## Import an SVG
+
+A logo or drawing saved as SVG comes in as shapes and text you can edit, with its colours.
+
+1. Choose **File ▸ Import ▸ SVG…** and pick the file.
+2. The **Import SVG** dialog lists what the drawing holds and anything that won't come in as
+   drawn. Set its size by the **Scale**, the **Width** or the **Height**. It starts at the
+   size the file gives when printed at the layer's scale.
+3. Click **OK**. The drawing goes in the middle of the view on the active layer, as one
+   group. Line weights and dashes grow and shrink with it.
+
+You can also copy a drawing as SVG in another application and choose **Edit ▸ Paste**. It
+comes in the same way, at its printed size. SVG code copied as text works too. Either is one
+undo step.
+
+### What comes across from an SVG
+
+- **Shapes** with their fill and pen colours, line weights, dashes, opacity and holes.
+  Rectangles, circles, ovals and straight lines stay what they are; curves become polylines.
+- **Linear and radial gradients**, as gradient fills in the drawing's resources.
+- **Text**, as text objects with their size, angle, alignment, bold, italic, underline,
+  colours and font name. A font that isn't installed shows in the nearest of
+  VectorCraft's faces.
+- **Groups**, symbols used more than once, and styles set by class.
+- **PNG and JPEG pictures** that are inside the file.
+- A shape cut by a single clipping outline is cut to it.
+
+### What doesn't come across from an SVG
+
+- **Linked pictures and files.** VectorCraft never opens a file or web address that an SVG
+  names. Embed the picture in the SVG first.
+- Pattern fills, masks, filter effects such as blurs, line end markers and clipping by
+  several shapes at once.
+- An oval or off-centre radial gradient is drawn round and centred, a repeating gradient is
+  drawn once, and slanted or mirrored text is drawn upright.
+- A gradient on a line or on text becomes one colour from its middle.
+
+The dialog and the status bar count what was left out or simplified.
 
 ## Import an image
 
@@ -165,6 +204,10 @@ Some 3D render modes can't be copied exactly, and the dialog says so before you 
 | Shaded and Unshaded modes | flat colours, without textures, smooth shading, shadows or moving DMX heads |
 | Lit (Live Preview) | a picture from the Export Render renderer, framed like the view, with its own lighting and dark background and without screen lines such as focus lines |
 
+For a Lit view the dialog also asks for the **Quality**: **Draft**, or **Final** with soft shadows
+and bounced light, which takes minutes and is made while you go on working ([Final
+quality](rendering.md#final-quality)). It is the same setting as Export Render's.
+
 While you edit a symbol, group or viewport annotation, only **Current view** is offered.
 
 ### Several saved views
@@ -185,6 +228,10 @@ already in the folder are kept: the new ones are numbered instead.
 
 A bar shows which view is being drawn. **Cancel** (or `Esc`) stops before the next view and
 keeps the pictures already written. The drawing and the view on screen stay as they were.
+
+When a view ticked is Lit and the **Quality** is **Final**, the window stays open to one side and
+you can go on working. Each view is drawn as the drawing is when its turn comes. If another
+drawing is in front by then, the next view waits until you come back to its own.
 
 For a lit, rendered picture of a 3D view with all its options, use **File ▸ Export ▸ Render (lit 3D
 view)…** (see [Rendering](rendering.md)).
@@ -214,6 +261,7 @@ in VectorCraft still pastes the objects you last copied with **Copy** or **Cut**
 - DWG and DXF export leave images out.
 - PDF import: curves become polylines, text takes VectorCraft's nearest face, and some
   composite fonts are skipped.
+- SVG import turns curves into polylines, and leaves out what [is listed above](#what-doesnt-come-across-from-an-svg).
 - File export to SVG covers design layers. The clipboard can also supply SVG for a sheet selection.
 
 ## See also

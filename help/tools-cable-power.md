@@ -2,9 +2,9 @@
 
 [← Guide](README.md)
 
-The **Cable/Power Planning** tool set places power distributors and dimmer racks, and draws cables, cable paths and cable areas. Open it from the set switcher at the bottom of the **Tool Sets** palette. The full workflow (circuits, reports, the power and data schematic) is in [Cables and power](cables-power.md).
+The **Cable/Power Planning** tool set places power distributors and dimmer racks, and draws cables, feeder routes, cable paths and cable areas. Open it from the set switcher at the bottom of the **Tool Sets** palette. The full workflow (circuits, reports, the power and data schematic) is in [Cables and power](cables-power.md).
 
-Neither tool has a default key; give them one in the Workspace Editor (see [Workspaces](workspaces.md)). `U` `I` `O` `P` `[` `]` step the Tool bar's mode groups; the button at the right of the Tool bar opens the tool's preferences. These tools work in Top/Plan.
+These tools have no default keys; give them one in the Workspace Editor (see [Workspaces](workspaces.md)). `U` `I` `O` `P` `[` `]` step the Tool bar's mode groups; the button at the right of the Tool bar opens the tool's preferences. These tools work in Top/Plan.
 
 ## Power Distributor
 
@@ -48,6 +48,17 @@ Preferences:
 - Cable: the cable kind (16 A power, 32 A power, 63 A three-phase, Multicore (6 circuits), DMX, Ethernet, Audio (XLR), Video (SDI); picking one by hand sets the mode to Auto), **Run Height**, **Slack** (%), and the label the next cable gets.
 - Cable Path: **Height**.
 - Cable Area: none.
+
+## Feeder Route
+
+Draws the cable that feeds one distributor from another, along the way it is laid. Click the first distributor, then each corner; double-click or press `Enter` on the distributor at the other end. If the route doesn't end on a distributor, the status bar says so and you can carry on clicking.
+
+- The second distributor's **Fed From** is set to the first, on the free output with the smallest rating that carries its feed (or the largest there is). If the two are already connected, the feed and its output stay as they are, whichever end you start from.
+- The result is a Feeder cable: it prints, exports, follows cable paths, reshapes and is in the Cable Report like any other.
+- The [Power Planner](power-planner.md#feeder-lengths) uses its length for the cable schedule and the voltage drop.
+- A route is refused, with the reason, when the second distributor is fed from another one, already has a feeder drawn, or no output is free.
+
+Drawing the route and setting the feed are one undo step. The preferences are the **Run Height**, the **Slack** (%) and the label the next cable gets.
 
 ## Cable Ramp
 

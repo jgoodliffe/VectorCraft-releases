@@ -223,7 +223,7 @@ For imported runs with part history, **VWX source parts** compares the original 
 
 ## Limits
 
-- Drawing a Feeder cable between two distributors doesn't set **Fed From**; set the feed in Object Info or with Feed Selected From….
+- Drawing a Feeder cable between two distributors with the Cable tool doesn't set **Fed From**. The [Feeder Route tool](tools-cable-power.md#feeder-route) does both; or set the feed in Object Info or with Feed Selected From….
 - The Cable tool plugs into distributors, lighting devices, loudspeakers and video screens only. Hoists have a motor socket, but a cable end can't be clicked onto one.
 - Internal wiring is edited in a window, not inside the distributor's symbol on the canvas.
 - Cable ramps and data network design are not drawn.

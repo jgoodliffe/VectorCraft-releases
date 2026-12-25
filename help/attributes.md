@@ -93,6 +93,23 @@ The list is saved with the drawing.
 
 ![The Line Thickness window](../images/attributes-line-thickness.png)
 
+## Drop shadows
+
+A shape or text can have a shadow in plan. In the Attributes palette, tick **Drop shadow** and
+set how far it falls, its angle, blur, colour and opacity. With **Page units** ticked the
+lengths are in printed millimetres; otherwise they are in the drawing's own size.
+
+- Objects in a **group**, and the parts of a **symbol**, share one shadow where theirs have the
+  same settings. It lies under all of them and is no darker where they overlap. Objects that
+  aren't grouped each cast their own, so to join two shadows, group the objects.
+- A text's shadow is left out when it lies wholly within the group's.
+- To leave shadows out of one viewport, untick **Drop shadows** in its Object Info
+  (see [Viewports](viewports.md)). To leave them out of the whole drawing, untick **Show drop
+  shadows** in **Document Preferences…**.
+
+Shadows are drawn on screen, in print, and in PDF, SVG and picture files. DXF, DWG, Vectorworks
+files and 3D views have none.
+
 ## Line markers
 
 Lines, arcs and open polylines can have a marker at either end: **Filled arrow**,

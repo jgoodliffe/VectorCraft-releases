@@ -117,6 +117,8 @@ When you paste from another app, VectorCraft reads these formats.
 - **Text** copied in another app is pasted as a text object in the middle of the view.
 - **A PDF** copied in another app pastes on macOS and Windows as a group of drawing
   objects at its printed size on the layer's scale.
+- **An SVG drawing** copied in another app pastes the same way, with its colours, gradients,
+  holes and text. See [Import an SVG](pdf-images.md#import-an-svg).
 
 To copy a selection several times in a pattern, see **Edit ▸ Duplicate** and **Duplicate
 Array…** on [The Modify menu](modify.md#duplicate-edit-menu).

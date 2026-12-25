@@ -154,12 +154,17 @@ dashed.
 
 In Object Info, **Content** sets what the screen shows in 3D views and renders:
 
-- **Picture…**: a PNG or JPEG. It is shrunk to at most 96 cells a side, each drawn as
-  one lit cell of the image.
+- **Picture…**: a PNG or JPEG. The drawing keeps a copy with at most 1920 pixels along its longer
+  side, which the Visualiser and renders show. Each screen has its own copy, which adds a few
+  hundred kilobytes to the drawing's file, or more for a detailed photograph. If a picture you put in
+  with an earlier version looks soft, choose it again.
 - **Movie…**: any video file ffmpeg can read, up to a minute at 10 frames a second.
   You need ffmpeg installed (on a Mac: `brew install ffmpeg`).
 - **Frames…**: several pictures, played in name order. All must be the size of the
   first.
+
+  Movies and frames are shrunk to at most 96 pixels a side. For a sharp moving picture, play a
+  folder, NDI or a capture device instead: see [Media on screens](media-video.md).
 - **Bars ▾** ▸ **Colour Bars**, or **Moving Bars** to check playback.
 - **Clear** removes the content.
 
@@ -226,7 +231,8 @@ the drawing changes; see [Paperwork](paperwork.md) for editing and placing repor
 
 - Audio preview plays one soundtrack at a time. It has no hardware sync or mixer.
 - Imported sound is stereo 16-bit PCM at 24 kHz at the original 10 fps.
-- Content is low resolution by design (at most 96 cells a side).
+- Movies and frames kept in the drawing are at most 96 pixels a side, and a picture at most 1920.
+  The colour bars are drawn at the screen's own size in the Visualiser and in renders.
 - Brightness ignores lens and room losses.
 
 ## See also
