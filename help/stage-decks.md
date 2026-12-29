@@ -65,7 +65,7 @@ Set **Rake Rise** to how much higher the back edge is than the front (a negative
 
 Tick **Skirted** for a solid box down to the floor; untick it to show the top on legs in 3D.
 
-A rectangular platform that is not raked also has a **Structure** row:
+A platform that is not raked, whatever its outline, also has a **Structure** row:
 
 | Structure | What it is |
 |---|---|
@@ -83,7 +83,7 @@ With legs, more rows appear:
 - **Additions**: **None**, **Casters** or **Blocks** under the legs (not for Deck Only).
 - **On Site Model**: tick **Stand on site model** to cut each leg to the ground under it. The top stays level at the deck's height, so sightlines, audio and everything standing on the deck are unchanged; each leg is as long as the [site model](site-objects.md)'s height under it allows (a leg on the floor where no model reaches). **Leg Lengths** lists them grouped by length, and warns where the ground is above the deck's underside (those legs have no length). The Site Equipment report adds a **Deck Legs** row for each such deck with its cut list.
 
-Shaped and raked decks have no Structure row; they stand skirted or on legs at the unit corners inside them.
+Raked decks have no Structure row; they stand skirted or on legs at the unit corners.
 
 ![An L-shaped deck on legs in 3D](../images/stage-decks-legs-3d.png)
 
@@ -140,6 +140,16 @@ A platform's Object Info ends with a planning takeoff:
 - **Toe Boards**: the total toe board length.
 
 These are planning figures, not a maker's pull list. Check them against your deck supplier.
+
+## Stage plugs
+
+A **stage plug** is a free-form piece of stage, made to fill a gap that stock decks can't.
+
+1. Choose the **Stage Plug** tool in the **Event** tool set.
+2. In the Tool bar, choose the structure. Leave **One Piece** on for a piece made to fit, or turn it off to cut the outline from the Stage Deck tool's stock units.
+3. Click each corner of the outline. Double-click, press `Enter` or click the first corner to finish. The outline can't cross itself.
+
+Drag its corners with the **Reshape** tool. In Object Info, **Width** and **Depth** stretch the whole outline. A plug in one piece has no unit corners, so its legs are spread at the **Reference Spacing** and stand along every edge.
 
 ## Make a deck from a shape
 

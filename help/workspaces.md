@@ -37,6 +37,9 @@ open the **Workspaces** window.
 - **Switch**: click **Switch** beside a workspace. Palettes show, hide, float and dock as
   it saved them, and its keys apply.
 - **Delete**: click **Delete** beside it.
+- **Export…** saves a workspace to a file for another computer, and **Import Workspace…** adds
+  one from a file. Importing never replaces a workspace you have. Scripts in its menus come
+  by name only, so copy those yourself.
 
 The current workspace has a tick. You can also switch from the foot of the
 **Tools ▸ Workspaces** menu, which lists Default and every saved workspace.
@@ -95,6 +98,11 @@ Your keys show in the menus, in tool tips and in **Help ▸ Keyboard Shortcuts**
   any command in the list above to add it to the menu you are editing, then order the
   commands with **▲** and **▼**, or remove one with **✕**. **Delete Menu** removes the menu.
 
+Your own script commands are at the end of the list, under **Script Commands**, once they are
+[on the menu](scripts.md#commands-on-the-menu). A menu of yours keeps a script by name, so it
+works in every drawing that has a script of that name on its menu, and leaves it out of the
+others. If you rename a script, add it again.
+
 Your menus appear after the standard ones, once they hold a command.
 
 ### Tools
@@ -106,8 +114,7 @@ still reaches it. **Show all tools** puts them all back.
 
 - You can't rename the standard menus, move commands between them or change the order of
   the tool palettes.
-- Workspaces can't be exported to a file for another computer, other than by copying
-  `Preferences.json` (which also carries all your other preferences).
+- Script commands can't be put on a palette.
 
 ## See also
 

@@ -90,10 +90,10 @@ its own equipment library: see [The Resource Manager](resource-manager.md).
 
 ### Does it replace Braceworks or ConnectCAD?
 
-No. Braceworks structural analysis and ConnectCAD signal-flow design are separate
-Vectorworks products, not part of Spotlight, and are out of VectorCraft's scope for now.
-VectorCraft does plan rigging (truss, hoists, rigging points, bridles) and adds up
-planning loads; see [Truss, rigging and hoists](rigging.md).
+Not yet. VectorCraft works out joined trusses, towers and hoists as one structure and
+checks truss against its maker's load table, for planning only; see
+[Structural analysis](rigging.md#structural-analysis). It isn't certified, and most of the
+library's trusses have no load table yet. It has no signal-flow design.
 
 ### Are the photometric, load and power figures certified?
 
@@ -150,7 +150,7 @@ VectorCraft**. Only attach drawings you are free to share publicly. More in
 ### Is there help inside the app?
 
 **Help ▸ VectorCraft Manual** (⇧⌘/) opens this manual inside the app, with search, **Help ▸ Keyboard Shortcuts** lists every
-key, and **Help ▸ Release Notes** opens the notes for each version.
+key, **Help ▸ What's New** shows what this version added, and **Help ▸ Release Notes** opens the notes for each version.
 
 ## See also
 

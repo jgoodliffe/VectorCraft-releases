@@ -2,7 +2,7 @@
 
 [← Guide](README.md)
 
-The **Audio/Video** tool set places video screens, projectors and LED walls, loudspeakers and line arrays, microphones and stage boxes, and listening planes that map sound level over the audience. Open it from the set switcher at the bottom of the **Tool Sets** palette. The workflows are in [Video](video.md) and [Loudspeakers](loudspeakers.md).
+The **Audio/Video** tool set places video screens, projectors, LED walls and video cameras, loudspeakers and line arrays, microphones and stage boxes, and listening planes that map sound level over the audience. Open it from the set switcher at the bottom of the **Tool Sets** palette. The workflows are in [Video](video.md) and [Loudspeakers](loudspeakers.md).
 
 None of these tools has a default key; give them one in the Workspace Editor (see [Workspaces](workspaces.md)). `U` `I` `O` `P` `[` `]` step the Tool bar's mode groups; the button at the right of the Tool bar opens the tool's preferences. These tools work in Top/Plan.
 
@@ -30,11 +30,57 @@ Preferences:
 
 See [Video](video.md).
 
+## LED Wall
+
+Builds a wall of whole LED tiles, flat or curved. In Top/Plan, click both ends of its front, or its middle and then towards the audience.
+
+![Flat and curved LED walls](../images/new-led-wall.png)
+
+| Group | Modes |
+|---|---|
+| 1 Size | End to End · Number of Tiles |
+| 2 Shape | Flat Wall · Curved Wall |
+
+Preferences: **Tile**, **Tiles across** (in Number of Tiles), **Tiles high**, **Turn per column** (for a curved wall), **Bottom** and **Ballast outriggers**.
+
+**End to End** starts at your first click and uses the whole number of tiles nearest to the length you draw. The audience is on your right as you draw. **Number of Tiles** centres the wall on the first click and faces it towards the second.
+
+**Turn per column** is the angle between one column and the next. A positive angle bows the wall toward the audience, and a negative one wraps it round them. The tiles keep their real width round the curve. The whole wall can turn just short of half a circle.
+
+In Object Info, change **Tiles Across**, **Tiles High** and **Turn per Column** to resize the wall about its middle. Cutouts, data runs and power are in [LED walls](led-walls.md).
+
 ## Projector
 
 Places a projector on its own. Click where the lens is, then where it throws its image: the throw distance is how far that is, and the projector turns to face it. Set the **Aspect**, **Throw ratio** (throw distance ÷ image width), **Lens height** and **Lumens** in the Tool bar; tilt, zoom range, weight and the picture it throws are in Object Info. See [Video](video.md#a-projector-on-its-own).
 
 In a 3D view the projector is a body with the frame of its image and four rays out to it. Give it a picture (Object Info ▸ Media) and the **Lit** view, **Render Image** and the Visualiser all light the scenery with it, landing on any wall, floor or set piece in its path.
+
+## Video Camera
+
+Places a real camera, with its body, lens and support, and shows the picture it takes. In Top/Plan, click where the lens is, then what it looks at.
+
+![Video cameras on each kind of support](../images/new-video-camera.png)
+
+| Group | Modes |
+|---|---|
+| 1 Camera | Studio Camera · Shoulder Camera · Cinema Camera · PTZ Camera · Mini Camera |
+| 2 Support | Tripod · Pedestal · Handheld · Jib · Track and Dolly · Hung |
+
+Preferences: **Lens height**, **Aims at height** and **Picture width there**. The lens zooms to give that width where the camera looks, or stops at the end of its range.
+
+In plan the camera and its support are drawn at true size. Dashed lines show the edges of the picture, with its width and the kind of shot at the far end. Untick **Show View** in Object Info to hide them. In 3D you see the camera, its lens and what holds it up.
+
+In Object Info:
+
+- **Sensor**, **Lens Widest** and **Lens Longest** describe the camera. Each kind starts with plain generic figures, so set them from your own camera and lens.
+- **Focal Length** is the lens's own. Under it is the same view on a full-frame camera.
+- **Picture Width** zooms to frame a width where the camera looks. **Shot** names the result for a standing person, from an extreme close-up to a wide shot.
+- **Arm Reach** and **Pivot Height** set a jib. **Track Length** and **Track Angle** set a dolly's rails: 90° runs across the shot.
+- **Look Through Camera** shows its 16:9 picture in 3D.
+
+Drag the lens or the target with the Selection tool to move them. The camera also works in [Walkthroughs](walkthroughs.md) and in the **Cameras** tab of the Visualization palette. To turn a plain camera into a video camera, click **Make It a Video Camera** in its Object Info.
+
+A worksheet can read `PARAM('Type')`, `Support`, `Sensor`, `Lens`, `Focal length`, `Full frame focal length`, `Field of view`, `Distance`, `Frame width`, `Frame height`, `Shot` and `Eye height`. A video camera exports to IFC with its shape. A Vectorworks file gets a view camera, without the body or support.
 
 ## Loudspeaker
 

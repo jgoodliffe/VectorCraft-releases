@@ -69,7 +69,9 @@ the cells keep their other settings.
 | dp | Decimal places, 0–8, for Number, Currency and Percentage |
 | 1,000 | Thousands separators (Number) |
 | Symbol | The currency symbol (Currency) |
-| Alignment | **Auto** (numbers right, text left), **Left**, **Center** or **Right** |
+| After | Text written after the number, such as ` lbs` (Number and Currency). It replaces the unit of a length or an area |
+| Alignment | **Auto** (numbers right, text left), **Left**, **Center** or **Right**, then **Top**, **Middle** or **Bottom** for a row taller than its text |
+| ° | Turns the text, from −90° to 90°. 90° reads upwards, which suits headings over narrow columns |
 | **B**, *I* | Bold and italic |
 | Font | **Table font**, or any installed font. It is used where the worksheet is placed on a drawing and in the PDF |
 | Size | Text size as a percentage of the table's text size |
@@ -77,9 +79,10 @@ the cells keep their other settings.
 | Borders | **Outline**, **All Edges** or **None**. Borders are drawn heavy |
 | Merge, Unmerge | **Merge** shows the selected block as one cell, filled with the top-left cell's contents; the other cells in the block are cleared. Cells in a database row can't be merged |
 | Column width | In characters. **Auto** (0) fits the column to its text. You can also drag the right edge of a column heading |
+| Row height | In usual rows, so 2 is twice as tall. **Auto** (0) is the usual height, or taller where turned text needs it |
 
-Rows keep their own heights when they come from a Vectorworks file, and placed tables
-draw those heights. You can't set a row height in the window.
+Turned text and row heights show where the worksheet is placed on a drawing. The window
+itself keeps every row the same height and its text level.
 
 ## Write formulas
 
@@ -157,7 +160,8 @@ are numbered 2.1, 2.2 and so on, and the row's own line (marked ▾) holds its f
    - **Symbol**: placed instances of this symbol.
 
    **Add Search Conditions** adds conditions like those of Custom Selection.
-4. Optionally choose a **Sort** column and **Descending**.
+4. Optionally choose a **Sort** column and **Descending**. **then by** sorts the rows that
+   column leaves equal, up to three columns in all.
 5. Optionally choose **Summarise by**: one sub-row per value of that column. Numbers in the
    other columns are added up, and text shows only where every object agrees. **And by…**
    adds further columns that must match too, and **Add up…** limits the totals to the columns
@@ -219,10 +223,13 @@ report show under the steps as you choose, and you can go back to any step.
    also keep to one class or layer.
 2. **Columns**: tick fields from those the listed objects have: name, quantity, type, class,
    layer, size and place, lighting device fields, record fields and plug-in parameters. **Up**
-   and **Down** set their order.
+   and **Down** set their order. **Add Formula…** makes a column of a formula you type, such
+   as `='Lighting Device'.'Weight'*1.1`; **Insert Field** puts in a field for you. It is worked
+   out for each object, and rows that share objects can add the results up.
 3. **Group and total**: objects that match in every **Group** column share a row. **Add up**
    totals a column's numbers in those rows and in a totals row at the bottom. A column that
-   is neither shows only what every object in the row agrees on. **Sort by** orders the rows.
+   is neither shows only what every object in the row agrees on. **Sort by** orders the rows,
+   by up to three columns.
 4. **Name**: **Place on Drawing** makes the worksheet and puts it on the active layer as a
    live table. **Keep as Resource** only makes the worksheet, and opens it.
 
@@ -261,7 +268,7 @@ a worksheet in the Resource Manager. In **Export Worksheet**, choose:
   sheet with database rows, are always written as results, because the formulas would point
   at other cells.
 
-A workbook keeps numbers as numbers, with the cell formats, merged cells and column widths.
+A workbook keeps numbers as numbers, with the cell formats (fonts, text sizes and turned text included), merged cells, column widths and row heights.
 The text files are UTF-8 with a byte-order mark, so Excel reads accents. In them, text that
 starts with `=`, `+`, `-` or `@` gets an apostrophe in front, so a spreadsheet doesn't run
 it as a formula. Importing the file here shows the text as it was.
@@ -304,7 +311,6 @@ workbook of the same name beside the drawing, so you can move the two together.
 
 ## Limits
 
-- You can't set row heights in the worksheet window. They come only from Vectorworks files.
 - Formulas can't refer to other worksheets or to named ranges.
 - Formulas in `.xls` workbooks come in as their last values, never as formulas.
 - **Push Data to Excel File** needs an `.xlsx` workbook.

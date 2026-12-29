@@ -36,6 +36,29 @@ Draws a lighting pipe or a boom: a hanging position that lighting devices hang o
 
 Pipes are clicked as for the Straight Truss above. A boom is clicked from end to end in the same way and stands on the floor. Preferences: **Diameter** (pipes only) and **Z** (height).
 
+## Side Arm
+
+Clamps short level pipes to a boom, a truss tower or a drop pipe, for lights beside the stage. Click the boom, then click the way the arm points.
+
+| Group | Modes |
+|---|---|
+| 1 | One Side · Both Sides |
+
+Preferences: **Length**, **Height** (above the layer's floor), **Arms** (how many, one above another) and their **Spacing**. **Both Sides** puts an arm pointing the other way at each height too. All of them are made in one undo step and named after the boom ("Boom 1 Arm 1"). See [Side arms and pipe ladders](hanging-positions.md#side-arms-and-pipe-ladders).
+
+## Pipe Ladder
+
+Places a frame of two upright pipes with rungs between them, which lights hang on. Click the middle of the ladder, then click the way its rungs run.
+
+| Group | Modes |
+|---|---|
+| 1 | Hung · Standing |
+
+- **Hung:** click on a pipe or truss and the ladder hangs from it, at its height, and its load passes to it. Anywhere else its top is at **Top (Z)**.
+- **Standing:** it stands on the floor on two feet.
+
+Preferences: **Width** (between the uprights), **Height**, **Rungs** and **Lowest Rung** (above the foot of the uprights).
+
 ## Curved Truss
 
 Lays an arc or a whole circle of truss as a run of curved segments. Pick **Circle** or **Arc** in the Tool bar's mode group (`U` steps it), then click the centre and click where the truss starts: the distance between them is the radius (rounded to a stock radius, 1 to 10 m, unless **Stock radius** is off) and the direction is where it begins.
@@ -90,6 +113,24 @@ Preferences: **Rating (kg)** and **Height**; for a steel or spreader beam also *
 ## Rigging Origin
 
 Click to place a named reference point that hoists and rigging points are measured from, as riggers mark out a floor. It draws a ringed cross with its two axes: **SL** (stage left) and **US** (upstage). Turn the axes with **Rotation** in Object Info. See [Rigging origins](rigging.md#rigging-origins).
+
+## Bridle
+
+Hangs a hoist, or a rigging point carrying a dead-hang, from two to four points instead of one. Click the hoist or point, then click where each leg meets the steel.
+
+![A truss on bridles, in 3D](../images/new-bridle.png)
+
+| Group | Modes |
+|---|---|
+| 1 | Two-Leg · Three-Leg · Four-Leg |
+| 2 | Click Anchors · By Span |
+| 3 | To Steel · Reversed |
+
+- **Click Anchors:** one click for each leg.
+- **By Span:** the second click only gives the direction, and the anchors go evenly round the hoist, **Span** apart.
+- **Reversed:** the hoist hangs from one point, and the legs spread from its hook down to the load. Near the pipe or truss it carries, a click goes onto it.
+
+Preferences: **Apex Below Steel** (reversed, **Apex Above Load**) and **Span**. Using the tool again on the same hoist replaces its bridle. See [Bridles](rigging.md#bridles).
 
 ## Insert Load
 

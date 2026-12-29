@@ -41,6 +41,18 @@ Preferences:
 
 See [Stage decks](stage-decks.md).
 
+## Stage Plug
+
+Draws a free-form piece of stage to fill a gap between decks. Pick its structure in the Tool bar's first mode group (`U` steps it), click each corner, and double-click, press `Enter` or click the first corner to finish.
+
+| Field | Sets |
+|---|---|
+| One Piece | On, it is one piece made to fit. Off, it is cut from the Stage Deck tool's stock units |
+| Height | The height of its top |
+| Legs every | How far apart its legs stand, for a one-piece plug on legs |
+
+See [Stage plugs](stage-decks.md#stage-plugs).
+
 ## Seating Layout
 
 Lays out rows of seats facing the stage. Click the front centre of the first row, then click towards the stage: the seats face it, and curved rows bend about it.

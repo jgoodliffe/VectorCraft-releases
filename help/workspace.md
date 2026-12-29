@@ -30,7 +30,7 @@ The menu bar includes **VectorCraft**, **File**, **Edit**, **View**,
   standard Hide and Services items, and Quit VectorCraft (⌘Q). Settings… opens
   **VectorCraft Preferences**, which **Tools ▸ Options ▸ VectorCraft Preferences…** also
   opens.
-- **Help** holds VectorCraft Manual, Keyboard Shortcuts, Release Notes and
+- **Help** holds VectorCraft Manual, Keyboard Shortcuts, What's New, Release Notes and
   Acknowledgements.
 - Commands that can't run at the moment are greyed out. Commands that switch something
   on or off show a check mark when on.

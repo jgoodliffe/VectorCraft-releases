@@ -75,7 +75,7 @@ copies without changing the originals. See [Selecting objects](selection.md).
 | Command | Key | What it does |
 | --- | --- | --- |
 | **Move ▸ Move…** | ⌘M | Moves the selection by a typed **X Offset** and **Y Offset** (Cartesian), or a **Distance** and **Angle** (Polar). |
-| **Move ▸ Move 3D…** | | Moves by an **X**, **Y** and **Z offset**, so objects with a height (lighting devices, hanging positions, focus points, solids, walls, speakers, rigging points, objects on a working plane) rise or fall too. |
+| **Move ▸ Move 3D…** | | Moves by an **X**, **Y** and **Z offset**, so objects with a height rise or fall too: lighting devices, hanging positions, symbols, solids, walls, soft goods, screens, speakers, cables, cameras and the like, and objects on a working plane. A group rises with everything in it. Flat work, stage decks and seating stay on the layer, and a cable that follows a cable path moves with the path. |
 | **Move ▸ Nudge Left / Right / Up / Down** | | Nudges by the step set in **VectorCraft ▸ Preferences ▸ Interactive**, like ⇧ + arrow keys. |
 
 To move by dragging, or between two clicked points, use the Selection tool or the Move

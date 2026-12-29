@@ -35,12 +35,12 @@ For an older CAD program, choose AutoCAD 2004: every AutoCAD release since then 
    | Layouts | **Paper space as sheet layers**. Shown only when the file has paper-space layouts; on by default. |
 
 4. Below the options, the dialog lists anything that won't be imported ("Not imported:
-   3 3DSOLID, 1 ACAD_PROXY_ENTITY"), and anything that will come in differently
+   3 MULTILEADER, 1 ACAD_PROXY_ENTITY"), and anything that will come in differently
    ("Imported with changes: 1 MESH creases (ignored)"). Blocks are counted once each,
    however often they are placed.
 5. Click **OK**. The drawing is framed and the status bar says what came in, for
    example "Venue.dwg: imported 8,412 object(s), 23 new class(es), 41 block(s) as symbols,
-   2 layout(s) as sheet layers with 3 viewport(s); skipped 3 3DSOLID".
+   2 layout(s) as sheet layers with 3 viewport(s); skipped 3 MULTILEADER".
 
 ![A small DXF venue plan imported with the default options: its layers became classes on a new design layer named after the file](../images/dwg-dxf-imported.png)
 
@@ -71,10 +71,14 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
 
 - Lines, arcs, circles, ellipses, splines and polylines (including curved segments and
   old-style POLYLINEs).
-- Solids, 3D face edges, points (as loci), and wipeouts (as white masks that hide what's
+- 2D solids, 3D face edges, points (as loci), and wipeouts (as white masks that hide what's
   behind them).
 - Polyface and polygon meshes with height come in as 3D meshes that show in 3D views;
   flat ones as their plan outline.
+- 3D solids, bodies and surfaces (AutoCAD's ACIS objects) come in as 3D meshes, in DWG and
+  DXF. Curves are drawn in flat steps, 10° each on arcs, so the solids aren't editable as the
+  shapes they were made from. A flat region comes in as its outlines. A face that can't be
+  read is left out and counted.
 - A MESH (DXF) comes in as a 3D mesh from its control cage, facing outwards. A smoothed
   one comes in as an editable subdivision at its level, where the cage is closed; an open
   one shows its cage and is counted. One creased along every edge keeps its flat faces;
@@ -218,7 +222,7 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
 - A viewport's per-layer colours, line types and line weights.
 - SHX stroke fonts (shown in VectorCraft's sans-serif face), MTEXT columns, and mixed
   fonts within one MTEXT.
-- ACIS 3D solids, external references (xrefs), and PDF underlays in DWG files.
+- External references (xrefs) and PDF underlays in DWG files.
 
 ## Export a DWG or DXF file
 
@@ -318,7 +322,7 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
 ## Limits
 
 - DWG from R13/R14 and password-protected DWG aren't read.
-- Xrefs, ACIS solids and the PDF underlays of a DWG don't import; images don't export.
+- Xrefs and the PDF underlays of a DWG don't import; images don't export.
 - Only the Dimension tool's aligned dimensions (and imported plain ones) go out as
   AutoCAD dimensions; other kinds, and their standards, go out as lines and text.
 - DXF export writes AutoCAD 2004 only.

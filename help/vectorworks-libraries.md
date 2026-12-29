@@ -28,6 +28,7 @@ Each `.vwx` file in the libraries can hold:
 - **Symbols**, with their Resource Manager folders.
 - **Hatches**, **Line Types** (including line types of geometry), **Gradients**,
   **Tiles** and **Image Fills**.
+- **Text Styles**.
 - **Record Formats**.
 
 Symbols are shown as thumbnails, line types as a sample line and image fills as their

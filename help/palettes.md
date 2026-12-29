@@ -137,6 +137,17 @@ its settings (which points Snap to Object takes, how Snap to Distance divides ed
 angle step Shift constrains to). It floats by default. The View bar's Snapping group has
 the same switches. See [Snapping](snapping.md).
 
+## Script Palette
+
+**Window ▸ Palettes ▸ Script Palette** shows a button for each command in **Tools ▸ Script
+Commands**, with its shortcut if it has one. Click a button to run the command. One that
+needs clicks in the drawing stays highlighted until it has them.
+
+To add a command, tick **On the menu** beside it in the **Scripts** window and save it;
+**Scripts…** at the foot of the palette opens that window. The palette always floats. Drag
+it by its title; its place is kept, and is saved with a workspace. See
+[Scripts](scripts.md#commands-on-the-menu).
+
 ## Arrange the palettes
 
 Every palette has a title bar with a close box on the left, its name, and a ☰ menu on the

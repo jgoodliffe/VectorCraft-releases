@@ -16,15 +16,16 @@ Drawing the wall itself, cutting out panels, and the screen settings are in
 ## Set up the wall
 
 1. Open **Window ▸ Palettes ▸ Resource Manager**, the **Libraries** tab, and choose an item
-   from **LED Tiles**. This sets the **Video Screen** tool to an LED wall with that tile's
-   size, pixel pitch, weight and power. (You can also choose the **Video Screen** tool and
-   pick **LED Wall** as the kind.)
+   from **LED Tiles**. This picks the **LED Wall** tool with that tile's
+   size, pixel pitch, weight and power. (You can also choose the
+   [LED Wall](tools-audio-video.md#led-wall) tool and pick the tile there.)
 2. Click the two ends of the wall's front edge in plan. The audience is on your right as you
    draw, so draw from stage right to stage left for a wall facing downstage.
 3. Select the wall. In **Object Info** check:
    - **Tile Width**, **Tile Height** and **Pixel Pitch (mm)**: the real panel size and
      pitch. The wall's height is always a whole number of tiles.
-   - **Curve (Bow)**: positive bows the wall toward the audience.
+   - **Tiles Across**, **Tiles High** and **Turn per Column**: change these to resize the wall about its middle.
+   - **Curve (Bow)**: the same curve as a distance. Positive bows the wall toward the audience.
    - **Ground Support**: tick **Ballast outriggers** for a floor-standing wall.
    - **Tiles**: across × up, and how many are active.
    - **Resolution**: the wall's total pixels, for example 1538 × 1154 px for a wall of 8 × 6 tiles of 500 mm at 2.6 mm pitch.

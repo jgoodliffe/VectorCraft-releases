@@ -41,7 +41,7 @@ Open…** or the Finder as a new drawing (see [Opening files](opening-files.md))
 
 **Organisation**
 
-- Design layers with their names and scales, in order.
+- Design layers with their names, scales and elevations, in order.
 - Classes by name, including nested class names. An empty drawing takes
   its active class and visibility settings from the opening pane. A drawing
   with objects keeps its active class and existing visibility choices.
@@ -49,6 +49,9 @@ Open…** or the Finder as a new drawing (see [Opening files](opening-files.md))
 - Symbol definitions with their Resource Manager folders, and symbol instances (turned
   and mirrored). Hybrid symbols keep their 3D part for 3D views.
 - Sheet layers with their number, title and page size, and what is drawn on them.
+- Saved views, when you open the file rather than import it into a drawing with objects:
+  where each one looks (plan, 3D or a sheet), its active layer, and the layers and classes
+  it shows.
 - Viewports with their place, size, scale, plan rotation, crop, the design layers they
   show and the classes they hide. Elevations, isometrics, sections and perspectives
   keep their 3D view; viewport annotations come in over the viewport.
@@ -61,7 +64,11 @@ Open…** or the Finder as a new drawing (see [Opening files](opening-files.md))
   (with their curve points, still editable), groups, 2D loci, NURBS curves, and PNG and
   JPEG images.
 - Text, turned, aligned and sized as in the file, with each run's face, size, bold,
-  italic and underline. Fonts map to the faces installed on your Mac.
+  italic and underline. Fonts map to the faces installed on your Mac. Text that wraps in its
+  box comes in with a line break where each line ended.
+- Text styles, with the texts and classes that use them. A text keeps its own settings
+  instead when it doesn't match its style's font, size and colour, and in symbols and
+  viewport annotations.
 - Dimensions, as live dimensions.
 - Custom RGB colours, dashed line types and line types made of geometry.
 - Hatches, gradients, tiles and image fills, on objects and classes, laid as each
@@ -70,6 +77,9 @@ Open…** or the Finder as a new drawing (see [Opening files](opening-files.md))
   in them. Wall styles come in as Wall Style resources with their components, and their
   walls stay linked to them. Doors and windows standing on their own come in as
   VectorCraft doors and windows. See [Walls](walls.md).
+- Floors, slabs and roof faces, as [slabs and roof faces](tools-building-shell.md) you can
+  edit, at their height, thickness and slope. A floor drawn in several pieces comes in as a
+  group of slabs. Their component layers and styles don't come in.
 
 **3D**
 
@@ -77,7 +87,8 @@ Open…** or the Finder as a new drawing (see [Opening files](opening-files.md))
   and intersections, sweeps, NURBS surfaces and generic solids come in as 3D solids where
   they stand. A solid whose shape can't be read comes in as its wireframe rather than
   vanishing.
-- 3D loci come in as 2D loci, flat (their height is lost).
+- 3D loci and 3D lines, at their height.
+- Extrusions with no height come in as flat faces.
 
 **Spotlight**
 
@@ -107,10 +118,12 @@ Open…** or the Finder as a new drawing (see [Opening files](opening-files.md))
 **Data**
 
 - Records attached to objects and symbol definitions come in with their formats (text,
-  integer, number, dimension and Boolean fields). If the drawing already has a format of
-  the same name, that one is used. See [Records](records.md).
+  integer, number, dimension, Boolean and pop-up fields), the choices in their pop-ups,
+  their fields' defaults and number fields' decimals. If the drawing already has a format of the same name, that one
+  is used. See [Records](records.md).
 - Worksheets come in as VectorCraft worksheets: text, numbers, live formulas, column
-  widths, row heights, bold, italic, text sizes, centring and merged cells. Database rows
+  widths, row heights, fonts, bold, italic, text sizes, alignment, turned text, number
+  formats, fills, text colours, borders heavier than the sheet's usual line, and merged cells. Database rows
   stay live when VectorCraft understands their criteria; otherwise they come in as the
   rows of values they last showed. Worksheets placed on layers come in as worksheet
   tables. See [Worksheets](worksheets.md).
@@ -154,20 +167,21 @@ still find them.
 
 ## What doesn't come across (yet)
 
-- Layer elevation and separate visibility settings for additional view panes.
-- Textures, render styles, backgrounds, slab and roof styles, and text styles.
+- Separate visibility settings for additional view panes.
+- The layer and class options of saved views.
+- Textures, render styles, backgrounds, slab and roof styles.
 - Record formats no object uses.
 - Plug-in objects VectorCraft has no equivalent for (they come in as plain geometry).
-- Worksheet borders and number formats; database rows whose criteria use
+- Worksheet database rows whose criteria use
   classifications, or whose cells read plug-in data by keyword, IFC property sets or
   COBie data (these come in as their last values).
 - In label legends: symbols used as containers, and alignment.
-- Truss hinges.
+- Truss hinges, other than 2-way corner blocks whose second arm ends at another angle.
 - Viewport graphic overrides, and render modes other than wireframe and hidden line
   (they come in as Shaded).
 - Wall component materials, textures and functions; a hatched wall component comes in
   filled with its background colour.
-- Heights of 3D loci; zero-height extrusions.
+- Viewports inside graphic legends.
 - Files saved before Vectorworks 2021. Files from 2021 to 2023 open as far as they can be read, and the
   import summary says so: check them against the original.
 
@@ -200,15 +214,27 @@ The dialog's **Format** line shows the version written: "Vectorworks 2027 (VW32)
 - Classes with their exact colours, line types (dashed and geometry), hatches,
   gradients, tiles and image fills.
 - Symbol folders and definitions, and their instances.
-- 2D shapes and curves, images, groups and 3D solids (as meshes).
+- Saved views: plan, turned plan, 3D or a place on a sheet, with the active layer and the
+  layers and classes each shows, hides or grays. A view that didn't save its place gets the
+  place the file opens on. Layer Options and data visualizations aren't included.
+- 2D shapes and curves, 3D loci, images, groups and 3D solids (as meshes).
 - Text with its runs of face, size, bold, italic and underline.
+- Text styles, linked to the classes and texts that use them (not texts in symbols or title
+  blocks, which only look the same). A style that leaves the size to its text stays in
+  VectorCraft, and one with no colour goes out black.
 - Aligned dimensions as Vectorworks dimensions.
-- Record formats and the data attached to objects.
+- Record formats and the data attached to objects, with the choices in pop-up fields, the
+  fields' defaults, and number fields' decimals and thousands separators. Text before or
+  after a number (£, kg) stays in VectorCraft.
 - Lighting devices, lighting pipes, truss, hoists, stage decks, stage steps, stage
   ramps, soft goods, LED screens, video screens, speakers, speaker arrays, RenderWorks
   cameras and focus points, as their Vectorworks plug-in objects.
 - Walls, wall styles and their components, and doors and windows (in walls or standing
   alone).
+- Slabs, roofs, columns, projectors, lasers, tables, site objects and other objects
+  Vectorworks has no match for, as symbols with their plan drawing and their 3D shape.
+  They are in the **VectorCraft Objects** folder. Seating, distributors and cables go
+  out as their plan drawing only.
 - Data tags, linked to their objects, and data tag styles.
 - The opening view: the file opens fitted to the active layer's drawing (or the
   active sheet's page).
@@ -315,7 +341,9 @@ percentage, edit **Slack Percent** in the record or adjust it after import.
 
 - Files from before Vectorworks 2024 aren't read.
 - Exported files need Vectorworks 2027.
-- Worksheets, title blocks and reports go out to Vectorworks as plain graphics.
+- Worksheets and report tables go out as worksheets of what they show: database rows and
+  report criteria aren't written, so they don't update in Vectorworks. Formulas
+  Vectorworks has no match for go out as their results.
 
 ## See also
 

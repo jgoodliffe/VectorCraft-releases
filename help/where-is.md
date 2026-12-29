@@ -73,11 +73,13 @@ and tools. If you know the Vectorworks name, this table gives ours.
 | You may look for | In VectorCraft | Page |
 |---|---|---|
 | Truss, Straight Truss, Truss tool | **Straight Truss** tool (Rigging set); **Production ▸ Rigging ▸ Convert to Truss** | [Truss, rigging and hoists](rigging.md) |
+| Side arm, Boom arm | **Side Arm** tool | [Hanging positions](hanging-positions.md#side-arms-and-pipe-ladders) |
+| Ladder, Pipe ladder, Side light ladder | **Pipe Ladder** tool | [Hanging positions](hanging-positions.md#side-arms-and-pipe-ladders) |
 | Hoist, Chain motor | **Hoist** tool | [Truss, rigging and hoists](rigging.md#hang-a-truss-from-hoists) |
 | Rigging point, Structure point | **Rigging Point** tool | [Truss, rigging and hoists](rigging.md#place-rigging-points) |
 | Load, Point load, Distributed load | **Insert Load** tool; **Add Point Load at Selection…** | [Truss, rigging and hoists](rigging.md#add-loads) |
-| Braceworks, Rigging analysis | **Rigging Report**, **Load Overview**, truss span checks | [Truss, rigging and hoists](rigging.md#rigging-report) |
-| Bridle | **Bridles** and **Manage Bridle Parts…** | [Truss, rigging and hoists](rigging.md#bridles) |
+| Braceworks, Rigging analysis | **Structural Analysis**, **Rigging Report**, **Load Overview**, truss span checks | [Structural analysis](rigging.md#structural-analysis) |
+| Bridle, Reversed bridle | **Bridle** tool (Rigging set), and **Manage Bridle Parts…** | [Truss, rigging and hoists](rigging.md#bridles) |
 | Change trim | **Production ▸ Rigging ▸ Change Trim Height of System…** | [Hanging positions](hanging-positions.md#change-trim-height-of-system) |
 | Truss inventory, Hoist report | **Truss Inventory** and **Hoist Report** (Place Report on Layer) | [Truss, rigging and hoists](rigging.md#truss-inventory-and-hire-prices) |
 | Line set, Counterweight | **Fly-System Lineset** and **Line-Set Schedule** | [Truss, rigging and hoists](rigging.md#linesets-fly-system) |

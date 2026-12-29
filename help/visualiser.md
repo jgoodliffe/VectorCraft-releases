@@ -58,7 +58,7 @@ with what is selected picked out.
 
 ### Try a sample rehearsal
 
-The **File** menu has seven rehearsals that need no console and no extra files. Each opens
+The **File** menu has nine rehearsals that need no console and no extra files. Each opens
 in a new tab with a short recording. Press Space to play and Escape to return to the
 drawing.
 
@@ -68,11 +68,13 @@ drawing.
 | **File ▸ Open 36-Head Rehearsal** | 36 moving washes in three colour groups, a good test of how your Mac copes |
 | **File ▸ Open GDTF Rehearsal** | One imported fixture's lens following a cue |
 | **File ▸ Open Twin-Lens Rehearsal** | One head with two lenses driven by different DMX values |
-| **File ▸ Open Arena Concert Rehearsal** | A band on an arena stage with 63 moving heads, strobes, blinders and moving pictures on an LED wall, through eight looks in 36 seconds |
-| **File ▸ Open Theatre Rehearsal** | A room set in front of a cyc, lit with profiles, fresnels, colour units and a followspot, through seven looks in 40 seconds |
+| **File ▸ Open Arena Concert Rehearsal** | A band on an arena stage with 76 moving heads (spots, beams and washes, some with a glow of their own behind the lenses), pixel bars and Tornados that tilt and chase, warm retro blinders, strobes, pixel tape round the deck and moving pictures on an LED wall, through eight looks in 36 seconds |
+| **File ▸ Open Theatre Rehearsal** | A room set in front of a cyc, lit with profiles, fresnels, colour units, a followspot, moving profiles and washes, warm footlights and tape along the lip, through seven looks in 40 seconds |
 | **File ▸ Open Lighting Effects Rehearsal** | A dark stage and runway with a crowd of 900 in front, under 100 moving heads, a wall of 48 strobes and 25 blinders. It runs twenty-five looks of four seconds each: colour washes, crossing beams, fans, chases, sparkle, a white hit, a blackout with one beam, the whole rig together, and heads that turn over the audience one after another. Nine saved shots show it from the house, wide and close, from inside the crowd, from each end, from the stage, from far away and right in front of two of the strobes. There is no light in the room but the rig's, so it is black between looks. The people are on a layer of their own, **Audience**; hide it for an empty room |
+| **File ▸ Open Club Night Rehearsal** | A club in a marquee: a square of truss with beams, washes, pixel battens and strobes all round, tilting bars and Tornados on the floor, warm hexagon blinders and tape round the DJ booth, through five looks in 32 seconds |
+| **File ▸ Open Retro Studio Rehearsal** | A warm television studio: Portman lamps and PATTs that breathe like tungsten, Astera tubes on stands with their pixels running, LightDrops up a slatted wall and soft washes overhead, through five looks in 32 seconds |
 
-The last three are whole drawings you can look round and change. They open on
+The last five are whole drawings you can look round and change. They open on
 their first shot; the others are under **Saved shots** in the right column, and a slow camera
 move is under **Camera path**.
 

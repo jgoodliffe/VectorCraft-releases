@@ -109,6 +109,9 @@ beneath. **Plan Symbol** shows the symbol with its labels.
 These are set per unit and shape the plan beam, the 3D beam, renders and light levels:
 
 - **Zoom**: where a zoom is set, between the two ends of its fixture type's range.
+- **Runtime**: for a light with a battery, how many hours it has to last. It dims itself to do so, on mains power too, and the
+  list says how much brightness each number of hours leaves. **Full brightness** is what a drawing starts with. Astera's own
+  lights have 5 hours after a reset.
 - **Beam Angle** and **Falloff** (how far past the beam the field reaches, in percent)
   replace the type's figures. Typing a **Field Angle** sets the falloff that reaches it.
 - **Beam Angle 2** makes the beam oval: Beam Angle is then across the light and this is the
@@ -133,7 +136,7 @@ The top rows set how it is drawn and behaves:
 |---|---|
 | Parameters | Choose a saved layout or **All Fields**. **Edit…** opens the [layout editor](#organise-device-fields). |
 | Fixture Type | Generic or one of the drawing's types. Choosing a type sets the device's type name, wattage, weight, footprint and symbol. |
-| DMX Mode | The type's modes, with their channel counts. Changing mode changes the footprint (and the cells, for a type whose mode has several emitters). |
+| DMX Mode | The type's modes, with their channel counts. In a long list, type a mode's number, its channels or a word, and press **Return**. Changing mode changes the footprint (and the cells, for a type whose mode has several emitters). |
 | Edit GDTF Data… | Opens the type's GDTF for editing (see below). Shown only for a device with a fixture type. |
 | Symbol / Outline | A symbol in the drawing to draw with, or **Built-in outline** and the outline to use. |
 | X, Y, Rotation | Where it is and which way it faces. |
@@ -343,6 +346,47 @@ A lighting device is **Hung** by default. Set **Mounting** to **Floor** in Objec
 
 A conventional unit stands on a base plate and post instead of a clamp, a panel or blinder on one plate with a stirrup saddle, a long bar or batten on a wide plate at each end; a moving head stands on its own case; an imported model or linear bar with no base of its own is given generic plates. In plan a dashed outline shows the base for the family (a round plate, a plate at each end, or the rounded case). A focus point is hit exactly, hung or on the floor: the aim is solved through the lens, not the body's middle. A floor device is taken off any hanging position, adds nothing to a hoist or rig load, and is listed as **Floor** in the Position column (a "(Floor)" row in the channel map). In MVR it is written turned over and comes back as a floor unit. Changing Mounting is one undo step. Older drawings open with every device hung.
 
+## Stands
+
+A small unit can carry its own stand. Choose **Stand** in Object Info: **Straight Mic Stand**, **Boom Mic Stand** (with
+**Boom Length** and **Boom Angle**; the pole stands behind the unit), **Light Tripod**, **Tube Tripod** (tubes),
+**Floor Base**, or **BrickBase** (PixelBrick). Only the stands that suit the unit are offered: nothing for a moving head,
+a laser or a heavy unit, and no BrickBase for anything but a PixelBrick. A bulb gets a holder on top of its stand.
+
+A unit on a stand is a floor unit whose **Stand Height** (the same as its **Z**) is its trim: the stand runs from there
+down to the floor, or the deck or platform under it. Moving, turning, copying and undoing the unit take the stand with it.
+The stand is drawn in plan and in 3D, throws shadows, adds its weight to the unit, and is listed under the Accessory
+Summary report. Hanging the unit or fixing it to a wall takes the stand away.
+
+A tube also has **Tube**: **Horizontal** (as it hangs), **Upright** (on end, its light toward its front) or **Leaning**
+(tipped back by **Lean** degrees). An upright or leaning tube keeps its pose: its tilt is not used, and pan and Rotation
+turn it. In plan it is a small circle with a tick toward its front.
+
+With several units selected, **Stand** and **Tube** in Object Info set all of them in one step (those a stand does not
+suit are left as they are).
+
+The sizes and weights of the generic stands are estimates; the Tube Tripod and BrickBase weights are Astera's. A bulb
+stands in a holder, and a tube on a mic or light stand in a tube holder. An AX3 and a PixelBrick on its BrickBracket
+screw straight onto a mic stand by their bracket's thread.
+
+An MVR export carries each stand as a model of its own, so other programs see it; reading the file back in VectorCraft
+gives the light its stand again, without a second copy. A GDTF file describes a fixture type, not one unit, so it holds
+no stand.
+
+### Domes, snoots and barn doors
+
+These are accessories too, offered only for the unit they fit, and they change the light in views, renders and light
+levels:
+
+- **AX Diffuser Dome 15 cm** and **25 cm** (AX5, and AX3 with its adapter disk) and **BrickDome** (PixelBrick) spread
+  the light every way.
+- **AX5 Snoot**, **LunaSnoot** and **SolaSnoot** narrow it.
+- **8-Leaf Barndoor** (PlutoFresnel, LeoFresnel, QuikSpot) gives the unit the four blade fields, which set its big
+  leaves; the beam is cut with soft edges once a leaf is in.
+
+How much a dome or snoot takes and how far a snoot narrows are estimates: the maker states no figures. Their weights
+are estimates too.
+
 ## Wall mounting
 
 Set **Mounting** to **Wall** (Object Info, or Wall in the Lighting Device tool's mode bar) for a unit fixed to a wall. The wall is the plane **behind** the unit: its back faces the wall along its plan rotation, half the body's depth behind the position the plan symbol is drawn at (so a long followspot stands wholly in front of it), and the beam leaves the wall at rest, level toward the unit's front. **Z** is the mounting height above the layer's elevation (a unit changed to Wall from the floor or a position goes to 2.4 m). A pixel tube is held by a pair of tube clips near its ends (a small plate, a short post and a band round the tube). A conventional unit or bar hangs on a wall bracket (a plate with screws, an arm and a gusset; a bracket at each end of a long bar, one saddle under a panel); a moving head or imported model sits base to wall on a plate behind its base, the yoke pointing out, and its head clears the wall through the whole pan and tilt range. **Tilt** without a focus point is measured down from level, **Pan** turns it along the wall; a focus point is hit within a few millimetres. The unit number sits once on the body (on a thin tube or bar, centred on the bar itself) with a tight gap cut in the lines beneath it, as for a hung or floor unit. A fixture imported from an MVR whose file names no body style is drawn as the body its GDTF suggests (a long thin one as a bar or tube, a mover with pan and tilt as a moving head, by beam type for the rest), so a wall bar or panel arrives as a bar or panel. In plan the wall is a heavy line behind the unit, and the unit is drawn as its laid-back body seen from above (the outline of each solid, bracket and plate included, cut to what the print shows at 1:100), not as its hung top view. Its labels keep off the wall line and the bracket: those anchored at the back stand beside the bracket, the others are moved out in front of it, and labels that would meet are stacked toward the front. A wall unit is taken off any hanging position, adds nothing to a hoist or rig load, and is listed as **Wall** in the Position column (a "(Wall)" row in the channel map). In MVR it is written laid back against its wall with the origin on the wall and comes back a wall unit. Older drawings open with every device hung.
@@ -357,6 +401,8 @@ device:
 - click **+** beside **Accessories** in Object Info and pick one (its typical weight is
   shown), or
 - type names into the Accessories field, separated by commas (`Top Hat, Scroller`).
+
+Astera's domes, snoots and barn door are listed only for the units they fit (see [Stands](#stands)).
 
 Known accessories are drawn on the device in plan, add their weight to the rigging
 loads, and are counted (with weight and DMX channels) in the Accessory Summary report.
@@ -389,7 +435,11 @@ emitters gives its devices that many cells automatically, left to right; changin
 mode without them clears the cells.
 
 With **Fill devices with their colour** on in Production Preferences, each cell fills its
-part of the body with its own gel colour.
+part of the body with its own gel colour. A unit drawn from a symbol has the symbol's
+largest closed outline divided and filled; a body drawn solid black stays black. A unit on
+a wall shows its cells on the front of its body. On a pixel wash or a matrix panel from a
+GDTF file, each cell fills the part round its own lenses. Lines between cells that would
+run together at the layer's scale are left out.
 
 ## Replace, convert and tidy
 
@@ -497,8 +547,8 @@ what you need to hire in. **Copy as CSV** copies the list. For other reports see
 
 - Devices have about 50 data fields; Vectorworks keeps more (template and others). Record
   formats can stand in for missing ones. See [Records](records.md).
-- Cells on a second DMX break get no address, and devices drawn from a symbol aren't
-  filled per cell.
+- Cells are drawn side by side along the body, even on a unit whose lenses are in a grid or
+  a ring, unless its type comes from a GDTF file that says where each lens is.
 - The Lighting Device tool has no hanging-hardware option, no pick-radius setting and
   no automatic-numbering toggle of its own (use Production Preferences).
 - The fixture library's types draw from the eight built-in outlines unless they come

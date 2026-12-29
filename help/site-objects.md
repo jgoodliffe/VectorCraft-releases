@@ -25,6 +25,14 @@ Everything else is set in **Object Info**. Path objects list their points, which
 - **Crowd Barrier** (Site set): the Fence object laid as a **Crowd Barrier** or **Stage Barricade**. The mode bar sets the unit length, height and **foot depth**, and which side the feet reach to (**Audience side** or **Stage side**: draw the line with the stage on your left, the audience on your right). The plan shades each unit's foot footprint, and counts straight, corner and gate units. At a bend of more than 5° the feet of the two units meet on a mitre, so the outside of the corner is filled with no gap and the inside has no overlap, and the two units share one stand there in 3D; a gate beside the bend leaves that foot square. Corner units sit at bends over 5°. The Site Equipment report lists the units and warns when seats of a seating layout stand inside the feet.
 - **Fence**: crowd barrier, stage barricade, temporary fence or pedestrian barrier. Panels are counted between gates and corners in equal lengths no longer than the panel length. Object Info lists panels, gates, runs, stands, clamps and ballast blocks.
 
+## Rope and stanchion
+
+The **Rope and Stanchion** tool (Site set) lays a line of posts on round bases for queues, foyers and VIP areas. Choose **Rope**, **Belt** or **Twin Belt** in the mode bar, then click each corner and double-click or press `Enter` at the end. Finish on the first post to close the line into a loop.
+
+A post stands at every corner and end, with the rest spaced evenly and never further apart than **Most Between Posts**. In **Object Info** you can also set the post height, sizes, weight and colours, how far a rope sags, and use **Add Opening** to leave a gap to walk through. An opening can go round a corner.
+
+Object Info counts the posts and the ropes or belts, with the longest one you need. The Site Equipment report lists them too.
+
 ## Site model
 
 The **Site Model** tool (Site set) builds a simple terrain. In **Spot Heights** mode each click is a point at the **Height** in the mode bar; in **Contour** mode the clicks trace a contour line at that height, and the run is filled in every 2 m. Double-click or press `Enter` to finish. With a site model selected, the points are added to it (one undo step); otherwise a new model is made.
@@ -63,7 +71,7 @@ The marquee sum is uplift (wind pressure `½ρv²` times a factor over the plan 
 
 ## Worksheets
 
-A worksheet reads any of them with `PARAM('Count')`, `Length`, `Weight`, `Ballast`, `Type` and `Name`; marquees add `Bays`, `Width`, `Poles`, `Area` and `Style`; cabins `Units` and `Area`; ground protection `Mats`, `Area` and `Mat kg`; fences `Panels`, `Gates`, `Corners`, `Straight`, `Foot depth`, `Stands`, `Clamps` and `Blocks`; cable ramps `Pieces`, `Channels`, `Width` and `Height`.
+A worksheet reads any of them with `PARAM('Count')`, `Length`, `Weight`, `Ballast`, `Type` and `Name`; marquees add `Bays`, `Width`, `Poles`, `Area` and `Style`; cabins `Units` and `Area`; ground protection `Mats`, `Area` and `Mat kg`; fences `Panels`, `Gates`, `Corners`, `Straight`, `Foot depth`, `Stands`, `Clamps` and `Blocks`; cable ramps `Pieces`, `Channels`, `Width` and `Height`; rope and stanchion `Posts`, `Ropes`, `Openings`, `Longest rope`, `Height` and `Style`.
 
 ## Planning aids only
 

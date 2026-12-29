@@ -91,7 +91,30 @@ Tick **Upright** for a truss tower, a drop pipe or a boom. Object Info then show
 Height (Z)**, **Bottom Height** and the centre's X and Y. A truss tower shows its
 cross-section in plan and stands on a base plate in 3D when it reaches the floor; a drop
 pipe or boom hangs from the grid. Devices on an upright position keep their own heights
-along it. Upright positions have no end styles.
+along it.
+
+### Side arms and pipe ladders
+
+The **Side Arm** and **Pipe Ladder** tools are in the Rigging set (see [Rigging tools](tools-rigging.md#side-arm)).
+Lights hang on both as on any other position, and each has its own name in paperwork.
+
+![A boom with side arms and two pipe ladders, with lights](../images/new-side-arms.png)
+
+A **side arm** stays clamped to its boom. Move, turn or mirror the boom and its arms and their lights go
+with it; an arm dragged away goes back. Drag the handle at its free end to change its length and
+direction. In Object Info, **Clamped To** moves it to another boom, **Height (Z)** slides it up or down (as far as the
+boom goes), and **Moment at Clamp** estimates how hard the arm and its lights turn on the clamp.
+
+A **pipe ladder** is an upright position with rungs, and a light on it hangs on one of them. Object Info sets the **Width**, the number of **Rungs**, how
+far the **Lowest Rung** is above the foot and how far the top one is below the top (**Top Rung Down**). Its weight is estimated from
+all its tube.
+
+Arms over one another, and a ladder's rungs, look like one pipe in plan. Place several lights at the same spot and each
+takes a free arm or rung. To move a light to another, type a height near it in the light's Object Info. On a ladder
+you can also drag it in a [schematic view](#schematic-views).
+
+A boom's schematic view shows its side arms and what hangs on them. Dragging a light there slides its arm. MVR keeps both for
+VectorCraft; other programs get their 3D shape. In a `.vwx` file a side arm is a Lighting Pipe, and a ladder is one for each rung and upright.
 
 ## Hang devices
 
@@ -168,10 +191,10 @@ Select a schematic view to change the same options in Object Info, turn it, or c
 
 ## Limits
 
-- End styles are drawn in plan and 3D only, not in IFC or MVR geometry.
+- A side arm's clamp isn't checked against a rating, and the boom's own bending isn't worked out.
 - New positions and focus points aren't prompted for a name; rename them in Object Info.
-- Vectorworks Braceworks structural analysis isn't included; load figures are planning
-  estimates.
+- Load figures are planning estimates, including those of
+  [Structural Analysis](rigging.md#structural-analysis).
 
 ## See also
 

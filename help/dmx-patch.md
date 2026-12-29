@@ -20,6 +20,16 @@ Each device has these fields in Object Info (see [Lighting devices](lighting-dev
 Multi-cell units and accessories can have addresses of their own too; they are checked
 for overlaps with everything else.
 
+### Fixtures with more than one start address
+
+Some fixtures take two or more separate runs of DMX, such as a moving head with its pixels
+patched apart from its pan, tilt and dimmer. If the fixture's GDTF mode has several DMX
+breaks, Object Info shows **DMX 2**, **DMX 3** and so on. Type a universe and address, such as
+`4.101`. Cells on that break follow it unless you have given them an address of their own.
+
+In the DMX Patch window, each one is a row called **DMX 2** and so on, which you can tick,
+patch in a batch or drag on the map. They use the unit's channel.
+
 ## Open the DMX Patch window
 
 Choose **Production ▸ Lighting ▸ DMX Patch…**.
@@ -183,7 +193,8 @@ patched devices can follow a console over sACN or Art-Net: see [Live Preview](sh
 - Reserving slots changes the patching limit in the drawing. Absolute addresses,
   console files and network packets still use 512 slots per universe.
 - The universes table has no network settings (IP address, subnet, priority).
-- Cells on a second DMX break that come from GDTF get no address.
+- **Number Cells** in Object Info counts from the unit's own address, even where the cells are on
+  a second DMX break. Patch that break instead and its cells follow.
 
 ## See also
 

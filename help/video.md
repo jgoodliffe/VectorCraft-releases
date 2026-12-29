@@ -106,6 +106,8 @@ circuit) count in the reports. The projector shows in plan with its throw and in
 An LED wall is built from tiles. Its extra rows:
 
 - **Tile Width**, **Tile Height** and **Pixel Pitch (mm)**.
+- **Tiles Across**, **Tiles High** and **Turn per Column** resize the wall in whole tiles
+  about its middle.
 - **Curve (Bow)**: a positive value bows the wall toward the audience, a negative one
   away. 0 is flat.
 - **Ground Support**: tick **Ballast outriggers** for a floor-standing wall.
@@ -114,7 +116,8 @@ An LED wall is built from tiles. Its extra rows:
   tile's weight and power are known).
 
 The height is always a whole number of tiles; the number across is the width
-rounded to whole tiles.
+rounded to whole tiles. The [LED Wall](tools-audio-video.md#led-wall) tool draws walls
+in exact tiles, and counts a curved wall's tiles round its curve.
 
 ### Your own tile and projector lists
 

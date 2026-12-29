@@ -77,6 +77,31 @@ The Tool bar shows the number and height of the risers and the going that gives 
 
 In plan the stair shows its treads, a cut line across the flight and an arrow up with the number of risers and the rise. L, U and winder stairs show the landing or the winder treads. In 3D the steps stand on the floor, with rails where set. Object Info changes the width, depth, turn, second flight, winders, landing, rail height and the maximum riser, and shows the **Step Rule** line for the stair. A stair exports to IFC as an `IfcStair`. It is the same object as the **Stairs** kind of the [Stage Deck](stage-decks.md) tool.
 
+## Railing
+
+Draws a railing that stands on its own, for balconies, terraces and platforms. Click where it starts, then each corner, and double-click or press `Enter` at the end. Finish on the first post to close it into a loop.
+
+![A railing of each kind, one climbing a stair](../images/new-railing.png)
+
+| Group | Modes |
+|---|---|
+| 1 | Rails · Balusters · Glass · Solid Panels · Open |
+
+Preferences: **Height**, **Post every** (the most between two posts), **Stands at** (the height of what it stands on, such as a balcony) and **Colour**.
+
+A post stands at every corner and end, with the rest spaced evenly. In Object Info:
+
+- **Rise to the End** makes the railing climb evenly from its first post to its last, for a stair or ramp.
+- **Rails Below Top** or **Most Between Bars** sets how closely the infill is spaced.
+- **Toe Board** adds a board along the foot. Set it to 0 for none.
+- **Add Opening** leaves a gap to walk through.
+
+It counts posts, bays, rails, panels and balusters. The Site Equipment report lists railings, and a worksheet can read `PARAM('Posts')`, `Bays`, `Panels`, `Balusters`, `Rail length`, `Openings`, `Height`, `Rise` and `Style`. A railing exports to IFC as an `IfcRailing`.
+
+Sizes and weights are generic. Check the height, the gaps and the strength against your building code and supplier.
+
+Stage decks and stairs have handrails of their own: see [Stage decks](stage-decks.md) and [Stair](#stair).
+
 ## Slab
 
 Draws a floor slab: a flat plate with a thickness and a top elevation.
@@ -114,6 +139,29 @@ Stands a round or square column where you click.
 
 Preferences: **Diameter** (or **Width** and **Depth** for a square one), **Height**. With **To Ceiling** on and the layer on a story that has a floor-to-ceiling height, the column takes it; otherwise the height set here is used. In plan the column is a solid with a centre mark; in 3D a post from its foot up. Object Info changes the shape, size, rotation, height and foot elevation, and warns about a very short or very slender column (a prompt to ask an engineer, not a check). A column exports to IFC as an `IfcColumn`, and reports `WIDTH`, `DEPTH`, `HEIGHT` and `SHAPE` through worksheets.
 
+## Structural Member
+
+Draws one straight beam, joist, rafter or brace between two points, or stands a post where you click.
+
+| Group | Modes |
+|---|---|
+| 1 | Between Two Points · Post |
+| 2 Section | I-Beam · Channel · Angle · Box Tube · Round Tube · Solid · Round Bar |
+
+Preferences: the **Material** (steel, aluminium, timber or concrete), the section's sizes, and **Starts at** and **Ends at** (or a post's **Height**). Choosing a section starts it at a plain generic size.
+
+In Object Info:
+
+- **Heights To** says what the two heights measure: the **Top**, **Centre** or **Underside** of the section. Give the ends different heights for a rafter or brace.
+- **Roll** turns the member about its own length. **Other Hand** swaps the sides of a channel or angle.
+- It shows the length, slope, section area, volume and weight.
+
+Drag an end with the Selection tool to reshape it. In plan a member is its outline with a centre line, and a post is its section, filled.
+
+A worksheet can read `PARAM('Section')`, `Size`, `Material`, `Length`, `Width`, `Depth`, `Slope`, `Weight`, `Weight per metre`, `Start height` and `End height`. A level member exports to IFC as an `IfcBeam`, a sloping one as an `IfcMember` and a post as an `IfcColumn`.
+
+Sections are drawn with square corners, so a rolled section's weight comes out a few per cent under its maker's figure. VectorCraft doesn't check a member's strength: that is for an engineer. Members don't cut or join each other where they meet.
+
 ## Roof
 
 Puts a roof over a building: flat, gable or hip, or a single sloping face. A gable, hip or face can have dormers.
@@ -150,7 +198,7 @@ In plan the roof shows its eaves, the walls below dashed, the ridges, hips, vall
 
 ### Roof faces
 
-A **Roof Face** is one sloping plane with your drawn outline as its boundary, with no overhang. It rises from the edge between the first two corners you click. **Eaves at** is the height of that edge. In Object Info, **Slopes Up From** chooses another edge (each is named by the side of the outline it is on), **Pitch**, **Thickness** and **Eaves Height** change the plane, and **Add Hole** and **Remove Last** make openings, which you [move and reshape](#reshape-a-slab-roof-or-space) by their corners. A boundary that runs beyond the eaves edge, so that part of the face is lower than it, is flagged. In plan the eaves edge is drawn heavier, with an arrow down the slope.
+A **Roof Face** is one sloping plane with your drawn outline as its boundary, with no overhang. It rises from the edge between the first two corners you click. **Eaves at** is the height of that edge. In Object Info, **Slopes Up From** chooses another edge (each is named by the side of the outline it is on). **Its lowest corner** lets the face rise any way you like: set the angle in **Rises Toward**, where 0° is right on the plan and 90° is up. **Pitch**, **Thickness** and **Eaves Height** change the plane, and **Add Hole** and **Remove Last** make openings, which you [move and reshape](#reshape-a-slab-roof-or-space) by their corners. A boundary that runs beyond the eaves edge, so that part of the face is lower than it, is flagged. In plan the eaves edge is drawn heavier, with an arrow down the slope.
 
 ### Dormers
 
@@ -184,7 +232,7 @@ Marks a room as a named area with a number, a use and a ceiling height, and repo
 - **Pick in Walls:** click inside a room of walls on the active layer; the space takes the inside faces of the walls (a column of wall inside the room is left out).
 - **Draw Boundary:** click each corner; double-click, press `Enter` or click the first corner to finish.
 
-Preferences: **Name**, **Use** and **Ceiling** for the next space. Spaces are numbered S01, S02 and so on from the ones already drawn; change the number, name, use and ceiling in Object Info, which also reads the **Area**, **Perimeter** and **Volume** (area times ceiling height).
+Preferences: **Name**, **Use** and **Ceiling** for the next space. Spaces are numbered S01, S02 and so on from the ones already drawn; change the number, name, use, ceiling and floor elevation in Object Info, which also reads the **Area**, **Perimeter** and **Volume** (area times ceiling height).
 
 In plan the space is a light tint with a dashed edge and a label of its name, number and area. The **Space Report** ([Paperwork](paperwork.md)) lists every space by number with its use, ceiling, area, perimeter and volume, totals each use and the whole building, and flags a number used twice or missing. It is not drawn in 3D views, being a volume for reports, but exports to IFC as an `IfcSpace`. For reports, a worksheet that lists objects of type `IfcSpace` can show `AREA`, `PERIMETER`, `VOLUME`, `NUMBER`, `USE`, `CEILING HEIGHT` and the object's name.
 

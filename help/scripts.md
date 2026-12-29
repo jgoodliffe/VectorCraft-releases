@@ -27,6 +27,17 @@ New scripts start with a working example, so you can press **▶ Run** or **Plac
 
 If you rename a plug-in object script, the objects already placed from it follow the new name.
 
+## Commands on the menu
+
+Tick **On the menu** beside a command and click **Save** to list it in **Tools ▸ Script Commands**. **Tools ▸ Quick Search…** finds it there too.
+
+- To give it a shortcut, click the box after **Key** and press the keys, then click **Save**. Use a key with `⌘` (`Ctrl` on Windows) or a function key. **Clear** takes the key away.
+- A key VectorCraft or another script already uses is refused, and the window says what has it. If you later give that key to one of VectorCraft's own commands, the script loses it.
+- For a command you want in every drawing, save it to the library and tick **Menu** beside it in the **Library** list. It runs without being added to the drawing. If the drawing has a command of the same name on its menu, that one is listed instead.
+- To run it from a button, open the [Script Palette](palettes.md#script-palette).
+- To put it in a menu of your own, use the **Menus** tab of the [Workspace Editor](workspaces.md#menus).
+- When the **Scripts** window is closed, the last line a command prints shows in the status bar.
+
 ## The language
 
 Scripts look like Python. Indentation marks blocks, and `#` starts a comment.
@@ -145,6 +156,7 @@ The library is a folder of scripts that every drawing can use. It lives in Vecto
 
 - To keep a script there, select it and click **Save to Library**. A script of the same name is replaced.
 - The **Library** list shows what is in it. Click **Add** to copy a script into this drawing, or **Update** to replace the drawing's copy with the library's. Plug-in objects already placed redraw with the new version.
+- Tick **Menu** to list a command in **Tools ▸ Script Commands** in every drawing (see [Commands on the menu](#commands-on-the-menu)).
 
 ## In the Resource Manager
 

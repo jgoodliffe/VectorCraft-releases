@@ -27,7 +27,9 @@ What VectorCraft reads from a GDTF file:
   (PNG, JPEG or SVG), which the type's devices project in Lit (Live Preview);
 - emitters and filters, used to colour what a mode's channels mix;
 - the 3D model, used in 3D views, and its overall height;
-- the SVG Top view, used as the plan symbol (otherwise an outline sized from the model).
+- the SVG Top views of its base, yoke and head, put together as the plan symbol (otherwise
+  an outline sized from the model). Symbols already in a drawing stay as they are
+  until you [redraw them](#redraw-symbols-from-gdtf-files).
 
 A beam with a flux and beam angle also gives the type a candela table for
 [photometrics](photometrics.md): a model of the lamp, not a measurement.
@@ -55,6 +57,20 @@ your own free account there.
    version, the file size and its modes with their footprints.
 
 **Refresh List** fetches the list again; **Sign Out** ends the session.
+
+## Redraw symbols from GDTF files
+
+VectorCraft 0.9.45 and earlier drew some GDTF fixtures' plan symbols with parts missing, at
+the wrong size or with outlines that took no fill. To put those right in a drawing, choose
+**Production ▸ GDTF ▸ Redraw Symbols from GDTF Files**. It uses the files kept in the
+drawing, so you don't need the originals or GDTF Share, and it is one undo step.
+
+It also reads where each lens is, so cells in a grid or a ring fill the right parts of the
+body. A symbol that isn't as its file drew it, because you edited it or an earlier version
+updated its type, is kept. The status bar says how many were redrawn and kept.
+
+When a fixture type is replaced by a newer revision of its GDTF file, its symbol is drawn
+again from the new file. A symbol you edited is kept, and so is one that other types use.
 
 ## Import an MVR file
 
@@ -106,6 +122,22 @@ status bar says how many were found.
 
 If you import the same MVR again, the types and modes you corrected stay.
 
+### GDTF files that don't fit
+
+Some programs put in a GDTF file that is of little use. WYSIWYG and grandMA3 may leave its channels without names, and Vectorworks
+gives its own symbols the same four channel names whatever the fixture is. Before such an MVR comes in, **Check the Fixtures in
+This MVR** lists each type where:
+
+- the file doesn't say what the channels do,
+- it has no mode of the name in the MVR,
+- it calls itself another fixture,
+- it has more channels than there are before the next fixture's address, or
+- it can't be read or has no channels, and the library has the fixture.
+
+For each, choose the library's fixture or the file in the MVR, and the mode. What fits best is chosen already: the library's
+fixture if it is the same model with a mode of the same name or number of channels, and otherwise the file. Click **OK** to
+import, or **Cancel** to leave the drawing as it was. You can change a type later in Object Info.
+
 ## Lasers, LED walls and aiming in MVR
 
 - **Lasers** go out as fixtures with a generated GDTF and come back as lasers ([Lasers](lasers.md)).
@@ -145,6 +177,9 @@ You can patch individual cells and leave the unit unpatched. VectorCraft uses
 for those patches. Break 0 is the unit. Breaks 1, 2 and so on correspond to individual
 cells in order. Patching cells 1 and 3 leaves cell 2 free. The absolute addresses use
 512 slots per universe even if you restrict the usable slots in DMX Patch.
+
+If the fixture's mode has several DMX breaks, the addresses are those breaks instead: break 0
+is the unit's address and break 1 is **DMX 2** in Object Info. Its cells aren't numbered.
 
 After a console repatches a cell or clears a break, review the address changes in
 **Merge View**. On a return to the original drawing, VectorCraft can retain the local
@@ -264,8 +299,6 @@ needs a different listening port. Discovery and advertising stay off.
   limited to 256 MiB. Confirm compatibility with your receiving application
   on a disposable drawing first. You can also exchange files with
   **File ▸ Import ▸ MVR…**.
-- There is no stand-alone Update GDTF Files command; the update runs only as part of an
-  MVR export.
 - Scene objects VectorCraft doesn't model are skipped on import (the status bar counts
   them).
 

@@ -38,6 +38,11 @@ Select some characters in the text you are typing and the text bar, or the **Tex
 menu, styles just those characters. They show styled in the editor as you work. The
 styling stays on its characters as you type around them, and through Find and Replace.
 
+With no characters selected, a font, size, style or colour applies to what you **type
+next**, and the text bar shows the style at the caret. Moving the caret first drops the
+choice. To style the whole text, press ⌘A, or finish typing (the text stays selected) and
+then choose the style.
+
 With no text selected and nothing being typed, the text bar and the Text menu set the
 style for the **next** text you draw.
 
@@ -48,9 +53,9 @@ alignment controls, so you can style the selection without opening a menu.
 
 ## The Text menu
 
-Every command acts on the selected text objects (or on the characters selected while
-typing). With no text selected, Font, Size, Font Style and Alignment set the defaults for
-the next text.
+Every command acts on the selected text objects. While you are typing, Font, Size and Font
+Style act on the characters selected, or on what you type next. With no text selected,
+Font, Size, Font Style and Alignment set the defaults for the next text.
 
 | Command | What it does |
 | --- | --- |

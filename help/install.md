@@ -54,6 +54,12 @@ with the file types it opens, imports and exports. Its buttons:
 - **Copy Version**: copies a one-line version and system description. Paste it into a
   bug report.
 
+## What's new
+
+The first time you open a new version, **What's New** shows its main new features, with a picture of each and how to use it. **Next** and **Back** turn the pages, and **Read More…** opens the feature's page in this manual.
+
+Open it again at any time with **Help ▸ What's New**. To stop it coming up by itself, untick **Show after updates** in the window, or **Show what's new after an update** in **VectorCraft ▸ Settings…**, **General** pane.
+
 ## Updates
 
 VectorCraft uses Sparkle, the standard Mac updater, to find and install new versions.
