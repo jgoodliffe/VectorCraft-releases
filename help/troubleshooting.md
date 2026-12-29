@@ -25,8 +25,8 @@ VectorCraft and click **Open Anyway**. Full steps: [Install and update](install.
 ## Check for Updates finds nothing, or the update fails
 
 - **VectorCraft ▸ Check for Updates…** works only in the installed Mac app. How often it
-  checks by itself is set in **VectorCraft Preferences ▸ Session** (see
-  [Preferences](preferences.md#session)).
+  checks by itself is set in **VectorCraft Preferences ▸ General** (see
+  [Preferences](preferences.md#undo-and-updates)).
 - Copies of 0.5.0 and earlier can't install later versions by themselves, because the
   update signing key changed. Download the
   [latest release](https://github.com/jgoodliffe/VectorCraft-releases/releases/latest)
@@ -127,7 +127,7 @@ Preferences, workspaces and custom shortcuts are kept in one file, `Preferences.
 - Mac: `~/Library/Application Support/VectorCraft/`
 - Windows: `%APPDATA%\VectorCraft\`
 
-**VectorCraft Preferences ▸ User Folders** shows the folder, with **Show in Finder**.
+**VectorCraft Preferences ▸ Files** shows the folder, with **Show in Finder**.
 Settings kept in a drawing (Document Settings) are saved in the drawing itself.
 
 ## Start again from default settings
@@ -142,7 +142,7 @@ To reset just one pane of the preferences, click **Reset** in that pane.
 
 - Look for a "VC Backup" folder next to the drawing. Autosave keeps dated copies there
   ("Plot Backup 2026-12-06 143005.vcd") unless it is set to overwrite the file or to use
-  another folder (**VectorCraft Preferences ▸ Autosave and Backup**).
+  another folder (**VectorCraft Preferences ▸ Files**).
 - Backups of drawings that were never saved are in the `Backups` folder inside the
   settings folder above.
 - Autosave is on by default, every 15 minutes, keeping three backups.

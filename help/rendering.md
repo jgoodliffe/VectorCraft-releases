@@ -73,8 +73,9 @@ for light levels use the [photometric tools](photometrics.md).
 ### Sketch
 
 Hidden Line drawn as if by hand: each edge redrawn as loose pen strokes that run a little
-past its ends. The strokes are the same every time the view is drawn, and the same in
-PDF and image exports.
+past its ends. Each edge keeps its own strokes as you turn the view, and they are the same in
+PDF and image exports. For edges that stop exactly at the corners, choose **Hidden Line**, or set
+**Overshoot** to 0 in the style's settings.
 
 When Sketch is the mode, a style pop-up appears beside it on the View bar:
 

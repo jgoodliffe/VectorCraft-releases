@@ -33,7 +33,7 @@ When several snaps are in reach, points on objects (including perpendicular, tan
 division and distance points) win, the nearest first. Intersections come next, then the
 smart-point guides, and the grid last.
 
-The snap box is set in **VectorCraft ▸ Preferences ▸ Interactive** (Snap box size, 4 to
+The snap box is set in **VectorCraft ▸ Preferences ▸ Editing** (Snap box size, 4 to
 40 pixels; it works best a little larger than the selection box).
 
 ## The View bar's Snapping group

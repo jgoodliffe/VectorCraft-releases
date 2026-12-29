@@ -85,8 +85,23 @@ every object of that kind at once.
 2. Choose **Modify ▸ Link Text to Record…**.
 3. Pick the record and the field, then click **OK**.
 
-The text then follows the field's value. If the text or the object is deleted, the link
-goes too.
+The text then follows the field's value, so you can't type over it. Object Info shows
+what it is **Linked To**; **Unlink** keeps the words and stops following the field. If
+the text or the object is deleted, the link goes too.
+
+### See which text is linked
+
+**View ▸ Show ▸ Show Linked Text** colours every text that is filled in from data:
+
+| Colour | The words come from |
+|---|---|
+| Blue | A record field |
+| Green | A data tag's object |
+| Purple | The drawing's or sheet's details, in a title block |
+| Red | Nothing: the record, field or object isn't there |
+
+The colours are on screen only, in Top/Plan and on sheets. They never print or export.
+Text inside a viewport isn't coloured.
 
 ## Export and import record values
 

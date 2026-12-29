@@ -47,7 +47,7 @@ Other tools have no key by default; give them one in the Workspace Editor (below
 | `Enter` or double-click | Finish a polyline, wall or cable |
 | `Esc` | Cancel |
 | `U` `I` `O` `P` `[` `]` | Step through the 1st to 6th mode group on the Tool bar |
-| `E` (hold) | The Smart Options ring: the tools used last round the cursor; let go over one to pick it. The key is set in [Preferences](preferences.md#smart-options-display) |
+| `E` (hold) | The Smart Options ring: the tools used last round the cursor; let go over one to pick it. The key is set in [Preferences](preferences.md#smart-options) |
 
 ## View
 
@@ -66,13 +66,13 @@ Other tools have no key by default; give them one in the Workspace Editor (below
 | `⌥⌘4` | Layer Options ▸ Gray Others |
 | `⌥⌘6` | Layer Options ▸ Show Others |
 | `⌥⌘9` | Layer Options ▸ Show/Snap/Modify Others |
-| Arrow keys | Pan (how far is set in Preferences ▸ Interactive) |
+| Arrow keys | Pan (how far is set in Preferences ▸ Editing) |
 | `⌘↑` / `⌘↓` | Active layer up / down |
 | `⌘←` / `⌘→` | Previous / next class |
 
 Pan by holding `Space` and dragging, middle-dragging, or scrolling with two fingers. Zoom
-with a pinch or ⌘-scroll; a mouse wheel zooms when **Enable mouse wheel zooms** is on in
-Preferences ▸ Edit.
+with a pinch or ⌘-scroll; a mouse wheel zooms when **Mouse wheel zooms** is on in
+Preferences ▸ Editing.
 
 ### Numeric keypad: standard views
 
@@ -124,7 +124,7 @@ standard view's keypad key.
 | `⌥⇧⌘A` / `⌥⇧⌘C` / `⌥⇧⌘I` | Add / Clip / Intersect Surface |
 | `⌥⇧⌘P` | Compose |
 | `⌘J` | Join |
-| `⇧` + arrow | Nudge the selection (one pixel by default; set in Preferences ▸ Interactive) |
+| `⇧` + arrow | Nudge the selection (one pixel by default; set in Preferences ▸ Editing) |
 | `⇧⌘` + arrow | Move the selection one grid step |
 | `⌘E` | Extrude… |
 | `⌥⌘W` | Sweep |
@@ -162,7 +162,7 @@ Workspace Editor.
 | **File ▸ Import ▸ Console Patch (ASCII / Eos / grandMA)…** | [Consoles](consoles.md) |
 | **File ▸ Import ▸ Scenery DMX (CSV)…** | [Live Preview](showcase.md) |
 | **File ▸ Export ▸ Scenery DMX (CSV)…** | [Live Preview](showcase.md) |
-| **File ▸ Open Wash Rehearsal**, **Open 36-Head Rehearsal**, **Open GDTF Rehearsal**, **Open Twin-Lens Rehearsal**, **Open DMX Scenery** | Sample rehearsals ([Visualiser](visualiser.md#try-a-sample-rehearsal)) |
+| **File ▸ Demo Projects** | The sample plot and shows to look round ([Visualiser](visualiser.md#open-a-demo-project)) |
 
 ## Text
 

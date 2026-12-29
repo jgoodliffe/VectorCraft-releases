@@ -9,14 +9,14 @@ Origin, Purge, Check File Health and Compress Images.
 
 ## VectorCraft Preferences
 
-![VectorCraft Preferences on the General pane](../images/preferences-general.png)
+![VectorCraft Preferences on the General page](../images/preferences-general.png)
 
 Open them with **VectorCraft ▸ Settings…** (`⌘,`) or **Tools ▸ Options ▸ VectorCraft
 Preferences…**.
 
-Pick a pane on the left. Changes show at once; **OK** keeps them, **Cancel** puts back
-what you had when the window opened, and **Reset** returns the pane you are looking at to
-VectorCraft's own settings. A line along the foot says what the pane is for.
+Pick a page on the left. Changes show at once; **OK** keeps them, **Cancel** puts back
+what you had when the window opened, and **Reset** returns the page you are looking at to
+VectorCraft's own settings. Point at a setting to see more about it.
 
 ### General
 
@@ -32,53 +32,39 @@ VectorCraft's own settings. A line along the foot says what the pane is for.
 | **Show the view cube in 3D views** | |
 | **Control Sizes** | Small, Medium or Large controls and text throughout the window |
 
-### Edit
-
-| Setting | Does |
-|---|---|
-| **Offset duplications** | **Edit ▸ Duplicate** places the copy a grid step to the right and down, rather than on top |
-| **Enable mouse wheel zooms** | A mouse wheel zooms about the cursor; trackpad scrolling still pans |
-
-### Display
-
-| Setting | Does |
-|---|---|
-| **Show internal origin marker** | Marks the drawing's origin in Top/Plan. It isn't printed |
-| **Curve resolution** | Low, Medium, High or Very High: how smoothly circles, arcs and ovals are drawn on screen. Higher is smoother and slower. Exports keep their own |
-
-### Session
+#### Undo and updates
 
 | Setting | Does |
 |---|---|
 | **Maximum number of undos** | 1 to 100 |
 | **Check for updates** | Never, Daily, Weekly or Monthly. Only in the installed Mac app |
 
-### 3D
+### Display
+
+| Setting | Does |
+|---|---|
+| **Show the origin in plan** | Marks the drawing's origin in Top/Plan. It isn't printed |
+| **Curve resolution** | Low, Medium, High or Very High: how smoothly circles, arcs and ovals are drawn on screen. Higher is smoother and slower. Exports keep their own |
+| **Show linked text** | Colours text filled in from records, data tags and title blocks. See [Records](records.md) |
+
+#### 3D views
 
 **Remember render mode and projection for 3D views**: the next session starts 3D views the
 way the last one left them.
 
-### Autosave and Backup
+### Editing
 
 | Setting | Does |
 |---|---|
-| **Autosave every** … **minutes** / **operations** | On by default, every 15 minutes |
-| **Confirm before save** | Ask ("Save … now?") each time |
-| **Overwrite original file** | Save over the drawing itself |
-| **Autosave a backup copy to** | Keep dated copies instead (the default): in a "VC Backup" folder beside the file, or a **Folder** you choose |
-| **Number of backups to save** | 1 to 99 (3 by default); older ones are deleted |
+| **Offset duplications** | **Edit ▸ Duplicate** places the copy a grid step to the right and down, rather than on top |
+| **Mouse wheel zooms** | A mouse wheel zooms about the cursor; trackpad scrolling still pans |
 
-Backups are named like "Plot Backup 2026-12-06 143005.vcd". Untitled drawings are backed
-up to a separate subfolder per tab under `Backups` in VectorCraft's settings
-folder. A custom folder keeps [separate histories](opening-files.md#recover-a-drawing)
-for same-named drawings at different paths.
-
-### Interactive
+#### Mouse and selection
 
 | Setting | Does |
 |---|---|
 | **Use full screen cursor** | Crosshair lines across the whole drawing (not in 3D views) |
-| **Highlight objects under the Selection tool before they are picked** | |
+| **Highlight what a click would pick** | |
 | **Selection box size** | How near, in screen pixels, a click picks an object (2–20 px) |
 | **Snap box size** | How near the cursor snaps (4–40 px). Works best a little larger than the selection box |
 | **Two-finger trackpad rotation turns the plan** | See [Plan rotation](plan-rotation.md) |
@@ -88,7 +74,32 @@ for same-named drawings at different paths.
 `⇧⌘` + arrows nudge a grid step; `⌘↑` `⌘↓` change the active layer and `⌘←` `⌘→` the
 active class.
 
-### User Folders
+### Files
+
+| Setting | Does |
+|---|---|
+| **Autosave every** … **minutes** / **operations** | On by default, every 15 minutes |
+| **Confirm before save** | Ask ("Save … now?") each time |
+| **Overwrite original file** | Save over the drawing itself |
+| **Save a backup copy to** | Keep dated copies instead (the default): in a "VC Backup" folder beside the file, or a **Folder** you choose |
+| **Number of backups to save** | 1 to 99 (3 by default); older ones are deleted |
+
+Backups are named like "Plot Backup 2026-12-06 143005.vcd". Untitled drawings are backed
+up to a separate subfolder per tab under `Backups` in VectorCraft's settings
+folder. A custom folder keeps [separate histories](opening-files.md#recover-a-drawing)
+for same-named drawings at different paths.
+
+#### New worksheets
+
+**Rows** and **Columns** a new worksheet starts with (6 and 4 by default). See
+[Worksheets](worksheets.md).
+
+#### Project Sharing
+
+**Your name in projects**: shown beside the layers you check out of a shared project.
+Empty means the computer's login name. See [Project Sharing](project-sharing.md).
+
+#### Settings folder
 
 Shows the folder VectorCraft keeps your settings, workspaces and shortcuts in, with
 **Show in Finder**:
@@ -98,17 +109,6 @@ Shows the folder VectorCraft keeps your settings, workspaces and shortcuts in, w
 
 Preferences are saved there as `Preferences.json`. Backups of untitled drawings go in its
 `Backups` folder.
-
-### Smart Options Display
-
-The Smart Options ring opens round the cursor while you hold its key over the drawing,
-holding the tools you used last; let go over one to pick it.
-
-| Setting | Does |
-|---|---|
-| **Show the Smart Options ring while its key is held** | On by default |
-| **Key** | A letter; `E` by default |
-| **Size** | Small, Medium or Large |
 
 ### Quick Search
 
@@ -121,15 +121,16 @@ What **Tools ▸ Quick Search…** looks through:
 | **List commands that can't run now (greyed)** | Off by default |
 | **Matches listed** | 3 to 40 (12 by default) |
 
-### Worksheet
+#### Smart Options
 
-**Rows** and **Columns** a new worksheet starts with (6 and 4 by default). See
-[Worksheets](worksheets.md).
+The Smart Options ring opens round the cursor while you hold its key over the drawing,
+holding the tools you used last; let go over one to pick it.
 
-### Project Sharing
-
-**Your name in projects**: shown beside the layers you check out of a shared project.
-Empty means the computer's login name. See [Project Sharing](project-sharing.md).
+| Setting | Does |
+|---|---|
+| **Show the Smart Options ring while its key is held** | On by default |
+| **Key** | A letter; `E` by default |
+| **Size** | Small, Medium or Large |
 
 ### Remote Control
 

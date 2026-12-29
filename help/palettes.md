@@ -39,7 +39,8 @@ The tools are described set by set in [Basic tools](tools-basic.md),
 [Dims/Notes](tools-dims-notes.md), [3D Modeling](tools-3d-modeling.md),
 [Visualization](tools-visualization.md), [Building Shell](tools-building-shell.md),
 [Lighting](tools-lighting.md), [Rigging](tools-rigging.md), [Event](tools-event.md),
-[Audio/Video](tools-audio-video.md), [Cable/Power Planning](tools-cable-power.md) and
+[Audio/Video](tools-audio-video.md), [Cable/Power Planning](tools-cable-power.md),
+[Signal Flow](tools-signal-flow.md) and
 [Furn/Fixtures](tools-furn-fixtures.md).
 
 ## Object Info

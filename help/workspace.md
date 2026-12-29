@@ -214,7 +214,7 @@ Layers, classes and resources in the palettes have right-click menus of their ow
 
 ![Quick Search](../images/workspace-quick-search.png)
 
-The **Quick Search** preferences pane chooses whether it searches commands, tools or
+The **Quick Search** preferences page chooses whether it searches commands, tools or
 both, whether it lists commands that can't run now (greyed), and how many matches it
 lists.
 
@@ -224,7 +224,7 @@ Hold `E` with the pointer over the drawing and a ring of the tools you used last
 round the pointer. Move onto a tool and let go of `E` to pick it. The ring holds up to
 eight tools, filled out with the first Basic tools.
 
-The **Smart Options Display** preferences pane turns the ring off, changes its key (any
+**Settings… ▸ Quick Search ▸ Smart Options** turns the ring off, changes its key (any
 letter) and sets its size (Small, Medium or Large).
 
 ## Workspaces
@@ -247,9 +247,8 @@ pane sets the size of controls and text (**Control Sizes**).
 
 ![The window in the dark appearance](../images/workspace-dark.png)
 
-The preferences panes are General, Edit, Display, Session, 3D, Autosave and Backup,
-Interactive, User Folders, Smart Options Display, Quick Search, Worksheet and Project
-Sharing. See [Preferences](preferences.md).
+The preferences pages are General, Display, Editing, Files, Quick Search and Remote
+Control. See [Preferences](preferences.md).
 
 ## Limits
 

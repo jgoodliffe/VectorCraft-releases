@@ -2,7 +2,7 @@
 
 [← Guide](README.md)
 
-The **Dims/Notes** tool set holds the tools that annotate a drawing: angular dimensions, data tags, keynotes, revision clouds, grid and section lines, elevation markers, north arrows, scale bars and drawing labels. Open it from the set switcher at the bottom of the **Tool Sets** palette. The Dimension and Callout tools are in the Basic palette (see [Basic tools](tools-basic.md)).
+The **Dims/Notes** tool set holds the tools that annotate a drawing: angular dimensions, data tags, keynotes, general notes, graphic legends, revision clouds, grid and section lines, elevation markers, north arrows, scale bars and drawing labels. Open it from the set switcher at the bottom of the **Tool Sets** palette. The Dimension and Callout tools are in the Basic palette (see [Basic tools](tools-basic.md)).
 
 ## How the Tool bar works for these tools
 
@@ -65,6 +65,26 @@ A list of the keynotes in use, which follows them as they change. Click where it
 | 1 | Every layer (on/off): list keynotes from the whole drawing, not just this layer |
 
 No preferences dialog.
+
+## General Notes
+
+A titled list of standing notes, such as "All dimensions are in millimetres". Click where its top-left corner goes, then write the notes in Object Info. On the Tool bar: **Title**, **In Use ▾** (once the drawing has some, to place the same notes again) and **Width** in mm on paper.
+
+| Group | Modes |
+|---|---|
+| 1 Numbering | Numbered · Lettered · Bullets · None |
+
+No preferences dialog. See [Dimensions and notes](dimensions-notes.md#general-notes).
+
+## Graphic Legend
+
+A legend with a picture, a name and a count for each kind of thing in the drawing. Click where its top-left corner goes. On the Tool bar: **Title**, **Columns** and **Picture**, the printed size of each picture in mm.
+
+| Group | Mode |
+|---|---|
+| 1 | Counts (on/off): how many of each the drawing holds |
+
+No preferences dialog. See [Dimensions and notes](dimensions-notes.md#graphic-legend).
 
 ## Revision Cloud
 

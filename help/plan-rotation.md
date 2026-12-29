@@ -23,7 +23,7 @@ Use any of these:
 - The **Plan Rotation** group on the View bar has a **Rotate Plan…** button (highlighted
   while the plan is rotated) and an angle field: drag in it or type an angle.
 - With a trackpad, turn two fingers on it, if you have turned on **Two-finger trackpad
-  rotation turns the plan** in **VectorCraft ▸ Preferences ▸ Interactive** (off to start
+  rotation turns the plan** in **VectorCraft ▸ Preferences ▸ Editing** (off to start
   with).
 
 The view turns about the centre of the window, so what you were looking at stays in

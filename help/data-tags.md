@@ -35,8 +35,8 @@ The mode bar holds the settings for new tags:
 | --- | --- |
 | **Style** | None, or one of the document's tag styles. With a style chosen, the other settings come from the style and are hidden. |
 | **Shows** | A preset pop-up and the template text. In the mode bar the lines of the template are typed on one line, separated by `\|`. |
-| Shape | None, Box, Rounded Box or Circle. |
-| **Text** | The printed text height in mm (0.5 to 20; 2.5 by default). |
+| Shape | None, Box, Rounded Box, Circle or [QR Code](#qr-code-labels). |
+| **Text** | The printed text height in mm (0.5 to 20; 2.5 by default). For a QR code this is **Code**, its printed width (20 by default). |
 | **Leader** | Draws a line from the tag to the object. |
 | Leader end | None, Arrow or Dot (shown when Leader is on). |
 | **Shoulder** | The leader comes in level to the side of the tag (shown when Leader is on). |
@@ -55,6 +55,21 @@ The presets are:
 | Cable Route Length | `#Route Length#` |
 
 (`/` marks a new line.) If the template matches none of them the pop-up reads Custom.
+
+## QR code labels
+
+![A QR code label on a light](../images/new-qr.png)
+
+Choose **QR Code** as the tag's **Shape** to draw what the tag says as a QR code that a phone can read. The code
+holds the object's own data and changes when the data does. For a label with an asset number, use a
+[record field](records.md) such as `#Hire.Asset No#` as the template. For a web page, type its address with the field in it:
+`https://example.com/kit/#Hire.Asset No#`.
+
+- The code is always black on white, with the clear margin a reader needs. Keep other objects off it.
+- Object Info warns when the squares would print too small for a phone. Make the code larger or its text shorter.
+- A code holds up to 666 characters, fewer with accents. Longer text shows "Too long for a QR code".
+- To print words beside a code, add a second tag to the same object.
+- In Vectorworks files a code is a group of drawn squares, so it no longer follows its object there.
 
 ## Write a template
 

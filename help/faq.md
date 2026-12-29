@@ -93,7 +93,9 @@ its own equipment library: see [The Resource Manager](resource-manager.md).
 Not yet. VectorCraft works out joined trusses, towers and hoists as one structure and
 checks truss against its maker's load table, for planning only; see
 [Structural analysis](rigging.md#structural-analysis). It isn't certified, and most of the
-library's trusses have no load table yet. It has no signal-flow design.
+library's trusses have no load table yet. Signal flow diagrams have devices, the
+circuits between them, racks and a cable list with lengths from the plan. See
+[Signal Flow tools](tools-signal-flow.md).
 
 ### Are the photometric, load and power figures certified?
 
@@ -130,14 +132,14 @@ drive, with each person checking out the layers they change. No server is needed
 
 In `~/Library/Application Support/VectorCraft/` on the Mac (`%APPDATA%\VectorCraft` on
 Windows): preferences, workspaces and shortcuts in `Preferences.json`, and backups of
-untitled drawings in `Backups`. **VectorCraft Preferences ▸ User Folders** shows the folder.
+untitled drawings in `Backups`. **VectorCraft Preferences ▸ Files** shows the folder.
 Document Settings (units, grid, dimension standards and so on) are saved in each drawing.
 See [Preferences](preferences.md).
 
 ### Where are my backups?
 
 In a "VC Backup" folder next to each drawing, as dated copies, unless you chose another
-folder in **VectorCraft Preferences ▸ Autosave and Backup**. See
+folder in **VectorCraft Preferences ▸ Files**. See
 [Troubleshooting](troubleshooting.md#i-lost-work).
 
 ### How do I report a bug or ask for a feature?

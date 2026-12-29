@@ -94,7 +94,7 @@ and tools. If you know the Vectorworks name, this table gives ours.
 | Circuit assignment | **Production ▸ Cable/Power Planning ▸ Assign Selected Devices to Distributor Circuits** | [Cables and power](cables-power.md#put-devices-on-circuits) |
 | Power and load report | **Power Report…** | [Cables and power](cables-power.md#read-the-power-report) |
 | Cable, Multicore, Cable inventory | **Cable** tool; **Cable Report…** | [Cables and power](cables-power.md#draw-a-cable) |
-| Signal flow, Schematic | **Power & Data Schematic**; **Video Signal Flow** | [Cables and power](cables-power.md#place-a-power--data-schematic) |
+| Signal flow, Schematic | The **Signal Flow** tools: devices, circuits and racks; **Power & Data Schematic** | [Signal Flow](tools-signal-flow.md), [Cables and power](cables-power.md#place-a-power--data-schematic) |
 
 ## Video, audio and effects
 

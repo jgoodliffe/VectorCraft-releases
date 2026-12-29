@@ -20,7 +20,7 @@ can't be changed or deleted, so save your own under a new name.
 
 Workspaces are kept with your preferences (`Preferences.json` in VectorCraft's settings
 folder: `~/Library/Application Support/VectorCraft` on the Mac), so each person on a
-computer has their own. See [Preferences](preferences.md#user-folders).
+computer has their own. See [Preferences](preferences.md#settings-folder).
 
 ## Save, switch and delete workspaces
 

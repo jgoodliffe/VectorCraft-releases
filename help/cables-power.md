@@ -183,12 +183,28 @@ In a worksheet database row, `=LENGTH` gives **Plan Length** and `=ROUTELENGTH` 
 
 Select a cable and click **Route Around Obstacles** in Object Info. It re-routes the cable from its first point to its last the shortest way round walls, stage decks, solids, seating and tables on the visible design layers, keeping 300 mm clear. What it plugs into doesn't count as an obstacle. If an end is boxed in, Object Info says "No way round: an end is boxed in".
 
+To do several at once, select them and choose **Production ▸ Cable/Power Planning ▸ Reroute Selected Cables**. It is one undo step, and the status bar says how many moved. It leaves alone any cable that follows a cable path, slopes or is locked.
+
+Both use the cable areas you set up for routing. In an area's Object Info, set **Routing** to:
+
+- **Preferred**: cables run in the area as long as the way through it isn't more than about twice as far.
+- **Keep Out**: cables go round the area. One that starts or ends inside it ignores it.
+- **No Effect**: routes take no notice of it.
+
+A preferred area is drawn in green and a keep-out area in red. An area that applies to its own layer only is used for cables on that layer.
+
+### Hop cables over each other
+
+Turn on **Hop cables over each other** in **File ▸ Document Settings ▸ Document Preferences…** to draw a small arc in plan wherever two cables on a layer cross. The higher cable gets the arc, or the one in front when they run at the same height. Crossings at a shallow angle, or right beside a corner or an end, are left plain. The arcs print and go to PDF, SVG, DXF and DWG. They don't change the cable's length, and Vectorworks files get the plain route.
+
 ## Cable paths and cable areas
+
+![Cables running in a preferred area, clear of one to keep out of](../images/new-cables.png)
 
 The first menu in the Cable tool's mode bar also draws **Cable Path** and **Cable Area**. They draw, select and move like cables but aren't cables: reports, bundles and numbering leave them out.
 
 - **Cable Path**: a shared route at a height (set **Height** in the mode bar). Click the route and finish with a double-click or `Enter`. Paths are named CP1, CP2… A cable you draw with two clicks on the same path follows the path between them, at its height, and keeps following it when the path is moved or reshaped. The path's Object Info shows its length and **Cable Count**. To cross between heights, click twice on each guide in order. The connecting segments slope between them. The 3D length updates when a guide moves. Native VWX export supports direct transitions between level guides for plain DMX runs with one lead at each end. Independent lead offsets and assigned stock use editable groups. Moving a point on a shared stretch releases only that stretch. Moving only its lead keeps the link. With the Select tool, drag a guide handle to reshape the shared section for every attached cable. Moving a whole cable on its own detaches it. Select the guide and the cable together to move both and keep the link. Shortening a path past both join points leaves that run in place and detaches it.
-- **Cable Area**: a closed outline (at least three points), named CA1, CA2… Its Object Info sets **Location**, **Slack**, **Cable** (a type, or "As the tool has it") and **Only apply to objects on this layer**. A cable started inside it takes its slack and, in Auto mode, its cable type.
+- **Cable Area**: a closed outline (at least three points), named CA1, CA2… Its Object Info sets **Location**, **Slack**, **Cable** (a type, or "As the tool has it"), **Only apply to objects on this layer** and **Routing** (above). A cable started inside it takes its slack and, in Auto mode, its cable type.
 
 ## Run cables from a distributor
 

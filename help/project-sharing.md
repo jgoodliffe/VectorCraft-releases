@@ -24,7 +24,7 @@ Your name is shown beside everything you check out and in the history. It is the
 computer's login name unless you set another:
 
 - in the **Your name** field at the top of the **Project Sharing** window, or
-- in **VectorCraft Preferences ▸ Project Sharing** (see [Preferences](preferences.md)).
+- in **VectorCraft Preferences ▸ Files** (see [Preferences](preferences.md)).
 
 Set it before you make or join a project: a working file keeps the name it joined with.
 Everyone in a project needs a different name.

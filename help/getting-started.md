@@ -8,7 +8,7 @@ first.
 
 ## Look round the sample plot
 
-Choose **File ▸ Open Sample Lighting Plot** (or **Window ▸ Home Screen** ▸ **Sample
+Choose **File ▸ Demo Projects ▸ Sample Lighting Plot** (or **Window ▸ Home Screen** ▸ **Sample
 Lighting Plot**). It replaces the drawing in the current tab, so use
 **File ▸ New Tab** (⌥⌘N) first if you want to keep that.
 

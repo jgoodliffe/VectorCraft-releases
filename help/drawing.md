@@ -20,6 +20,7 @@ Every tool is described on its tool set's page:
   [Building Shell](tools-building-shell.md)
 - [Lighting](tools-lighting.md) · [Rigging](tools-rigging.md) · [Event](tools-event.md) ·
   [Audio/Video](tools-audio-video.md) · [Cable/Power](tools-cable-power.md) ·
+  [Signal Flow](tools-signal-flow.md) ·
   [Furn/Fixtures](tools-furn-fixtures.md)
 
 ## Draw a shape

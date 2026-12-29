@@ -70,6 +70,9 @@ away in Object Info. Drag it like any other object.
 | Site Equipment | Every site object (marquees, cabins, mats, fencing, cable ramps) with count, length and weight, and totals by type. |
 | Space Report | Every room (from the [Space tool](tools-building-shell.md#space)) by number, with name, use, ceiling height, area, perimeter and volume, then a total for each use and for all spaces. Flags a number used twice or missing, a very small room and a low ceiling. |
 | Mic Patch | Each microphone, the stage-box input it is on and its console channel, in box and input order, with clashes flagged; then how full each stage box is. See [Audio/Video tools](tools-audio-video.md#microphone). |
+| Signal Devices | Each device in the [signal flow diagram](tools-signal-flow.md) by location, with its ports and how many are used; then how many of each to supply |
+| Signal Circuits | The cable list of the signal flow diagram: number, signal, both ends with their connectors, cable, length and anything to check |
+| Rack List | What is at each unit of each [rack](tools-signal-flow.md#rack-elevation), with weight and power, and totals |
 | Door and Window Schedule | Every door and window in the walls (D1…, W1…) with its size. |
 | Accessory Summary | Every accessory hung on the devices, counted, with weight; then the clamps and hangers (with any weights you entered) and safety bonds recorded on them. |
 | Shop Order | Devices by type, accessories, gel and gobos to order, each with spares added. |
@@ -111,7 +114,7 @@ Select the table and use Object Info. What it offers depends on the report.
 The schedule-style reports (Cable Inventory, Power & Data Schematic, Line-Set Schedule,
 Hoist Report, Truss Inventory, the seating and video reports, Door and Window Schedule,
 Accessory Summary, Sheet Transmittal, Focus Chart, Record Report and Worksheet), Shop
-Order, Channel Map, Cut Sheets, Site Equipment, Space Report, Mic Patch and Video Signal Flow have fixed columns and show only
+Order, Channel Map, Cut Sheets, Site Equipment, Space Report, Mic Patch, Video Signal Flow, Signal Devices, Signal Circuits and Rack List have fixed columns and show only
 their row count.
 
 ### Split a long report over sheets

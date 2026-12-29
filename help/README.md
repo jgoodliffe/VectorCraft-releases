@@ -69,6 +69,7 @@ been checked with real hardware, the page says so.
 - [Event](tools-event.md)
 - [Audio/Video](tools-audio-video.md)
 - [Cable/Power Planning](tools-cable-power.md)
+- [Signal Flow](tools-signal-flow.md)
 - [Furn/Fixtures](tools-furn-fixtures.md)
 
 ## Drawing and editing

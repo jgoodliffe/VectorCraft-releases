@@ -21,7 +21,7 @@ much rig it can show. The other parts of a rehearsal have their own pages:
 ## Before you start
 
 - The Visualiser needs the GPU 3D view. It opens in a drawing that has visible 3D
-  objects (the sample plot is a good start: **File ▸ Open Sample Lighting Plot**).
+  objects (the sample plot is a good start: **File ▸ Demo Projects ▸ Sample Lighting Plot**).
 - Lighting devices must be in the drawing and, to be driven by DMX, patched
   ([DMX patch](dmx-patch.md)). A device with a GDTF fixture type and mode is decoded
   exactly; others are guessed from their footprint. See [Live Preview](showcase.md#what-dmx-drives).
@@ -56,29 +56,29 @@ with what is selected picked out.
 - In the app, **Show in VectorCraft** brings you back to the drawing, with the fixture you clicked selected.
 - If the app isn't installed, VectorCraft says so.
 
-### Try a sample rehearsal
+### Open a demo project
 
-The **File** menu has nine rehearsals that need no console and no extra files. Each opens
+**File ▸ Demo Projects** has shows that need no console and no extra files. Each opens
 in a new tab with a short recording. Press Space to play and Escape to return to the
 drawing.
 
-| Menu | What it shows |
+| Demo | What it shows |
 |---|---|
-| **File ▸ Open Wash Rehearsal** | Three moving washes (seven-lens and two 19-lens) lighting up and sweeping, 4 seconds |
-| **File ▸ Open 36-Head Rehearsal** | 36 moving washes in three colour groups, a good test of how your Mac copes |
-| **File ▸ Open GDTF Rehearsal** | One imported fixture's lens following a cue |
-| **File ▸ Open Twin-Lens Rehearsal** | One head with two lenses driven by different DMX values |
-| **File ▸ Open Arena Concert Rehearsal** | A band on an arena stage with 76 moving heads (spots, beams and washes, some with a glow of their own behind the lenses), pixel bars and Tornados that tilt and chase, warm retro blinders, strobes, pixel tape round the deck and moving pictures on an LED wall, through eight looks in 36 seconds |
-| **File ▸ Open Theatre Rehearsal** | A room set in front of a cyc, lit with profiles, fresnels, colour units, a followspot, moving profiles and washes, warm footlights and tape along the lip, through seven looks in 40 seconds |
-| **File ▸ Open Lighting Effects Rehearsal** | A dark stage and runway with a crowd of 900 in front, under 100 moving heads, a wall of 48 strobes and 25 blinders. It runs twenty-five looks of four seconds each: colour washes, crossing beams, fans, chases, sparkle, a white hit, a blackout with one beam, the whole rig together, and heads that turn over the audience one after another. Nine saved shots show it from the house, wide and close, from inside the crowd, from each end, from the stage, from far away and right in front of two of the strobes. There is no light in the room but the rig's, so it is black between looks. The people are on a layer of their own, **Audience**; hide it for an empty room |
-| **File ▸ Open Club Night Rehearsal** | A club in a marquee: a square of truss with beams, washes, pixel battens and strobes all round, tilting bars and Tornados on the floor, warm hexagon blinders and tape round the DJ booth, through five looks in 32 seconds |
-| **File ▸ Open Retro Studio Rehearsal** | A warm television studio: Portman lamps and PATTs that breathe like tungsten, Astera tubes on stands with their pixels running, LightDrops up a slatted wall and soft washes overhead, through five looks in 32 seconds |
+| **Three Moving Washes** | Three moving washes (seven-lens and two 19-lens) lighting up and sweeping, 4 seconds |
+| **36 Moving Washes** | 36 moving washes in three colour groups, a good test of how your Mac copes |
+| **GDTF Fixture** | One imported fixture's lens following a cue |
+| **Twin-Lens Head** | One head with two lenses driven by different DMX values |
+| **Arena Concert** | A band on an arena stage with 76 moving heads (spots, beams and washes, some with a glow of their own behind the lenses), pixel bars and Tornados that tilt and chase, warm retro blinders, strobes, pixel tape round the deck and moving pictures on an LED wall, through eight looks in 36 seconds |
+| **Theatre** | A room set in front of a cyc, lit with profiles, fresnels, colour units, a followspot, moving profiles and washes, warm footlights and tape along the lip, through seven looks in 40 seconds |
+| **Lighting Effects** | A dark stage and runway with a crowd of 900 in front, under 100 moving heads, a wall of 48 strobes and 25 blinders. It runs twenty-five looks of four seconds each: colour washes, crossing beams, fans, chases, sparkle, a white hit, a blackout with one beam, the whole rig together, and heads that turn over the audience one after another. Nine saved shots show it from the house, wide and close, from inside the crowd, from each end, from the stage, from far away and right in front of two of the strobes. There is no light in the room but the rig's, so it is black between looks. The people are on a layer of their own, **Audience**; hide it for an empty room |
+| **Club Night** | A club in a marquee: a square of truss with beams, washes, pixel battens and strobes all round, tilting bars and Tornados on the floor, warm hexagon blinders and tape round the DJ booth, through five looks in 32 seconds |
+| **Retro Studio** | A warm television studio: Portman lamps and PATTs that breathe like tungsten, Astera tubes on stands with their pixels running, LightDrops up a slatted wall and soft washes overhead, through five looks in 32 seconds |
 
-The last five are whole drawings you can look round and change. They open on
+**Arena Concert**, **Theatre**, **Club Night**, **Retro Studio** and **Lighting Effects** are whole drawings you can look round and change. They open on
 their first shot; the others are under **Saved shots** in the right column, and a slow camera
 move is under **Camera path**.
 
-**File ▸ Open DMX Scenery** is a different sample: a scenic panel that moves and glows
+**File ▸ Demo Projects ▸ DMX Scenery** is a different demo: a scenic panel that moves and glows
 with DMX, played from the Live Preview palette in the drawing (see [Live Preview](showcase.md)).
 
 ## Wireframe, Lit and the Visualiser

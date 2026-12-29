@@ -42,17 +42,11 @@ see [Getting started](getting-started.md).
 
 ## Which version you have
 
-**VectorCraft ▸ About VectorCraft** shows the version, the build and the Mac it runs on,
-with the file types it opens, imports and exports. Its buttons:
+**VectorCraft ▸ About VectorCraft** shows the version. Point at it to see the build and the kind of
+Mac it is for, or click it to copy all of that for a bug report.
 
-- **Acknowledgements**: the open-source parts and data VectorCraft uses.
-- **Licence**: the GNU Affero General Public License, version 3, with VectorCraft's extra
-  permissions.
-- **Terms**: the [Licence and terms](terms.md) page of this manual.
-- **Release Notes**: opens the releases page in your browser.
-- **Check for Updates…**: the same as the menu command below.
-- **Copy Version**: copies a one-line version and system description. Paste it into a
-  bug report.
+**What's New** and **Check for Updates…** are there too, with links to the **Licence**, the
+[terms](terms.md) and the **Acknowledgements** for the open-source parts and data VectorCraft uses.
 
 ## What's new
 
@@ -67,7 +61,7 @@ VectorCraft uses Sparkle, the standard Mac updater, to find and install new vers
 - **VectorCraft ▸ Check for Updates…** checks now. Sparkle's own window says whether there
   is a newer version and, if so, shows its notes and installs it when you agree.
 - By default VectorCraft checks once a day by itself. To change that, open
-  **VectorCraft ▸ Settings…**, choose the **Session** pane and set **Check for updates**
+  **VectorCraft ▸ Settings…**, stay on the **General** page and set **Check for updates**
   to Never, Daily, Weekly or Monthly.
 
 Each update is signed. Sparkle checks the signature against a key built into the app and

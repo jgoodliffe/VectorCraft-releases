@@ -259,6 +259,40 @@ The legend lists the numbers in use with their text and keeps up to date as keyn
 added, changed or removed. Object Info has **Title**, **Keynotes of every layer** and
 **Keynote List…**.
 
+## General notes
+
+![Keynotes and general notes under a plan](../images/new-notes.png)
+
+1. Pick the **General Notes** tool, and set its **Title** on the Tool bar.
+2. Click where its top left goes.
+3. In Object Info, click **Add Note** and type, or pick a saved note from **Notes ▾**.
+   **▲** moves a note up and **✕** removes it.
+
+Long notes wrap to the **Width**. **Numbering** is numbers, letters, bullets or none.
+
+General notes with the same title share their notes: place them on every sheet, change
+one, and the rest follow. To write different notes, give the block another title.
+
+## Graphic legend
+
+![A graphic legend beside a plan](../images/new-legend.png)
+
+1. Pick the **Graphic Legend** tool, and set its **Title** and **Columns** on the Tool bar.
+2. Click where its top left goes, on the plan or a sheet.
+
+It lists the lights, truss, hoists, symbols, scenery and other equipment on the design
+layers, hidden ones included, and follows them as they change. In Object Info:
+
+- **Shows** picks the types to list, and **Layer** and **Class** narrow it further. If you
+  rename that layer or class, pick it again.
+- **Picture** is the printed size of each picture. **Same scale** makes bigger things look
+  bigger; otherwise each picture fills its square.
+- **Counts** shows how many there are of each.
+
+Truss and pipe are pictured as a short piece and counted by the run, not by the section.
+For lights alone, with their wattage and other fields, use the
+[Key to Instrumentation](paperwork.md).
+
 ## Measure without drawing
 
 ### Tape Measure

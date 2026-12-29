@@ -13,7 +13,7 @@ backups. For what each other format brings across, see [File formats](files.md).
 |---|---|---|
 | **File ▸ New** | ⌘N | A new, empty drawing in place of the current one. If the current one has unsaved changes, you are asked to save them first. |
 | **File ▸ New Tab** | ⌥⌘N | A new, empty drawing in a tab of its own. The **+** at the end of the document tabs does the same. |
-| **File ▸ Open Sample Lighting Plot** | | The sample studio-theatre plot, in place of the current drawing. |
+| **File ▸ Demo Projects ▸ Sample Lighting Plot** | | The sample studio-theatre plot, in place of the current drawing. |
 | **Window ▸ Home Screen** | | A small window to start from: see below. |
 
 A new drawing counts in millimetres, has two design layers (Stage and Lighting) at 1:50,
@@ -181,7 +181,7 @@ Autosave saves your work for you as you go. Set it in **VectorCraft ▸ Settings
 | **Autosave every** | On by default: every 15 minutes. Choose **minutes** or **operations** (changes you make). |
 | **Confirm before save** | Asks "Save now?" each time, with **Save** and **Not Now**. |
 | **Overwrite original file** | Saves over the drawing itself. A drawing that has never been saved gets a backup copy instead. |
-| **Autosave a backup copy to:** | The default. Leaves the drawing alone and writes a copy, either to **A "VC Backup" folder beside the file** or to a **Folder** you choose. |
+| **Save a backup copy to:** | The default. Leaves the drawing alone and writes a copy, either to **A "VC Backup" folder beside the file** or to a **Folder** you choose. |
 | **Number of backups to save** | How many copies to keep of each drawing (3 by default). The oldest go first. |
 
 Backups are named after the drawing with the date and time, for example

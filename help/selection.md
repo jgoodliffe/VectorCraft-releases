@@ -31,13 +31,12 @@ Double-click to go inside an object:
 | A worksheet on the drawing | Opens the worksheet |
 
 How near the cursor must be to pick an object is the **Selection box size** in
-**VectorCraft ▸ Preferences ▸ Interactive**.
+**VectorCraft ▸ Preferences ▸ Editing**.
 
 ## Pre-selection highlight
 
 As you move the Selection tool over the drawing, the object a click would pick glows
-blue. Turn this off with **Highlight objects under the Selection tool before they are
-picked** in **VectorCraft ▸ Preferences ▸ Interactive**.
+blue. Turn this off with **Highlight what a click would pick** in **VectorCraft ▸ Preferences ▸ Editing**.
 
 Selected lighting devices and symbols get an orange halo and handles at the corners of
 their bounding box.
@@ -206,7 +205,7 @@ Shift-click and choose **Make Unselectable** again. The choice is saved with the
 | ⌘↑ / ⌘↓ | Make the next design layer up or down active |
 | ⌘← / ⌘→ | Make the previous or next class active |
 
-Set the nudge step in **VectorCraft ▸ Preferences ▸ Interactive**: a number of pixels on
+Set the nudge step in **VectorCraft ▸ Preferences ▸ Editing**: a number of pixels on
 screen (1 to start with) or a distance in the drawing. The same preference sets how far
 the arrows pan. **Modify ▸ Move ▸ Nudge Left**, **Nudge Right**, **Nudge Up** and
 **Nudge Down** nudge by the same step from the menu.
