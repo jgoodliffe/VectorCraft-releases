@@ -52,7 +52,9 @@ tiles or projectors: choosing one sets the tile's size, pitch, weight and power,
 the projector's brightness and lens. Typing a name only renames the model.
 
 **Hung On** hangs the screen from a pipe or truss: the image lines up along the
-position and the top of its frame sits under it.
+position and the top of its frame sits under it. On a level truss, **Chord** moves it
+to the chord on one side (see
+[Loads to one side of a truss](rigging.md#loads-to-one-side-of-a-truss)).
 
 **Power** is the mains draw in watts. An LED wall uses its tiles at full power until
 you type a figure. When there is power, set the **Circuit Name** and **Circuit
@@ -112,23 +114,26 @@ An LED wall is built from tiles. Its extra rows:
   away. 0 is flat.
 - **Ground Support**: tick **Ballast outriggers** for a floor-standing wall.
 - **Tiles**: across × up, and how many are active.
-- **Resolution**, and the **Weight** and **Max Power** of the active tiles (when the
+- **Label**: what the plan says beside the screen. A [data tag](data-tags.md) can say more.
+- **Tile Pixels**, **Resolution**, and the **Weight** and **Max Power** of the active tiles (when the
   tile's weight and power are known).
 
 The height is always a whole number of tiles; the number across is the width
 rounded to whole tiles. The [LED Wall](tools-audio-video.md#led-wall) tool draws walls
 in exact tiles, and counts a curved wall's tiles round its curve.
 
-### Your own tile and projector lists
+### Your own tile, projector and device lists
 
 The built-in lists are small. To add more, put a folder for each list under
 `Local Libraries` in the VectorCraft data folder (on a Mac,
 `~/Library/Application Support/VectorCraft/Local Libraries/<your list>/`; on Windows,
 `%APPDATA%\VectorCraft\Local Libraries`; elsewhere `~/.local/share/VectorCraft/Local Libraries`)
 and put a `video.json` in it, in the same format as the built-in file: `tiles` with
-`manufacturer`, `model`, `pitch` (mm), `tile_w`, `tile_h` (mm), and optionally `weight` (kg)
-and `power` (W); `projectors` with `manufacturer`, `model`, `lumens`, `resolution`,
-`weight`, `throw_min` and `throw_max`. A `rigging.json` with `truss`, `hoists` and `decks`
+`manufacturer`, `model`, `pitch` (mm), `tile_w`, `tile_h` (mm), and optionally `weight` (kg),
+`power` (W) and `pixels` (across and up, such as `[192, 192]`); `projectors` with `manufacturer`, `model`, `lumens`, `resolution`,
+`weight`, `throw_min` and `throw_max`; `devices` for the signal flow diagram with `manufacturer`, `model`, `kind`
+and `ports` (each with `name`, `count`, `dir`, `signal` and optionally `connector` and `speed`), and optionally
+`rack_units`, `weight` and `power`. A `rigging.json` with `truss`, `hoists` and `decks`
 works the same way. Restart VectorCraft to pick up changes.
 
 - Your entries show a **local** tag in the Libraries tab and in the tile menu of the
@@ -146,7 +151,7 @@ works the same way. Restart VectorCraft to pick up changes.
 For an arch, a door or a shaped wall, take out single tiles:
 
 1. Select the LED wall (up to 24 tiles across and 16 up).
-2. Under **Panel Cutouts**, click a tile in the small grid to omit it. Click it again
+2. Under **Panels**, with **Leave Out** chosen, click a tile in the small grid to omit it. Click it again
    to put it back. **Reset** restores them all.
 
 Omitted tiles leave holes in 3D and in the picture on the wall, and don't count in
@@ -228,7 +233,8 @@ the drawing changes; see [Paperwork](paperwork.md) for editing and placing repor
   Unnamed screens are called Screen 1, Screen 2 and so on.
 - **Video Signal Flow**: one row per media source, with the Signal kind, the Screen it
   feeds, its Kind, Resolution, where it is Hung On, and its Circuit. A screen with no
-  sources shows "(none set)".
+  sources shows "(none set)". A screen linked to a device in the
+  [signal flow diagram](tools-signal-flow.md#lists) takes its sources from the diagram.
 
 ## Limits
 

@@ -53,6 +53,8 @@ The presets are:
 | Area | `#Area#` |
 | Area and Perimeter | `#Area#` / `#Perimeter#` |
 | Cable Route Length | `#Route Length#` |
+| Screen | `#Name#` / `#Screen Size#` / `#Resolution#` |
+| Model, Weight and Power | `#Model#` / `#Weight#` / `#Power#` |
 
 (`/` marks a new line.) If the template matches none of them the pop-up reads Custom.
 
@@ -83,6 +85,9 @@ A template is ordinary text with fields between `#` signs. Each line of the temp
 | `#Perimeter#` or `#Length#` | The length of a shape, wall, hanging position (pipe or truss) or cable in plan. |
 | `#Route Length#` | The 3D length of a cable including its vertical ends, before slack. Blank on cable paths and areas. |
 | `#Width#`, `#Height#` | The width and height of its extent. |
+| `#Model#`, `#Weight#`, `#Power#`, `#Circuit#`, `#Position#` | Of a screen, projector, loudspeaker, light or signal device. |
+| `#Resolution#`, `#Total Pixels#`, `#Cabinets#`, `#Pixel Pitch#` | Of an LED wall. |
+| `#Screen Size#`, `#Aspect Ratio#` | Of any screen. |
 | `#Channel#`, `#Unit Number#`, `#DMX Address#` … | Any lighting device field, by its label as in Object Info. |
 | `#Record.Field#` | A record field, such as `#Rigging Hire.Asset No#`. See [Records](records.md). |
 | `#Plug-in.Parameter#` | For a plug-in object, a parameter of its script by name (its own value or the script's default). |

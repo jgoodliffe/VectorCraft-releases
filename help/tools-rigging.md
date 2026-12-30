@@ -17,6 +17,7 @@ Draws a truss run or a tower.
 | 1 | Run · Tower |
 | 2 Run shape (Run only) | Straight · Cornered · Arc |
 | 3 Profile | Box Truss · Triangle Truss · Ladder Truss |
+| 4 Which way up (triangle and ladder runs) | Point up · Point down · Point to the left · Point to the right, or On edge · Flat |
 
 - **Straight:** click the start, then the end (`Shift` constrains the angle; `Tab` types a length and angle).
 - **Cornered:** click the start, then each corner; double-click or press `Return` at the end.

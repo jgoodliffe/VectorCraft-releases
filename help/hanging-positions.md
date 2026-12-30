@@ -52,6 +52,7 @@ Select the position and open **Object Info** (⌘I).
 | Total Weight | Its own weight, its devices and their accessories, and loads put on it. |
 | Draw 3D Only | Leaves the position out of plan and 2D output (its devices still draw). |
 | Type | Pipe, a truss profile, or Boom. |
+| Lies | Which way up a level triangle or ladder truss is: see [Rigging](rigging.md#tower-hardware-and-connectors). |
 | Diameter / Truss Width | The pipe's or truss's size. |
 | Weight (kg/m) | Self weight. Shows "estimate" until you type one; **Default** goes back to the estimate. |
 | Loads | Loads besides its devices (banners, cable picks): see [Rigging](rigging.md). |

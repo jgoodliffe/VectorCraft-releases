@@ -64,6 +64,7 @@ Drag the end of its second arm to open or close it, or type **Hinge Angle** in O
 A truss's Object Info has:
 
 - **Truss Width**, and **Type** (Pipe, Box Truss, Triangle Truss, Ladder Truss or Boom).
+- **Lies**, for level triangle and ladder truss: **Point up**, **Point down**, or to the left or right of the run; **On edge** or **Flat**. In plan, the point's chord is dashed when it is underneath.
 - **Connector** can be Conical Coupler / Pin, Fork-End / Pin, Spigot / Clip, Bolted Plate (M12) or Bolted (maker hardware). The last option counts bolt sets without assigning a bolt diameter. Check the required kit for the selected model.
 - **Corner Blocks**: 6-way box corners.
 - **Model**: the maker and model, if the run came from the library.
@@ -151,6 +152,8 @@ A hoist placed under a point hangs from it, and its Low Hook Height then follows
 
 A point's Object Info has Name, Kind, Rating, X, Y, Height, Length and Rotation (for bars), Own Weight, Hangs From, and the Load on it.
 
+A bridle's legs load the points they are anchored to: see [Anchors on rigging points](#anchors-on-rigging-points).
+
 ### Dead-hangs
 
 A pipe or truss can hang straight from rigging points on steel drops, without a hoist. In the rigging point's Object Info, set **Dead-Hangs** to the position. The point then becomes one of that position's supports and shares its load with any hoists on it. A dead-hang can also come down a bridle.
@@ -163,11 +166,19 @@ A hoist, or a rigging point carrying a dead-hang, can hang from a bridle of two,
 2. Set **Apex Below Steel**: how far the point where the legs meet hangs below the steel.
 3. Set each leg's anchor on the steel (**Leg 1 X** and **Leg 1 Y**, and so on), or drag its handle on the drawing.
 
-For each leg, Object Info shows its **Length**, with its angle off vertical, and its **Pull**. A hoist's legs hold the hoist and its chain as well as its load. A leg more than 60° off vertical, or one with a negative pull (the hoist is outside the bridle), is marked ⚠. **Can't hang here** means the legs can't balance where the hoist is drawn, so it would swing to between its anchors. Bridles are drawn dashed in plan, and as steels in 3D.
+For each leg, Object Info shows its **Length**, with its angle off vertical, its **Pull**, and how much of that is **Sideways** on the steel. A hoist's legs hold the hoist and its chain as well as its load. A leg more than 60° off vertical, or one with a negative pull (the hoist is outside the bridle), is marked ⚠. **Can't hang here** means the legs can't balance where the hoist is drawn, so it would swing to between its anchors. Bridles are drawn dashed in plan, and as steels in 3D.
 
 **Four legs** never share a load evenly: a small difference in length leaves one or two slack. Each leg therefore shows the most it could have to hold with the others slack, marked **up to**, so the four together come to more than the load.
 
-**Reversed** (under **Legs Go**) turns the bridle over. The hoist hangs from one point, and the legs spread from its hook down to the load, each to a ring on the plan. The legs then hold only the load, not the hoist, and **Apex Above Load** raises the hook. The report still takes the load at the hoist's own position. It doesn't work out the squeeze the legs put on the truss between them, or what happens if one of them is lost.
+**Reversed** (under **Legs Go**) turns the bridle over. The hoist hangs from one point, and the legs spread from its hook down to the load, each to a ring on the plan. The legs then hold only the load, not the hoist, and **Apex Above Load** raises the hook. [Structural Analysis](#structural-analysis) picks the truss up where the legs meet it, and works out how hard they squeeze it between them: see **Pull**. The Rigging Report takes the load at the hoist's own position. In a load case with one support lost, Structural Analysis also takes each leg away in turn, when the legs come down along the truss: the hook settles over what is left, and the truss hangs lower there. The Rigging Report has this only for joined trusses.
+
+### Anchors on rigging points
+
+An anchor placed on a house point, beam clamp or steel beam, at the same height as the bridle's steel, loads it with that leg's pull. Object Info names it beside the leg (**Leg 1 On**). A clamp passes the pull on to its beam.
+
+A leg pulls sideways as well as down, so the point's **Load** is the two together, and that is held against its rating. Object Info gives both parts under **Down / Sideways**. Two bridles pulling opposite ways on one point cancel each other's sideways pull. **End Reactions** of a beam are for the downward part.
+
+If a leg is anchored to nothing drawn, its share goes to the point the hoist hangs from, if it has one.
 
 **Production ▸ Rigging ▸ Manage Bridle Parts…** lists every bridle leg in the drawing. For each leg it shows the length, angle and tension, and the steels and shackles it takes. Steels are counted from stock lengths of 10, 5, 3, 2, 1 and 0.5 m, with one more shackle than steels. At the bottom, click a hoist's name to give it a two-leg bridle (3 m wide, apex 1.5 m down), or click it again to take the bridle off.
 
@@ -219,7 +230,7 @@ On a hoist the mass is dead load on the rigging point above it, so it shows in t
 
 ## Loads on the plan
 
-Choose **Production ▸ Rigging Reports ▸ Show Loads in Plan**, or tick **Show loads in plan** in the Rigging Report. Every hoist, dead-hang and rigging point then carries its load in kg, and each leg of a bridle its pull. The figures are the Rigging Report's Static ones, worked out by the same calculation, so the two always agree.
+Choose **Production ▸ Rigging Reports ▸ Show Loads in Plan**, or tick **Show loads in plan** in the Rigging Report. Every hoist, dead-hang and rigging point then carries its load, and each leg of a bridle its pull. The figures are the Rigging Report's Static ones, worked out by the same calculation, so the two always agree. To show another, see [A load case on the plan](#a-load-case-on-the-plan).
 
 The mark and the words tell the states apart without relying on colour:
 
@@ -230,7 +241,18 @@ The mark and the words tell the states apart without relying on colour:
 
 A support that carries load [passed from another run](#trusses-that-rest-or-hang-on-one-another) says how much and from where on a second line. **load not worked out** and a ringed **?** mark a support that has no figure.
 
-**est.** marks a rigging point's or bridle leg's figure that includes a hoist and chain whose weight the Hoist Report also marks estimated. The figures sit just past the edge of the pipe or truss: a hoist's to the right, a rigging point's to the left, starting with its name. The pull of a bridle leg is beside its anchor. The labels print, and follow the layer and class of their hoist or point. The lowest support of each layer also says that the loads are a planning estimate to be checked by a qualified rigger. The load labels cannot be dragged by themselves. The setting is saved with the drawing.
+**est.** marks a rigging point's or bridle leg's figure that includes a hoist and chain whose weight the Hoist Report also marks estimated. The figures sit just past the edge of the pipe or truss: a hoist's to the right, a rigging point's to the left, starting with its name. The pull of a bridle leg is beside its anchor. The labels print, and follow the layer and class of their hoist or point. The lowest support of each layer also says that the loads are a planning estimate to be checked by a qualified rigger. To move a load, select its hoist or point and drag the round handle on the load's mark. It stays where you put it, with a line back when it is far away; **Reset** beside **Load on Plan** in Object Info puts it back. The setting is saved with the drawing.
+
+### A load case on the plan
+
+Once the drawing has a [load case](#load-cases), a menu beside **Show loads in plan** picks what the plan shows: **Static**, one of your cases, or **Worst of all**, which gives each support its largest load over all of them.
+
+- A second line says which support is lost when the load is that high, such as **H2 lost**. In **Worst of all** it names the case too.
+- A support that is pulled upwards in the case says how far on a line of its own.
+- A bridle leg gives the most it holds, with another leg lost if that is worse.
+- **not all worked out** means one of the losses has no figure for that support. The Rigging Report says which.
+
+The note under the lowest support names the case and its factors. Wind and hoists out of level are not in these loads: see [Structural analysis](#structural-analysis).
 
 ## Where labels go
 
@@ -238,13 +260,15 @@ The names of hanging positions and loads, Position Summaries, hoist and rigging 
 
 The name, load and offsets of a hoist or rigging point never move nearer to another hoist or point than to their own. A label that ends up well away from what it labels has a thin line back to it, and so does the name of a load or position that ends up beside another one.
 
-The places are the same on screen, in print and in exports. A change moves only the labels near it, and something new gives way to the labels already there. A viewport places its labels among the layers and classes it shows, so they can sit differently from those on the design layer. A Position Summary you have dragged stays where you put it.
+The places are the same on screen, in print and in exports. A change moves only the labels near it, and something new gives way to the labels already there. A viewport places its labels among the layers and classes it shows, so they can sit differently from those on the design layer. A Position Summary or load you have dragged stays where you put it.
 
 Walls, dimension lines and other drafting do not move a label, but one that has to move keeps off them where it can. Device labels from a label legend are not moved: the other labels keep off them. To move one, see [Label legends](label-legends.md).
 
 ## Rigging Report
 
 Choose **Production ▸ Rigging Reports ▸ Rigging Report…**. The window opens with a reminder that it is a planning estimate.
+
+Weights are in kg, or in pounds when the drawing's units are inches or feet and inches. The same goes for the loads on the plan, the Load Overview, load cases, and the weights you type in Object Info and the rigging tools. The placed Hoist Report and Speaker Array Report and the Truss Checks file follow the drawing too, and so do the weights in the cable, accessory, cut sheet, line-set, video, rack, grip, structure and site lists. Lights' own weights and the library are in pounds too, and cable runs in feet; a stock cable keeps the metric length it is sold by. Worksheet fields and data files stay in kg.
 
 ![The Rigging Report: each hoist's load, rating, use, trim and chain](../images/rigging-report.png)
 
@@ -325,6 +349,9 @@ The figures above are the **Static** case: every weight as it is, everything in 
 | **Load ×** | Everything hung: devices, screens, soft goods, loudspeakers and inserted loads. |
 | **Moving ×** | Everything on a position with at least one hoist, and every hoist: an allowance for starting and stopping. A position on dead-hangs alone does not move. At least 1. |
 | **One support lost** | Takes each hoist and dead-hang of a position away in turn and solves what is left of that run again, and each leg of each bridle. The rig with everything in place is compared too. |
+| **Hoists out by** | Sets each hoist in turn this far too high, then too low, up to 200 mm. Only [Structural Analysis](#structural-analysis) uses it: a truss on three or more hoists can move a lot of its load from one to another over a few millimetres. |
+| **Gusts of** | Blows on each structure from eight sides at this speed, up to 60 m/s. Type m/s, mph, km/h or knots. Only [Structural Analysis](#wind-on-a-rig) uses it. |
+| **Base across** | How wide the base under each tower is, for the ballast it needs in that wind. |
 
 **Every factor you set is your own estimate.** A new case starts with every factor at 1. VectorCraft takes no factor from a standard and checks compliance with none. These are planning figures: a qualified person must verify the rig.
 
@@ -341,9 +368,9 @@ With a support gone, a straight run is worked out in the same way as the Static 
 
 **A curved or cornered run** is balanced again on its [real shape](#curved-and-cornered-runs) with what is left. Where it would tip, no load is given for that loss.
 
-**If a bridle leg is lost.** What hangs on the bridle cannot stay where it was. With one leg left it swings to hang straight under that anchor. With three left (a four-leg bridle) it stays put if they can still hold it there, and otherwise swings to where they can. With two left (a three-leg bridle) it swings into the upright plane through their anchors, or under the nearer one. The table gives, for each leg lost, how far it swings sideways, how much lower it hangs, and the full pull on each anchor left once it is at rest. The pull uses what the hoist or point holds with the run level, including the hoist and its chain. The hoist drops and can only carry less than it did, so each other support, on a single run or on joined trusses, holds something between its load with everything in place and its load with that whole hoist lost. Both are already in the worst case above. The sideways pull while the hoist hangs off line is not worked out, and neither is the shock of the fall: no dynamic factor is known beyond your own **Moving ×**. A bridle with no drop set has no answer.
+**If a bridle leg is lost.** What hangs on the bridle cannot stay where it was. With one leg left it swings to hang straight under that anchor. With three left (a four-leg bridle) it stays put if they can still hold it there, and otherwise swings to where they can. With two left (a three-leg bridle) it swings into the upright plane through their anchors, or under the nearer one. The table gives, for each leg lost, how far it swings sideways, how much lower it hangs, and the full pull on each anchor left once it is at rest. The pull uses what the hoist or point holds with the run level, including the hoist and its chain. The hoist drops and can only carry less than it did, so each other support, on a single run or on joined trusses, holds something between its load with everything in place and its load with that whole hoist lost. Both are already in the worst case above. The sideways pull once at rest is in the [calculation report](#structural-analysis). Any rigging points the other legs are anchored to are checked with it. The shock of the fall is not worked out: no dynamic factor is known beyond your own **Moving ×**. A bridle with no drop set has no answer.
 
-**Export Load Cases CSV…** saves every case side by side. The placed **Hoist Report** gains **Worst load (kg)**, **Worst case** and **Case warnings** columns.
+**Export Load Cases CSV…** saves every case side by side. The placed **Hoist Report** gains **Worst load**, **Worst case** and **Case warnings** columns.
 
 ### Truss inventory and hire prices
 
@@ -377,7 +404,7 @@ The Rigging Report's **Fly-System Linesets** section lists each lineset's distan
 
 ## Hoist Report
 
-**Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Hoist Report** places a live table on the active layer. Its columns are Hoist ID, Name, Function, Position, Model, Capacity (kg), Load (kg), Utilisation, Hook Height, Trim, Chain Out, Power, Lift, Headroom, Speed, Dead load, Rigging accessories and Highest trim. With runs resting or hanging on one another it also has Passed load. With [load cases](#load-cases) saved, it also has Worst load (kg), Worst case and Case warnings. Like other placed reports, it updates as the drawing changes. See [Paperwork](paperwork.md).
+**Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Hoist Report** places a live table on the active layer. Its columns are Hoist ID, Name, Function, Position, Model, Capacity, Load, Utilisation, Hook Height, Trim, Chain Out, Power, Lift, Headroom, Speed, Dead load, Rigging accessories and Highest trim. With runs resting or hanging on one another it also has Passed load. With [load cases](#load-cases) saved, it also has Worst load, Worst case and Case warnings. Like other placed reports, it updates as the drawing changes. See [Paperwork](paperwork.md).
 
 ## Load Overview
 
@@ -389,6 +416,20 @@ The Rigging Report's **Fly-System Linesets** section lists each lineset's distan
 The categories are Lighting Device, Video Screen, Inserted Load, Structure (a position's own weight), Hoist (a hoist and its chain), Soft Goods and Loudspeaker. A lighting device counts as flown when it is on a position or more than 2.5 m up.
 
 Use **Search**, the category pop-up and **Problems only** to filter the list. Problems are No weight, Not on a position, and No hoist holds this position (a run that rests or hangs on another is held by it). **Copy as CSV** copies the rows shown, ready to paste into a worksheet or spreadsheet.
+
+## Loads to one side of a truss
+
+A light, curtain, screen or load on one chord of a truss twists it. Choose where it hangs with **Chord** in Object Info: **Centre**, or the side named by where it is on the plan, such as **Upstage** or **Downstage**.
+
+- For lights, **Chord** is under **Position**, for one light or several. It moves them to that chord in plan and 3D, and they stay on it when you slide them along, space them out or mirror them with the truss.
+- For a curtain or a video screen, it is under **Hung On**. Both ends move to that chord and stay on it as the truss moves.
+- For a load on the truss, it is beside the load's weight.
+
+[Structural Analysis](#structural-analysis) works out the twist. If a load hangs so far out that a truss would roll at a hoist, it says so. Hoist loads don't change, because the slings share the twist between the two sides of the truss.
+
+That is for slings round both sides. For a straight truss on its own, Structural Analysis also says about how far it would tilt on single hooks, and which side would go down. It takes the hooks at the top of the truss, the loads at its bottom chords, and the truss as deep as it is wide.
+
+Most makers' load tables don't cover twist. A square box truss, whose four faces are alike, is still rated with it. Other trusses show **Not rated** once the twist is more than slight.
 
 ## Structural analysis
 
@@ -415,17 +456,57 @@ Click a name to select it on the drawing. With a run selected, a diagram shows o
 
 **Show on Drawing** colours each run along its length while the window is open, in plan and in 3D, with its highest figure where it works hardest. Grey is not rated. In a 3D view, **Sag in 3D** also draws the shape the rig sags to, 25 times larger than life unless you choose otherwise. The colours are not printed.
 
-**Save Report…** makes an A4 PDF for an engineer to check. It has a list of anything over its limit or not rated, a plan of each structure, what every support holds against its rating, and the loads, bending, shear and sag along each level run. It ends with how the figures are worked out, where each load table came from, and a space to sign. The report is in metres and kilograms.
+**Save Report…** makes an A4 PDF for an engineer to check. It has a list of anything over its limit or not rated, a plan of each structure, what every support holds against its rating, what each bridle leg pulls down and sideways on the steel, the forces through each joint, what the wind asks of each tower foot or hoist, and the loads, bending, shear and sag along each level run. It ends with how the figures are worked out, where each load table came from, and a space to sign. The window and the report are in kilograms, metres and kN, or in pounds, feet and lbf when the drawing is in inches or feet.
+
+The joint forces are for checking bolts, corner blocks and couplers against their maker's data, because VectorCraft has no limits for them. In a case with **One support lost**, the report also gives the largest of each force with any one support gone, and the most each bridle leg pulls on the steel, straight and sideways, with a support or one of the bridle's own legs gone.
+
+### Wind on a rig
+
+Set **Gusts of** in a load case, and Structural Analysis lists the wind from eight sides.
+
+For a rig that only hangs, it says how far the wind swings it, and gives for each hoist or dead-hang the worst of:
+
+| Column | What it is |
+|---|---|
+| **Off plumb** | How far its chain leans once the rig hangs still in that wind. |
+| **Sideways** | The push that puts on the steel, or on the bridle over it. |
+| **Pull** | What the chain pulls as it leans, without the hoist's own weight. It is red over the hoist's rating. |
+
+The distance needs a **Hook height** on every hoist. **A sudden gust can swing the rig about twice as far**, and gusts in time with its swing further still, so leave room around it and stop work well before the wind reaches your limit. A bridle over a hoist is taken as one chain from the steel, and there is no wind on hoists and chains.
+
+For a rig that stands on towers, such as an outdoor goalpost with a screen, set **Base across** too to get ballast. It gives what each tower foot has to do in the worst of the wind:
+
+| Column | What it is |
+|---|---|
+| **Tipped by** | The turning at the foot that its base must stop. |
+| **Sideways** | The push that would slide it. |
+| **Least on it** | The least weight left on the foot. Negative means the wind lifts it. |
+| **Ballast to balance** | What only just stops a base that wide from tipping about its edge. **There is no safety factor in it**: an engineer sets that. |
+| **Grip to hold** | The friction that would then only just stop it sliding, as a share of all the weight on the ground. Compare it with your own figure for the base on that ground. |
+
+Click a row to see the forces in that wind. Screens and curtains are also tried with the push a quarter of their width to one side, shown as "off centre".
+
+The pressure and shape factors come from EN 1991-1-4. How much of a truss is solid, and the size of each light, are estimates. Before you rely on a figure:
+
+- Use the gust speed for the site, height and season. VectorCraft doesn't work that out.
+- Hang screens and curtains on the truss or tower they are fixed to. Loads typed in, loudspeakers and cables have no wind on them.
+- Whether the tower, its base and its joints can take the forces is not checked.
+- Whether the steel over a hung rig can take the sideways pull is not checked.
+
+If one of the gusts can't be worked out, none of these figures are given and the reason is shown.
+
+### When there is no figure
 
 A structure that would tip or twist far out of level, or that nothing holds, gives the reason and no figures.
 
-**Not rated** means there is no published limit to check against, and the reason is in its tooltip. A run is rated only by its maker's load table, which 86 of the library's 103 trusses have. Each stretch between supports is held to the table's rows for that length, and an overhang to a span twice as long. A truss joined on part-way along doesn't count as a support, because it may be hanging from the run. The table allows for upright bending and shear. In a square box truss, whose four faces are alike, VectorCraft also works out from it what the truss can take in sideways bending, pull and twist. Triangle and ladder truss are rated only where those are next to nothing. Towers, curved truss, corner blocks, couplers and pipes are never rated.
+**Not rated** means there is no published limit to check against, and the reason is in its tooltip. A run is rated only by its maker's load table, which 86 of the library's 103 trusses have. Each stretch between supports is held to the table's rows for that length, and an overhang to a span twice as long. A truss joined on part-way along doesn't count as a support, because it may be hanging from the run. The table allows for upright bending and shear. In a square box truss, whose four faces are alike, VectorCraft also works out from it what the truss can take in sideways bending, pull and twist. Triangle and ladder truss are rated only where those are next to nothing, and only with a triangle point up and a ladder on edge. Towers, curved truss, corner blocks, couplers and pipes are never rated.
 
 What it takes for granted:
 
 - Hoists are run until the rig is level, so none sits higher than another, and they only pull.
 - Tower feet can't tip or slide. Whether yours can depends on their bases, ballast and guys.
-- Loads hang from a run's centreline and don't twist it.
+- The legs of a [reversed bridle](#bridles) meet the truss at its centreline, when they come down along it. Legs to either side of it, or to another truss, count as one hold at the hoist.
+- Loads hang from a run's centreline unless you set them to [one side of a truss](#loads-to-one-side-of-a-truss). The slings at each hoist go round both sides of the truss and hold it level. A truss on single hooks tilts instead: Structural Analysis says how far for a straight truss on its own, but gives its forces as if level.
 - With more hoists than are needed to hold a rig, how they share depends on its stiffness. That comes from the maker's table; without one, and always for twist and sideways bending, it is estimated.
 
 It is a planning figure, not a certified calculation. A competent person checks and signs off the rig.
@@ -452,8 +533,8 @@ It is a planning figure, not a certified calculation. A competent person checks 
 
 ## Limits
 
-- All loads are planning estimates. The Rigging Report works out each run as a simple beam, except that hoist loads on [joined trusses](#trusses-joined-to-one-another) come from [Structural Analysis](#structural-analysis), which works out joined trusses and towers together. Neither has dynamic analysis (a load case's Moving factor is only a multiplier you choose), no shock loading, and no sign-off. Load passes between pipes and trusses only where you [link them](#trusses-that-rest-or-hang-on-one-another), with each crossing taken as rigid.
-- Hoists are treated as rigid supports, all level. In reality chains stretch and hoists run at slightly different speeds, so on a run with three or more hoists the shares can differ from those shown. Curved and cornered runs are worked out as if unrolled into a straight line, except with a [support lost](#load-cases).
+- All loads are planning estimates. The Rigging Report works out each run as a simple beam, except that hoist loads on [joined trusses](#trusses-joined-to-one-another) come from [Structural Analysis](#structural-analysis), which works out joined trusses and towers together. Neither works out wind on a hung rig. Neither has dynamic analysis (a load case's Moving factor is only a multiplier you choose), no shock loading, and no sign-off. Load passes between pipes and trusses only where you [link them](#trusses-that-rest-or-hang-on-one-another), with each crossing taken as rigid.
+- Hoists are treated as rigid supports, all level. In reality chains stretch and hoists run at slightly different speeds, so on a run with three or more hoists the shares can differ from those shown. **Hoists out by** in a [load case](#load-cases) shows by how much, in Structural Analysis. Curved and cornered runs are worked out as if unrolled into a straight line, except with a [support lost](#load-cases).
 - Load cases do not change Object Info, the Load Overview, bridle leg pulls on the plan, Manage Bridle Parts, kinetic winches or fly-system linesets. Only one support or leg is lost at a time.
 - Truss span checks need a separate manufacturer's load table. Stock lengths and masses alone cannot establish permitted loads.
 - The hoist body is schematic. Verify the configuration and all weights with a qualified rigger.

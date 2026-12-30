@@ -52,13 +52,20 @@ DMX channels and universes. Drivers fill their outputs, then their total watts, 
 driver is added. Supply size is the load plus a quarter, to the next 10 W. Voltage drop is a
 run limit per type, not a cable calculation.
 
+## Power
+
+The drivers' mains load counts in the [power planner](power-planner.md) like a light's: give
+the tape a **Circuit Name** and **Circuit Number** in Object Info, or let **Power Plan** put it
+on a distributor.
+
 ## Patch
 
 Each feed is one fixture: a tape that is not pixel-addressed takes its kind's channels, a pixel
 tape takes 3 or 4 channels for every pixel. **Auto Patch** packs the feeds from universe 1, or
 from feed 1's patch. A pixel is never split between universes (170 RGB or 128 RGBW pixels fit
 in one), and each pixel feed starts a universe of its own. You can also set a universe and
-channel per feed by hand.
+channel per feed by hand. The patched channels show on the [DMX Patch](dmx-patch.md) map, a
+light on the same ones is reported as a clash, and numbering lights steps past them.
 
 ## Spec sheet and order list
 

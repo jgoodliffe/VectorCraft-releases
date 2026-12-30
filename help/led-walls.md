@@ -28,11 +28,51 @@ Drawing the wall itself, cutting out panels, and the screen settings are in
    - **Curve (Bow)**: the same curve as a distance. Positive bows the wall toward the audience.
    - **Ground Support**: tick **Ballast outriggers** for a floor-standing wall.
    - **Tiles**: across × up, and how many are active.
-   - **Resolution**: the wall's total pixels, for example 1538 × 1154 px for a wall of 8 × 6 tiles of 500 mm at 2.6 mm pitch.
-   - **Weight** and **Max Power**, when the tile's weight and power are known.
-4. To leave out panels (for an arch or a door), click them in the **Panel Cutouts** grid.
+   - **Tile Pixels**: what one tile has. It is the maker's figure for a library tile, and
+     otherwise the tile's size divided by the pitch, to a whole pixel. Type over it if yours differs.
+   - **Resolution**: tiles × pixels per tile. A wall of 12 × 6 tiles of 500 mm with 192 × 192
+     pixels each is 6 × 3 m, 72 tiles and 2304 × 1152 px.
+   - **Lit Area**, and **Spares**: a percentage of extra tiles for the schedule, rounded up.
+   - **Hanging Bars** (**Base Bars** on a wall with outriggers): how many columns of tiles one
+     bar carries and what it weighs. **Hardware** is everything else in all, such as
+     shackles, slings and cable. Take the weights from the maker's sheet; none are guessed.
+   - **Weight** and **Max Power**, when the tile's weight and power are known. The weight takes
+     in the bars and hardware, and is what the truss and hoists carry, spread along the wall
+     column by column. Average power shows for
+     tiles whose maker gives it.
+   - **Tile Depth**: the maker's for 45 of the library tiles. 0 draws a usual 120 mm.
+4. To leave out panels (for an arch or a door), click them in the **Panels** grid with **Leave Out** chosen.
    **Reset** puts them back. Omitted panels leave holes in 3D and don't count in the
    weight, power or tile count.
+
+## Corners, columns, rings and floors
+
+![LED walls as columns, a ring, a floor and a wall with returns](../images/new-led-shapes.png)
+
+**Shape** in Object Info folds the wall, keeping its tiles as near as they divide into the sides:
+
+- **One Corner**, **Front and Returns**, **Three Sides**, **Four Sides** and **Full Circle**. Each is
+  still one wall: one resolution, one pixel map, one set of data runs and power chains, and one row
+  in the schedule. The picture runs round it from the left. The straight run nearest the middle
+  faces the audience.
+- **Floor** lays it flat, facing up. Its two ends are the front edge, the bottom of the picture is
+  at the front, and **Tiles Deep** sets how far back it goes. In the Tool bar, choose **Floor** to
+  draw one.
+- **Flat** undoes any of these.
+
+**Corners** lists each turn: how many columns come before it, and its angle. Positive goes round
+away from the audience, negative comes toward them. **Add Corner** puts one in the middle of the
+longest side. A wall has either corners or a steady curve, not both.
+
+Type **Most Turn per Tile** from the maker's sheet to be warned of a sharper turn. A corner may need
+the maker's corner tiles; the drawing shows square ones meeting at their front edges, so check
+the gap or overlap behind.
+
+## Fit a wall to a size
+
+**Fit to Size…**, in Object Info and in the Tool bar (**Number of Tiles**), finds the wall of whole tiles nearest to
+what was asked for: a width and height, a resolution, or a shape such as 16:9. It shows the
+tiles, the size and resolution they really make, and how far that is from the request.
 
 ## Data runs
 
@@ -53,6 +93,8 @@ Omitted panels are skipped, and the numbering stays in cabling order.
 
 ## Power chains
 
+![The back of an LED wall, with the distributor output that feeds each chain](../images/new-led-power.png)
+
 - **Panels per Chain**: **From breaker** (the default) works the chain length out from the
   breaker, voltage and tile power. Or type a number of panels to force it.
 - **Breaker** (shown when it is working it out) and **Voltage**: your supply. The defaults
@@ -60,6 +102,11 @@ Omitted panels are skipped, and the numbering stays in cabling order.
 - **Power Chains**: the result, for example `3 chains of up to 19, 12.4 A max`. If it says
   "Set tile power or panels per chain", the tile's power isn't known: choose a tile from the
   library, or type the number of panels per chain.
+- **Chain Circuits**: the distributors the chains are on; point at it for each one, and
+  **Clear** takes them all off. To put them on, select the wall and a distributor and choose
+  **Production ▸ Cable/Power Planning ▸ Assign Selected Loads to Distributor Circuits**, or use
+  the [power planner](power-planner.md). The rear view then shows each chain's output, such as
+  `Distro 2/7`.
 
 These are planning figures, not an electrical design. Check them against the panel maker's
 data and your own power plan.
@@ -91,13 +138,24 @@ block with its number and column and row, a white border, and the overall resolu
 left. Omitted panels are black. Play it from the media server and you can see at once if a
 panel is in the wrong place or the wrong way round.
 
+For a panel hung on its side or upside down, choose **Turn** above the panels in Object Info and click it. Its block on the
+map turns with it, and the rear view and the wall schedule say so. A panel that isn't square only turns upside down.
+
 1. Select the wall.
 2. In Object Info, click **Export Pixel Map…**.
-3. Choose a name and folder. It saves `Name Pixel Map.png` and a CSV beside it.
+3. Choose a name and folder. It saves `Name Pixel Map.png`, with a CSV and a JSON file beside it.
 
-The CSV lists each installed panel with its pixel origin, port and chain, handy for the
-processor's mapping software. If the wall is too big (over 16,384 pixels a side, or 120
+The CSV lists each installed panel with its pixel origin, port and chain, where its centre
+is in the drawing, its ID and how far it is turned. An ID such as `SL-C3R2` is the **ID Prefix** with the panel's
+column and row, so it stays the same when the data route changes. The JSON has the same for software that reads it, with the wall's tile,
+size and resolution. If the wall is too big (over 16,384 pixels a side, or 120
 million pixels) the status line says why and nothing is saved.
+
+## The wall schedule
+
+**Production ▸ Lighting Reports ▸ Place Report on Layer ▸ LED Wall Schedule** lists every wall
+with its tiles, spares, size, resolution, pixels, lit area, weight, power, data ports and power
+chains, then the tiles of each kind to send.
 
 ## LED walls in the Visualiser
 

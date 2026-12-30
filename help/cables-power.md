@@ -25,7 +25,7 @@ Distributors are named PD-A, PD-B… and dimmer racks DIM-A, DIM-B…, skipping 
 | Role | **Source** (house supply), **Generator**, **Distro** (the default) or **Dimmer Rack**. |
 | Generator Rating | For a generator: kVA the total load is checked against (0 skips the check). |
 | Location | Free text, shown in the Power Report. |
-| Fed From | The distributor and output feeding this one (not shown for a source or generator). |
+| Fed From | The distributor and output feeding this one (not shown for a source or generator). A warning shows under it when the output's connector or breaker is smaller than this one's supply, or gives one phase where it takes three. |
 | Output Connector | The connector on every output: pick from the list (16 A CEE, 32 A CEE, 63 A CEE, 125 A CEE, Powercon, Socapex, Schuko, 13 A) or type your own. |
 | Output Overrides | Give one output a different connector: pick **Out** n and a connector, then click **Set** (an empty connector clears the override). |
 | First Dimmer, Dimmers | Dimmer racks only: the first dimmer number and the range it covers. |
@@ -67,14 +67,16 @@ Once saved, the phase each output is on follows its wiring, and the phase loads 
 
 A device is on a distributor's output when its **Circuit Name** is the distributor's name and its **Circuit Number** is the output number. You can type these in Object Info, or let VectorCraft balance them:
 
-1. Select the lighting devices (and, if you want a particular one, the distributor).
-2. Choose **Production ▸ Cable/Power Planning ▸ Assign Selected Devices to Distributor Circuits**.
+1. Select the lights, screens, projectors or loudspeakers (and, if you want a particular one, the distributor).
+2. Choose **Production ▸ Cable/Power Planning ▸ Assign Selected Loads to Distributor Circuits**.
 
 It uses the selected distributor, or else the one nearest the devices. Devices go on heaviest first, each on the least-loaded phase and that phase's least-loaded output it fits on without going over the output rating. Devices already on its outputs keep their places. The status bar says how many went on and how many were already on it or didn't fit.
 
 On a dimmer rack, assigning also sets each device's **Dimmer**. Only lighting devices go on dimmers; anything else needs a Non-Dim output.
 
 Loudspeakers, video screens and projectors that draw power have their own **Circuit Name** and **Circuit Number** fields in Object Info and count as loads too.
+
+An LED wall draws more than one output gives, so each of its [power chains](led-walls.md#power-chains) is a load of its own and goes on its own output. A big wall needs several distributors: assign it to one, then to the next, or let the [power planner](power-planner.md) spread it.
 
 ## Multi-circuit bars and drop boxes
 
@@ -118,6 +120,8 @@ Choose **Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Power & D
 
 The cable rises or drops from its run height to each end: a device's or loudspeaker's height, or the floor. Its length counts those rises.
 
+Move what a cable is plugged into, or the truss that carries it, and that end of the cable goes too. A square corner next to it stays square. Locked cables stay where they are, and so does an end right on a cable path. The new route may cross a wall or a deck: see [Route a cable round obstacles](#route-a-cable-round-obstacles).
+
 ### Cable modes
 
 The mode decides what kind of cable you get and which socket it uses at each end.
@@ -149,8 +153,14 @@ Sockets come from the object: a distributor has **Feed In** and **Out 1**, **Out
 | Ethernet | etherCON | 1, 2, 5, 10, 20, 30, 50, 75, 100 |
 | Audio (XLR) | XLR 3-pin | 1, 2, 3, 5, 10, 15, 20, 30, 50 |
 | Video (SDI) | BNC SDI | 1, 2, 5, 10, 20, 30, 50, 100 |
+| HDMI, DisplayPort | HDMI or DisplayPort | 1, 2, 3, 5, 10, 15, 20, 30, 50 |
+| Fibre | LC | 10, 20, 50, 100, 150, 300 |
+| Speaker | speakON | 2, 5, 10, 20, 30, 50 |
+| RF (coax), Control | BNC or D-sub 9 | 2, 5, 10, 20, 30 |
 
 The length needed (route, rises and slack) is made up from the shortest stock length that reaches, or from the longest lengths joined and finished with the shortest that covers the rest. The tag along the cable reads like "C3 16A 10 m", adding a breakout or a bundle name when it has one. Stock lengths and weights per metre are generic planning figures, not any maker's data.
+
+To use the lengths your own stock comes in, open **Stock Lengths (m)** in the cable report and type them, such as "6, 12, 24". Every cable of that type in the drawing is made up from them, new or already drawn, and so are Network Planner links and signal circuits. **Reset** goes back to the usual ones. Powerlock, Cam Lock and CEE 125 A have none until you give them some.
 
 For these CEE 125 A, Powerlock and Cam Lock types, connector names identify the ends. VectorCraft leaves stock and voltage drop unavailable. Enter **Weight per m** to calculate weight from the required length. Until then, the run and any inventory or bundle total containing it show **Unknown**. Its weight cell in the CSV stays blank.
 
@@ -169,9 +179,11 @@ For these CEE 125 A, Powerlock and Cam Lock types, connector names identify the 
 | Route Vertex, Vertex Height | Choose a point along the run and set its height above the layer. Adding a point interpolates its height. Changing a vertex height releases only the shared stretch containing that vertex. Lead and bridge edits keep the links. **Level at Run Height** releases guides at different heights. |
 | Level at Run Height | Remove the height differences along the run. This makes automatic obstacle routing available again. |
 | Slack | Percentage added. |
+| Loops | Spare left at each end, on top of the slack. 2 m adds 4 m. |
+| Length | A length of your own in place of the one worked out. 0 works it out. |
 | Weight per m | Change it to match your cable. |
 | Route | **Route Around Obstacles** (below). |
-| Plan Length, With Rises, With Slack | The lengths, in metres. |
+| Plan Length, With Rises, Needed | The lengths, in metres. |
 | Stock | The pieces to pull, such as "25+10 m". |
 | Weight | Stock length × weight per metre, plus any breakout. |
 | Conductor | Power cables: cross-section in mm² (2.5 for 16 A and multicore, 6 for 32 A, 16 for 63 A by default). |
@@ -235,7 +247,7 @@ For imported runs with part history, **VWX source parts** compares the original 
 
 **Export Parts CSV…** writes a separate comparison with the original run ID, ordered parts and adapter references. Import identifier columns as text in a spreadsheet to keep leading zeros. The original VWX total is in millimetres. The comparison columns use metres. Changing the route recalculates demand without reserving or replacing any Spotlight parts.
 
-**Export CSV…** writes every cable to a file (also **File ▸ Export ▸ Cable List (CSV)…**). **Place Inventory on Layer** puts a live **Cable Inventory** table (each type's pieces by length, totals and breakouts) on the active layer; it is also in **Production ▸ Lighting Reports ▸ Place Report on Layer**.
+**Export…** writes every cable to an Excel or CSV file (also **File ▸ Export ▸ Cable List (Excel, CSV)…**). **Place Inventory on Layer** puts a live **Cable Inventory** table (each type's pieces by length, totals and breakouts) on the active layer; it is also in **Production ▸ Lighting Reports ▸ Place Report on Layer**.
 
 ## Limits
 

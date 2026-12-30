@@ -43,6 +43,8 @@ at the layer's elevation. Layers that belong to the same story share one storey.
 | Plug-in objects that draw in 3D | IfcBuildingElementProxy, with their parameters. Ones that came from a door, window, slab, column, roof or stair go out as that |
 | Solids, soft goods, hoists, rigging points, stage lifts, scaffolding, site equipment, effects, winches, network devices | IfcBuildingElementProxy |
 
+A hoist or rigging point on a bridle has its legs drawn, and a **Bridle** property with how many there are and the drop.
+
 A worksheet's `IFCENTITY` column shows the same names.
 
 Groups are opened up: what is inside them goes out.

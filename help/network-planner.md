@@ -32,12 +32,21 @@ addresses to all** gives each device the next address in its category's range (s
 .1-.19, consoles .20-.39, media servers .40-.59, tracking .60-.79, timecode/MIDI .80-.99,
 access points .100-.119, video .120-.139, DMX nodes .140-.254). A switch takes one management
 address on its first port; DMX ports take none. **Assign missing** keeps the addresses already
-there.
+there. When a range is used up, the next free address of the network is taken.
+
+Each port in Object Info is **Auto**, **Fixed** or **DHCP**. An address you type makes the port
+Fixed, and **Assign addresses to all** leaves it alone. A DHCP port gets its address from a server
+on the network, so the plan gives it none.
+
+**Reserved** lists addresses not to give out, such as "10.0.0.1, 10.0.0.50-60".
 
 ## VLANs
 
 The VLAN list starts with lighting control, sACN, Art-Net, video, audio and management. Edit,
 add or remove them; ports pick from the list in Object Info.
+
+A VLAN can have its own **Network**, such as 10.20.0.0/16, and a **Gateway**. Its ports then take
+their addresses from it, and the gateway's isn't given out. Left empty, it uses the IP scheme.
 
 ## Cables
 
@@ -65,11 +74,15 @@ port nearest its fixtures.
 - a fibre cable to a port that has no fibre;
 - a switch with more of its ports in use than the threshold (80 % by default);
 - a PoE budget exceeded;
-- duplicate addresses, and addresses outside the scheme's subnet;
+- duplicate addresses, addresses outside their VLAN's network, at either end of it, or reserved;
+- different masks on one VLAN, VLANs whose networks overlap, and a gateway outside its network;
 - universes with no node port;
 - node ports outputting a universe nothing is patched on.
 
 ## Sheets
+
+The **IP Schedule** [report](paperwork.md) lists every port with its VLAN, network, address, mask and gateway. **Save
+As…** in its Object Info writes it to Excel or CSV.
 
 **Place Network Sheet** lists devices and ports with IPs and VLANs, then the VLANs, universes
 and cables. **Place Network Schematic** draws devices in columns by kind with cables coloured

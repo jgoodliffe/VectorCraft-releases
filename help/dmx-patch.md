@@ -124,6 +124,27 @@ Press `Esc` or release outside the maps to cancel. A block that overlaps another
 row or extends outside the usable slots stays where it was. Dragging a cell or
 accessory moves only its own block.
 
+## See whether the console is enough
+
+Choose **Console** above the map. It counts **fixtures**, **addresses**, **universes** and
+**parameters** apart, because consoles are limited by different ones.
+
+1. Pick your **Console**. MA Lighting's are limited by parameters and ETC's by addresses; the
+   figures are from their own pages, which show when you point at one. For any other, type its
+   capacity and choose what it counts.
+2. Set **Spare** to the room you want to keep free.
+3. Pick what to **Add if needed**, such as a processing unit, to be told how many.
+
+The line below says whether the show fits. A shared address counts once, and lights that aren't
+patched yet count too.
+
+**Parameters** come from the mode's channel chart, a fine channel counting with its coarse one, and
+are marked **estimated**: a console may count a fixture differently, for example with a virtual
+dimmer. A type with no chart says **Not known** and is left out of the total, with a warning.
+Type the count your console shows to settle either.
+
+For a table to print or send, use the **Console Capacity** report in [Paperwork](paperwork.md).
+
 ## Name your universes
 
 **File ▸ Document Settings ▸ Production Preferences…** keeps a **Universes** table:

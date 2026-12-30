@@ -47,6 +47,7 @@ Select a piece to edit it in **Object Info**. The main rows are:
 | Open | How far a curtain that opens is drawn open, 0–100 %. Shown only when **Open From** is not None. |
 | Top | Read only: bottom plus height. |
 | Hung On | The lighting pipe or truss it hangs from, or **(Not hung)**. |
+| Chord | On a level truss: under its middle, or on the chord to one side. See [Loads to one side of a truss](rigging.md#loads-to-one-side-of-a-truss). |
 
 ### Hang a piece on a pipe or truss
 

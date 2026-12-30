@@ -72,6 +72,22 @@ No preferences dialog. See [Dimensions and notes](dimensions-notes.md).
 
 Click to place a locus: a reference point that snaps but doesn't print. No modes or preferences. **Modify ▸ Drafting Aids** places loci at a selection's centre or vertices.
 
+## Preset
+
+Places a set-up you have kept: an LED wall, a stage with its equipment, a scaffold, a
+flown bar with its lights, or anything else you use again.
+
+1. Select what to keep and choose **Modify ▸ Presets…** (also on the right-click menu).
+2. Type a name and click **Save Selection**. Saving under a name already in the list
+   replaces it.
+3. In any drawing, click the preset's name in that window, or pick the **Preset** tool
+   and choose it on the **Tool bar**. Click in the drawing to place it, as often as you like.
+
+What you place is ordinary objects, with their sizes, settings, classes and symbols, and
+changing them doesn't change the preset. Heights stay as they were. Presets are kept on
+this Mac as drawings in the folder the window names, so you can copy one to another Mac.
+Presets hold nothing from sheet layers.
+
 ## Symbol Insertion (`⌥0`)
 
 Click to place the active symbol. Pick the symbol in the pop-up on the Tool bar (or in the Resource Manager). No mode groups. Preferences: **Rotation** of the placed symbol. See [Symbols](symbols.md).

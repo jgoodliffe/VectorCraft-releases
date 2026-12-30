@@ -268,7 +268,7 @@ in another program.
 *Uses: [LED walls](led-walls.md).*
 
 1. Draw the wall from a library tile ([LED walls](led-walls.md#set-up-the-wall)).
-2. Select it. If any panels are missing (an arch, a door), click them in **Panel Cutouts**.
+2. Select it. If any panels are missing (an arch, a door), click them under **Panels**.
 3. In **Object Info** set **Pixels per Port** to your processor's real limit, then choose the
    **Data Route** and **Start Corner**.
 4. Read **Data Ports**: for example `3 ports, busiest 628,994 px (96 %)`. If it is near 100%,

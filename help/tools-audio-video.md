@@ -47,6 +47,8 @@ Preferences: **Tile**, **Tiles across** (in Number of Tiles), **Tiles high**, **
 
 **Turn per column** is the angle between one column and the next. A positive angle bows the wall toward the audience, and a negative one wraps it round them. The tiles keep their real width round the curve. The whole wall can turn just short of half a circle.
 
+**Fit to Size…** finds the nearest wall of whole tiles to a size, a resolution or a shape: see [LED walls](led-walls.md#fit-a-wall-to-a-size).
+
 In Object Info, change **Tiles Across**, **Tiles High** and **Turn per Column** to resize the wall about its middle. Cutouts, data runs and power are in [LED walls](led-walls.md).
 
 ## Projector

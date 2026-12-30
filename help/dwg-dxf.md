@@ -21,18 +21,20 @@ For an older CAD program, choose AutoCAD 2004: every AutoCAD release since then 
    background with a progress window.
 2. The **Import DWG** (or **Import DXF**) dialog shows the file's release, how many
    objects, layers and blocks it holds, and the drawing's size in your units. Check the
-   size: it is the quickest way to see whether the units are right.
+   size: it is the quickest way to see whether the units are right. A size no venue has
+   (40 km across, say) shows a warning, with a button for units that would suit it.
 3. Set the options:
 
    | Option | What it does |
    |---|---|
+   | Layers | Open the list and untick the CAD layers you don't want. **All** and **None** tick or untick the ones listed. Blocks used only by what you leave out don't come in either. |
    | File units | The units the file is drawn in: Millimetres, Centimetres, Metres, Inches, Feet or Yards. Taken from the file when it says; otherwise guessed, with a note asking you to check the size. |
    | DWG/DXF layers become | **Classes** (all on one new design layer) or **Design Layers** (one per CAD layer). |
    | Onto new design layer | With Classes: the new layer's name (the file's name to start with). |
    | Layer scale | The scale of the new layer(s), 1:… Starts at the active layer's scale. |
-   | Position | **Keep coordinates**, or **Centre on origin**. Centre is chosen for you when the drawing lies more than 100 m from the origin. |
+   | Position | **Keep coordinates**, **Centre on origin**, or **Origin at**: a point of the file, such as a survey mark, to put at the origin. Centre is chosen for you when the drawing lies more than 100 m from the origin. |
    | Colours | **Draw everything in black**, ignoring the file's colours. |
-   | Layouts | **Paper space as sheet layers**. Shown only when the file has paper-space layouts; on by default. |
+   | Include | **Text and dimensions**: untick to leave out text, leaders, dimensions and tables. **Model space** and **Paper space as sheet layers** are shown when the file has paper-space layouts. |
 
 4. Below the options, the dialog lists anything that won't be imported ("Not imported:
    3 MULTILEADER, 1 ACAD_PROXY_ENTITY"), and anything that will come in differently

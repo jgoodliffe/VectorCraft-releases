@@ -56,6 +56,8 @@ away in Object Info. Drag it like any other object.
 | Instrument Schedule | Every device, by position and unit. |
 | Channel Hookup | Every device by channel; each channel is printed once for its group. |
 | Dimmer Hookup | Every device by dimmer and circuit; each dimmer is printed once. |
+| DMX Patch | Every address in use, in order: lights, their cells and accessories, LED tape and moving scenery. What is not patched comes last, then how full each universe is and the totals. |
+| Console Capacity | Fixtures of each type and mode with their addresses and parameters, the totals, and whether the console chosen in the DMX Patch window is enough. |
 | Color Pull | Each gel to cut, with how many. Doubled gels such as `R02+L201` count each gel. |
 | Gobo Pull | The gobos in Gobo 1 and Gobo 2 of every device, counted. |
 | Cable Inventory | Every cable as stock lengths, with each kind's total length and weight. |
@@ -66,16 +68,29 @@ away in Object Info. Drag it like any other object.
 | Event Seating | Tables by kind with their seats, plus theatre seating capacity. |
 | Seating Report | Every row of the seating layouts, with its seats and their numbers. |
 | Video Report | Every video screen: image size, projector, brightness, LED tiles and power. |
+| LED Wall Schedule | Every LED wall: tiles, spares, size, resolution, weight, power and runs, then the tiles of each kind to send. |
+| Camera Schedule | Every video camera: type, support, sensor, lens, focal length, view, height, distance and shot, then how many of each to send. Cameras that only set a view are left out. |
+| Deck Schedule | Every deck, ramp and stair, and each piece of a stage assembly, with its units, legs, clamps, braces and guardrail, then what to send in all. |
+| Riser Schedule | Every band riser: shape, size, height, what it stands on, how it is built, deck units, legs, casters, steps, skirt and light strip, with totals. |
+| Drape Schedule | Every drape: cloth, size, fullness, stock drapes, cloth area and weight, then totals for each cloth and height. |
 | Video Signal Flow | Each media source and the screen it feeds, with resolution, position and circuit. |
 | Site Equipment | Every site object (marquees, cabins, mats, fencing, cable ramps) with count, length and weight, and totals by type. |
 | Space Report | Every room (from the [Space tool](tools-building-shell.md#space)) by number, with name, use, ceiling height, area, perimeter and volume, then a total for each use and for all spaces. Flags a number used twice or missing, a very small room and a low ceiling. |
 | Mic Patch | Each microphone, the stage-box input it is on and its console channel, in box and input order, with clashes flagged; then how full each stage box is. See [Audio/Video tools](tools-audio-video.md#microphone). |
 | Signal Devices | Each device in the [signal flow diagram](tools-signal-flow.md) by location, with its ports and how many are used; then how many of each to supply |
 | Signal Circuits | The cable list of the signal flow diagram: number, signal, both ends with their connectors, cable, length and anything to check |
+| Signal Checks | What to look at in the signal flow diagram, worst first |
+| IP Schedule | Every network port that has an address, by VLAN |
+| Reference Distribution | Each reference generator, and what it feeds in turn |
+| Router Matrix | Each router as a grid: inputs and their sources across, outputs and where they go down |
+| Video Outputs | Every output that makes a picture, what it sends and where the picture ends up |
+| Port Use | The ports of every device, used and free |
+| Drawing Changes | What was added, removed, moved or edited since the last [snapshot](lighting-checks.md#revisions) |
 | Rack List | What is at each unit of each [rack](tools-signal-flow.md#rack-elevation), with weight and power, and totals |
 | Door and Window Schedule | Every door and window in the walls (D1…, W1…) with its size. |
 | Accessory Summary | Every accessory hung on the devices, counted, with weight; then the clamps and hangers (with any weights you entered) and safety bonds recorded on them. |
 | Shop Order | Devices by type, accessories, gel and gobos to order, each with spares added. |
+| Equipment List | The [equipment list](#inventory-and-equipment-list): what is needed, spare, owned and short, and who supplies it. |
 | Channel Map | A row per position with its channels in order along the run. |
 | Focus Chart | Devices grouped by focus point, for the focus session. |
 | Record Report | Every object with a chosen record format attached, a column per field. |
@@ -114,7 +129,7 @@ Select the table and use Object Info. What it offers depends on the report.
 The schedule-style reports (Cable Inventory, Power & Data Schematic, Line-Set Schedule,
 Hoist Report, Truss Inventory, the seating and video reports, Door and Window Schedule,
 Accessory Summary, Sheet Transmittal, Focus Chart, Record Report and Worksheet), Shop
-Order, Channel Map, Cut Sheets, Site Equipment, Space Report, Mic Patch, Video Signal Flow, Signal Devices, Signal Circuits and Rack List have fixed columns and show only
+Order, Channel Map, Cut Sheets, Site Equipment, Space Report, Mic Patch, Video Signal Flow, Signal Devices, Signal Circuits, Signal Checks, Reference Distribution, IP Schedule, Router Matrix, Video Outputs, Port Use, Drawing Changes, Rack List, DMX Patch, Console Capacity, Camera Schedule, Deck Schedule, Riser Schedule, Drape Schedule and Equipment List have fixed columns and show only
 their row count.
 
 ### Split a long report over sheets
@@ -126,6 +141,20 @@ their row count.
    becomes the active layer.
 3. If the new table is still too long, set its Max Rows and continue it in turn.
 
+### Narrow a placed report
+
+**Only Layer** and **Only Class** in Object Info narrow a report to one layer or class: the device reports, hoists, line
+sets, loudspeakers, LED walls, video, cameras, drapes, decks, structures, effects, doors and windows, and signal devices.
+Totals follow. Loads still come from the whole drawing.
+
+Where the report lists things that hang, **Only Position** narrows it to one position. An array counts where its
+hoist is.
+
+### Save a placed report as Excel or CSV
+
+**Save As…** in its Object Info writes the table as it is placed, with its columns, order and narrowing. Rows that
+continue on other tables are included.
+
 ### Edit a device from a placed report
 
 Double-click a cell of a placed Instrument Schedule or hookup. A small field opens over
@@ -133,7 +162,7 @@ it; type the new value and press `Return` (or click away). The change goes to th
 itself, as one undo step. `Esc` cancels. Cells that aren't a device's own data (counts,
 subtotals) can't be edited.
 
-Double-clicking a placed Worksheet opens the worksheet.
+Double-clicking any other row about an object, such as a hoist or an LED wall, selects it and zooms to it. Double-clicking a placed Worksheet opens the worksheet.
 
 ### Save a report layout
 
@@ -182,16 +211,26 @@ They don't follow later changes to the plot: generate again to bring them up to 
 
 ## Inventory and Equipment List
 
-![The Inventory and Equipment List window](../images/paperwork-inventory.png)
+![The equipment list grouped by maker](../images/new-equipment.png)
 
 **Production ▸ Lighting Reports ▸ Inventory and Equipment List…** lists what the drawing
 uses, by category (lighting devices, accessories, truss, hoists, rigging points, cables,
-audio, power, video, scenery), against what you own.
+audio, power, video, signal devices, cameras, LED tape, scenery, structures and grip, site), against what you
+own. LED walls count their cabinets with spares, loudspeakers with a model their boxes, and
+decks their units and legs. A device of a signal flow diagram counts once it has a model, unless
+it is linked to equipment on the plan, which is counted already.
 
+- **Group By** puts the list in order of category, maker or supplier.
+- **Maker** comes from the fixture type or the library. Type one where it is empty or wrong.
 - Type how many you own in **Owned**. **Short** shows, in red, how many to hire in.
+- **Spare** is a percentage for a whole category, rounded up for each item. Spares count towards what is short. Set it with the list grouped by category.
+- **Supplier** says who an item comes from. **Export by Supplier…** writes a CSV file for each, with only its items and
+  how many to order: what is short, or all of them where no owned count is set.
+- **Keep as My Stock** keeps the owned counts on this Mac. **Use My Stock** fills them in for another drawing.
 - **Copy as CSV** puts the whole list on the clipboard for a spreadsheet.
 
-What you own is saved with the drawing.
+What you own is saved with the drawing. The **Equipment List** report puts the same list on a
+sheet, and **File ▸ Export ▸ Report…** writes it to Excel.
 
 ## Create Report
 
@@ -201,7 +240,7 @@ such as a count of fixtures by type. See
 
 ## Exchange device data as CSV or Excel
 
-**File ▸ Export ▸ Instrument Data (CSV)…** writes one row per lighting device: a `__UID`
+**File ▸ Export ▸ Instrument Data (Excel, CSV)…** writes one row per lighting device: a `__UID`
 column, then every device field, then every field of each record format attached to a
 device (headed `Record.Field`).
 

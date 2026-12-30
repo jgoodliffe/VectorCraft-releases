@@ -64,13 +64,17 @@ Units…**. You can also type the unit after the number:
 | `1.5m` | 1.5 metres |
 | `12in` or `12"` | 12 inches |
 | `4ft` | 4 feet |
-| `3'6"`, `3'6` or `3' 6` | 3 feet 6 inches |
+| `3'6"`, `3'-6"` or `3' 6` | 3 feet 6 inches |
 | `3'` | 3 feet |
+| `6 1/2"` or `3'6 1/2"` | Inches with a fraction |
+| `3m/4`, `1.5+0.3` or `2*(1.2+300mm)` | A sum |
 
-In a drawing set to Feet & Inches, a plain number is in inches.
+In a drawing set to Feet & Inches, a plain number is in inches. With no spaces, a dash joins feet
+to inches; put spaces round it to take away: `10' - 2"`. Size fields in Object Info and the
+dialogs take the same.
 
-If VectorCraft can't read what you typed (a fraction such as `6 1/2`, or a sum), no
-point is placed and the fields are cleared; type it again.
+If VectorCraft can't read what you typed, no point is placed and the fields are cleared; type
+it again.
 
 ## Data Bar Options
 

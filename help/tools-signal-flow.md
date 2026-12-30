@@ -10,13 +10,16 @@ These tools have no default keys; give them one in the Workspace Editor (see [Wo
 
 Pick what it is on the Tool bar, then click where its top left goes. Inputs run down the left, outputs and two-way ports down the right, each in the colour of its signal. Devices are named on from the others: Camera 1, Camera 2…
 
-The kinds offered are generic. Set the rest in Object Info:
+The 34 generic kinds come first: cameras, control units, mixers, screen processors, routers, converters and more. Below
+them are makers' own devices, from Barco, Blackmagic Design, Brompton, NovaStar and others, with their ports, connectors,
+speeds, height, weight and power. Those figures come from each maker's sheet; what the maker doesn't publish is left
+empty, and hovering over a device says what to check. Set the rest in Object Info:
 
 | Field | Sets |
 |---|---|
 | Device, Type, Maker, Model, Location | What it is called, and the line under its name |
 | Width | Its printed width, mm |
-| Ports | **Edit Ports…** opens a window with each port's name, direction, signal and connector. ▲ moves a port up, ✕ removes it, and **Add** at the bottom adds several at once |
+| Ports | **Edit Ports…** opens a window with each port's name, direction, signal and connector, and its [speed and format](#formats). ▲ moves a port up, ✕ removes it, and **Add** at the bottom adds several at once |
 
 Removing a port or a device removes its circuits. The window says how many before you press **OK**.
 
@@ -32,9 +35,42 @@ Click a port, then the port it goes to, in either order. The click lands on the 
 
 Only like joins like: an output or two-way port to an input or two-way port, with the same signal. To go from HDMI to SDI, put a converter between them. Each port takes one circuit; use a distribution amp or a router to split a signal.
 
-Circuits are numbered by signal (SDI1, HDMI1, NET1…) with the number at both ends. In Object Info, set the number, the cable to pull and its length. It also warns when the two connectors differ, the signals no longer match or the number is used twice.
+Circuits are numbered by signal (SDI1, HDMI1, NET1…) with the number at both ends. In Object Info, set the number, the cable to pull and its length. It also shows the picture's format and anything to check.
 
 Copying devices together with their circuits copies the circuits too, with new names and numbers.
+
+## Formats
+
+In **Edit Ports…**, video ports have three more settings:
+
+| Setting | Says |
+|---|---|
+| Up To | The fastest signal the port takes or gives: SD to 12G-SDI, HDMI 1.4 to 2.1, DisplayPort 1.1 to 1.4. Left at **Not known**, it is never checked |
+| Sends | For an output that makes its own picture: size, frame rate and interlaced or not. 59.94 and 60 are kept apart |
+| 3G | Level A or B, where an SDI port only does one |
+| Takes | The input an output sends, on a router or other device with several. **Straight Through** sets output 1 to input 1, 2 to 2, and so on |
+
+Tick **Passes Pictures On** in Object Info for a device whose video outputs send what it is fed. Routers, distribution amps and converters start with it. A format is then followed from its source through them, to every circuit it reaches. An output that **Takes** one input sends what that is fed. One that isn't set, on a device fed two different formats, gives none.
+
+HDMI and DisplayPort speeds are worked out for 8-bit colour with short blanking. Deeper colour needs more.
+
+## Signal Patch
+
+**Production ▸ Cable/Power Planning ▸ Signal Patch…** lists every circuit. Change numbers, cables and lengths there, or click a circuit to select it.
+
+Give a circuit a **Name** for what it carries, such as "PGM 1". It shows after the number where the circuit starts, and in the list.
+
+To patch several at once, choose the devices to go **From** and **To**, how many, and press **Join**. The next free ports of each are joined in order, like to like, in one undo step.
+
+**Checks** lists what to look at, worst first. Click one to select it; double-click to go to it.
+
+- **Errors:** a format too fast for a port, different signals, a circuit running the wrong way, 3G levels that differ, a signal that goes round in a loop.
+- **Warnings:** an output that takes an input nothing feeds, different connectors, a number used twice, a run over the limit, a size that isn't standard SDI, a screen or router with nothing feeding it, a mixer fed two frame rates, a sync input with no reference when there is one in the diagram.
+- **Notes:** a source that nothing takes, a router output in use that isn't set to an input.
+
+**Longest Runs** sets the limit for each signal. Network cable starts at 100 m and DMX at 300 m, from their cabling standards. The rest have none until you set your cable's own.
+
+The checks read only what is in the diagram. They don't replace a test with the real equipment.
 
 ## Rack Elevation
 
@@ -53,24 +89,63 @@ Link a device to the equipment it stands for: press **Choose…** beside **On Pl
 A circuit between two linked devices then has a length:
 
 - the length of the cable drawn between them, if there is one, slack included (power cables don't count);
-- otherwise an estimate, marked **~** in the list. It runs square to the plan along the floor, up or down to each end, with 10% slack.
+- otherwise an estimate, marked **~** in the list. It runs square to the plan along the floor, or along a cable path that goes its way, up or down to each end, with 10% slack.
 
 A length you type always wins. Two devices in one rack get none. Circuits follow when the equipment moves.
 
+### Draw the cables
+
+**Production ▸ Cable/Power Planning ▸ Draw Signal Circuits on Plan** draws a cable for each circuit linked at both ends, so that it counts in the [cable report](cables-power.md). Select circuits or devices first to draw only theirs. Each cable has its circuit's number and type, and follows the [cable path](cables-power.md#cable-paths-and-cable-areas) that goes its way, as long as that isn't more than about twice as far. With no such path it goes round walls and scenery where it can. Reshape it as you like: the circuit takes its length.
+
+Choosing it again draws only what is missing. Deleting a circuit leaves its cable. Long HDMI and DisplayPort runs usually need active or fibre cables, which aren't checked.
+
 ## Lists
+
+![A router matrix under a signal diagram](../images/new-routing.png)
 
 These reports follow the diagram. Place them like any other [report](paperwork.md).
 
 - **Signal Devices**: what to supply, by location, with its rack and unit.
-- **Signal Circuits**: the cable list, with anything to check.
+- **Signal Circuits**: the cable list, with names, formats, the stock lengths to pull and anything to check.
+- **Signal Checks**: what the Signal Patch window finds.
+- **Reference Distribution**: each reference generator and, set in beneath it, what it feeds in
+  turn, with the reference, circuit, cable and length. Devices with an unconnected reference
+  input are listed last.
+- **Router Matrix**: each router as a grid, with its inputs and what feeds them across, its outputs and where they go down, and × where an output takes an input.
+- **Video Outputs**: every output that makes a picture, such as a media server's, with its format, where its circuit goes and where the picture ends up.
+- **Port Use**: how many ports of each sort every device has, used and free.
 - **Rack List**: each rack from the top down, with its weight and power.
+
+A screen linked to a device in the diagram takes its sources in the **Video Signal Flow** report from there, back to where each picture is made. Link the screen to its LED processor, or to a device of its own with a data input.
+
+**Export…** in the Signal Patch window writes either list to Excel or CSV.
 
 ## Limits
 
 - Rack items are full width, and depth isn't checked.
-- An estimate knows nothing of walls, doors or cable paths; draw the cable where that matters.
+- An estimate knows nothing of walls or doors; draw the cable where that matters. A circuit takes one cable path at most, and the way to and from it isn't taken round walls.
 - In a `.vwx` export the diagram and racks go out as plain drawing.
 
 ---
 
 [Audio/Video tools](tools-audio-video.md) · [Cable/Power Planning tools](tools-cable-power.md) · [Network planner](network-planner.md)
+
+## Reference (genlock)
+
+In **Edit Ports…**, set what a generator's Sync outputs send under **Format**: **Black burst** at
+50 or 59.94, or **Tri-level** at any rate. Outputs left at **What it's fed** pass on what the
+device's own Sync input gets, so a distribution amp needs nothing set. The reference then shows
+on each Sync circuit, and **Locked To** in a device's Object Info names its generator.
+
+Signal Patch checks that:
+
+- each Sync input is connected, once the drawing has something to feed it;
+- a device sends pictures at a rate that locks to its reference (25 locks to 50; 59.94 doesn't);
+- a mixer or screen and the devices feeding it are locked to the same generator. A generator fed
+  by another counts as the same;
+- a source with no reference input is pointed out, so you can check that the device it feeds times it.
+
+Tick **Re-times Its Inputs** in Object Info for a device that takes pictures of any rate or timing, as many mixers and
+scalers do. Its sources then needn't share its reference.
+
+It doesn't work out timing offsets or cable delay.

@@ -58,17 +58,29 @@ apply; a numbering run is one undo step.
 
 ## Revisions
 
-The **Revisions** tab in the Rig Check window compares the rig now with an earlier state.
+The **Revisions** tab in the Rig Check window compares the lights, equipment and circuits now with an earlier state.
 
 1. Type a name and press **Take Snapshot** when you issue the plot. The snapshot is saved
    in the drawing (taking one is an undo step); a second snapshot with the same name
    replaces the first.
-2. Later, choose the snapshot and press **Compare**. Each row is a device that was
-   **Added** or **Removed**, **Moved** (more than 5 mm), **Re-patched** (universe or
-   address) or had its **Type changed** (type, fixture type or mode). Click a row to select
-   the device; double-click to zoom to it. A removed device cannot be selected.
+2. Later, choose the snapshot and press **Compare**, or press **File…** to compare with an
+   earlier copy of the drawing. Click a row to select what it is about; double-click to zoom
+   to it.
 3. **Place Clouds** draws a revision cloud, marked with the revision you type, round each
-   changed device on the active layer. All the clouds are one undo step.
+   change on the active layer. All the clouds are one undo step.
 
-Comparison matches devices by their identity in the drawing, so a device deleted and drawn
-again counts as one removed and one added.
+| Row | Means |
+|---|---|
+| Added, Removed | It is new, or gone |
+| Replaced | It was deleted and another of its kind drawn in the same place |
+| Moved, Turned, Resized | By more than 5 mm, or 0.1° |
+| Re-patched | A light's universe or address |
+| Type changed | A light's type, fixture type or mode |
+| Edited | Any other setting, with what it was and is: channel, colour, circuit, load, the port a circuit goes to |
+
+Truss, hoists, screens, loudspeakers, staging, scenery, power, cables and the signal flow
+diagram are all compared. Plain linework, notes, dimensions and sheets aren't, nor is where
+things are drawn on a signal diagram. A snapshot taken in 0.9.47 or earlier holds lights only.
+
+The **Drawing Changes** [report](paperwork.md) lists the changes since the last snapshot on a
+sheet, or as an Excel or CSV file.

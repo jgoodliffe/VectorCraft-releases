@@ -65,6 +65,9 @@ symbols, record formats and empty layers) and **Tools ▸ Compress Images…**.
   shadows. Turning off **View ▸ Show ▸ Show Light Beams** saves work.
 - Show less: **View ▸ Layer Options ▸ Active Only** (`⌥⌘3`), or hide layers and classes
   you don't need in 3D.
+- If the view's caption says **finest detail left out**, the drawing has more than one view can
+  hold (some three and a half million triangles, or about 450 detailed lights). Its smallest
+  faces are missing; everything else is there. Hide layers you don't need to see the rest.
 - Each view pane keeps its own copy of the model on the graphics card. On a large file use
   one pane or two, not four (**View ▸ Multiple View Panes**).
 - Lower **Curve resolution** in **VectorCraft Preferences ▸ Display**.

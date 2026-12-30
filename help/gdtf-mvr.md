@@ -166,6 +166,8 @@ Choose **File ▸ Export ▸ MVR…**. The **Export MVR** dialog has:
 | Truss: Export truss as GDTF | Each truss goes as a GDTF file with its model and weight (trusses with the same model share a file); otherwise as simple geometry. |
 | Mesh Quality | **Auto**, **Low**, **Medium**, **High** or **Very High**. Lower qualities thin the models for smaller files; Auto keeps light models whole and thins heavy ones. |
 
+A hoist on a bridle goes out at its own hook, with the bridle's legs as an object of their own beside it. Back in VectorCraft it is a bridle again.
+
 VectorCraft includes the original GDTF or generates one when needed. Gel colours travel
 as MVR colours. VectorCraft user data carries extra fields such as purpose and circuit.
 The export omits 2D graphics, annotations and paperwork.

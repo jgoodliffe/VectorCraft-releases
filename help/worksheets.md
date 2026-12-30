@@ -151,6 +151,9 @@ Errors show in the warning colour in the grid.
 A database row expands into one sub-row per object that matches its criteria. The sub-rows
 are numbered 2.1, 2.2 and so on, and the row's own line (marked ▾) holds its formulas.
 
+Click a sub-row to select its object in the drawing, or a summarised one to select its whole group. Double-click to zoom
+to it too. Sub-rows of what is selected are lit.
+
 1. Select a cell in the row.
 2. Turn on **Row N is a database row**.
 3. Set the criteria. An object must match all of them:
@@ -184,6 +187,7 @@ functions:
 | `C` or `CLASS`, `L` or `LAYER`, `T` or `TYPE` | Its class, layer and type |
 | `AREA`, `LENGTH` (or `PERIM`) | The area of a shape, the plan length of a line, wall, position or cable, or the perimeter of a closed shape |
 | `ROUTELENGTH` | Cable length in 3D with both connection tails, before slack. Use `=ROUTELENGTH(T="Cable")` outside the database to total all runs. |
+| `WEIGHT`, `WATTS`, `MODEL` | What a light, screen, projector, loudspeaker or signal device weighs (kg, or lb in a drawing in feet), draws and is. Cables and structures have a weight too. Empty where it isn't known |
 | `WIDTH`, `HEIGHT`, `X`, `Y` | Its plan size and insertion point |
 | `COUNT` (no arguments) | 1 for each object, so a total counts them |
 | `'Record'.'Field'` | A record field, for example `'Rigging Hire'.'Day Rate'`. Lighting device fields work the same way: `'Lighting Device'.'Channel'` |

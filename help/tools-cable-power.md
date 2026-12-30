@@ -18,7 +18,7 @@ Preferences:
 | Outputs (Dimmers for a rack) | How many circuits it has, 1–96 |
 | Each (racks) | Each dimmer's rating, 0.5–12 kW |
 
-The dialog also shows the name the next one gets and, for a rack, the dimmer it numbers from (after the highest rack's last). Put devices on it with **Production ▸ Cable/Power Planning ▸ Assign Selected Devices to Distributor Circuits**.
+The dialog also shows the name the next one gets and, for a rack, the dimmer it numbers from (after the highest rack's last). Put devices on it with **Production ▸ Cable/Power Planning ▸ Assign Selected Loads to Distributor Circuits**.
 
 ## Cable
 
@@ -45,7 +45,7 @@ Draws a cable run, or a cable path or cable area for cables to follow.
 
 Preferences:
 
-- Cable: the cable kind (16 A power, 32 A power, 63 A three-phase, Multicore (6 circuits), DMX, Ethernet, Audio (XLR), Video (SDI); picking one by hand sets the mode to Auto), **Run Height**, **Slack** (%), and the label the next cable gets.
+- Cable: the cable kind (16 A power, 32 A power, 63 A three-phase, Multicore (6 circuits), DMX, Ethernet, Audio (XLR), Video (SDI), HDMI, DisplayPort, Fibre, Speaker, RF (coax), Control; picking one by hand sets the mode to Auto), **Run Height**, **Slack** (%), **Loops** (spare at each end), and the label the next cable gets.
 - Cable Path: **Height**.
 - Cable Area: none.
 

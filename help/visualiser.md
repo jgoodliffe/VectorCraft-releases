@@ -78,6 +78,13 @@ drawing.
 their first shot; the others are under **Saved shots** in the right column, and a slow camera
 move is under **Camera path**.
 
+![The stadium production in 3D](../images/new-stadium.png)
+
+**File ▸ Demo Projects ▸ Stadium Production** is a plan rather than a show: a stage with a thrust,
+six LED walls, 200 lights on flown trusses, cameras, and the video, network and power behind them.
+Everything is linked, so move a truss, widen a wall or rename something and see it follow in the
+reports, the signal flow and the exports.
+
 **File ▸ Demo Projects ▸ DMX Scenery** is a different demo: a scenic panel that moves and glows
 with DMX, played from the Live Preview palette in the drawing (see [Live Preview](showcase.md)).
 
