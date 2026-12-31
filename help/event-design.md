@@ -165,6 +165,8 @@ Each command opens a small dialog, keeps its settings for next time, and makes i
 
 ![The Production ▸ Event menu](../images/event-design-menu.png)
 
+While one of these forms is open, the view shows the outline of what it will make.
+
 ### Create Room…
 
 Choose **Production ▸ Event ▸ Create Room…**. If a closed shape is selected, the walls follow it (**Footprint: from the selected shape**); otherwise type a **Width**, **Depth** and centre.

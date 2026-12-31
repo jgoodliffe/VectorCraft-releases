@@ -37,7 +37,7 @@ been checked with real hardware, the page says so.
 | Patch DMX | [Open the DMX Patch window](dmx-patch.md#open-the-dmx-patch-window), [Find and fix conflicts](dmx-patch.md#find-and-fix-conflicts) |
 | Make paperwork | [Generate Paperwork](paperwork.md#generate-paperwork), [Place a report in the drawing](paperwork.md#place-a-report-in-the-drawing) |
 | Print a sheet or make a PDF | [Sheet layers, printing and PDF](sheets.md), [Viewports](viewports.md) |
-| Export MVR to a console or visualiser | [Export an MVR file](gdtf-mvr.md#export-an-mvr-file), [Send to Vectorworks Vision](gdtf-mvr.md#send-to-vectorworks-vision), [MVR files and the console](consoles.md#mvr-files) |
+| Export MVR to a console or visualiser | [Export an MVR file](gdtf-mvr.md#export-an-mvr-file), [MVR files and the console](consoles.md#mvr-files) |
 | Send a patch to a console | [Send the patch to the console](consoles.md#send-the-patch-to-the-console) |
 | Preview the show lit | [Show the rig lit](showcase.md#show-the-rig-lit), [Open the Visualiser](visualiser.md#open-and-leave-it) |
 | Drive the preview from a console | [Run the rig from a console](showcase.md#run-the-rig-from-a-console), [Live DMX](live-dmx.md) |
@@ -141,6 +141,8 @@ been checked with real hardware, the page says so.
 - [Lasers](lasers.md): placing, ILDA, DMX, MVR, effects timeline, safety planning aid
 - [Water, flame and pyro effects](effects.md): jets, flame projectors, pyro, DMX and cues
 - [LED tape](led-tape.md): lay, feed, power, patch, order list, MVR and pixel map
+- [Festoon](festoon.md): swags, drops and canopies of lamps, with counts, load and pull
+- [Mirror ball](mirror-ball.md): full and half balls, their motors and weight
 - [Consoles and exchange](consoles.md): grandMA3, Eos, USITT, MVR-xchange
 - [GDTF and MVR](gdtf-mvr.md)
 
@@ -160,6 +162,7 @@ been checked with real hardware, the page says so.
 ## Interchange
 
 - [File formats at a glance](files.md)
+- [Show data as JSON](show-data.md)
 - [Vectorworks files](vwx.md)
 - [DWG and DXF](dwg-dxf.md)
 - [IFC](ifc.md)

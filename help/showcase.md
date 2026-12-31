@@ -217,7 +217,7 @@ A recording chosen here plays while the palette is showing.
 - [Live DMX](live-dmx.md)
 - [Cue stack and timecode](cue-stack.md)
 - [DMX patch](dmx-patch.md)
-- [GDTF and MVR](gdtf-mvr.md), for fixture modes and Send to Vectorworks Vision
+- [GDTF and MVR](gdtf-mvr.md), for fixture modes and sending the rig to another visualiser
 - [Photometrics](photometrics.md)
 - [Rendering](rendering.md) and [3D](3d.md)
 - [Palettes](palettes.md)

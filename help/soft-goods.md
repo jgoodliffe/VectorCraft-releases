@@ -93,6 +93,41 @@ To plan a drape made up of stock panels, set **Stock Drape Width** to the width 
 - **Total Drape Count** shows how many stock drapes make up its width with its fullness. Each half of a traveller is counted on its own.
 - **Show drape breaks** ticks across the line in plan where each drape meets the next.
 
+## Swags, tiebacks and trim
+
+![Swags with tails, an Austrian, a drape tied to one side, a pair tied back and one on a sagging wire](../images/soft-goods-dressed.png)
+
+**Form** in Object Info sets how the cloth is dressed:
+
+- **Straight** hangs plainly.
+- **Swags** drapes it in curves. Set how many in **Swags**, or leave 0 for one about every 1.5 m.
+- **Swags and Tails** adds a tail at each end, as long as **Tail Length**.
+- **Austrian** gathers it up on cords into scallops.
+
+**Gathered** is the extra cloth down its height that the swags take.
+
+A straight piece has these rows too:
+
+| Row | What it does |
+|---|---|
+| Tieback | Ties it back at **Tie Height**, in to **Tied Width** of its width. **Tied To** picks the start, the end or both sides. A curtain that opens from the centre is tied to both. |
+| End Height | Its height at the end of its line, for a bottom that slants. |
+| Pleat Spacing | From one fold to the next. |
+
+**Top Sag** lets the top hang down in the middle, as on a wire. **Trim** adds a band along the bottom in a colour of its own. For a valance, use a **Border**.
+
+![Drapes with swags, tiebacks and trim, from the front](../images/new-drapes.png)
+
+## Cloth to buy
+
+**Cloth** shows how much is sewn for the finished size: a 10 m by 5 m drape at 100 % fullness is 50 m² finished and takes 100 m². The weight goes by that.
+
+1. Type **Cloth Width**, the width of the cloth it is cut from.
+2. Type **Turnings**, what each cut has added for hems and pattern.
+3. Read **Cuts**: how many, how long each is and the length in all.
+
+The **Drape Schedule** lists the finished size, cloth, cuts and length of every piece, with totals for each cloth and height.
+
 ## Track
 
 Tick **On a curtain track** to hang the piece on a track along its line instead of tying it to a batten. The track is drawn dotted in plan, built in 3D along the full run, and its weight (2.5 kg per metre) is added. Travellers always draw their track in plan.
@@ -159,6 +194,8 @@ Soft goods are built as thin panels from their bottom to their top. Fabric with 
 
 ## Limits
 
+- Swags, tails and tiebacks are drawn for planning, not from a maker's pattern, and the cloth for them is an estimate. Trim and tiebacks add no weight, and the plan shows them as a plain drape.
+- **Cuts** leaves out tails.
 - There is no library of makers' fabrics: the fabric catalogue holds only what you save.
 - Hardware weights are typical values for the parts, not a maker's.
 - A piece has one straight or evenly bowed line; you cannot draw a soft goods run with corners.

@@ -10,7 +10,7 @@ These tools have no default keys; give them one in the Workspace Editor (see [Wo
 
 Pick what it is on the Tool bar, then click where its top left goes. Inputs run down the left, outputs and two-way ports down the right, each in the colour of its signal. Devices are named on from the others: Camera 1, Camera 2…
 
-The 34 generic kinds come first: cameras, control units, mixers, screen processors, routers, converters and more. Below
+The 37 generic kinds come first: cameras, control units, mixers, screen processors, routers, converters and more. Below
 them are makers' own devices, from Barco, Blackmagic Design, Brompton, NovaStar and others, with their ports, connectors,
 speeds, height, weight and power. Those figures come from each maker's sheet; what the maker doesn't publish is left
 empty, and hovering over a device says what to check. Set the rest in Object Info:
@@ -25,7 +25,7 @@ Removing a port or a device removes its circuits. The window says how many befor
 
 ### Your own devices
 
-Set up a device once, with its maker, model and ports, then press **Save to My Devices** in Object Info. It goes to the top of the Signal Device tool's list in every drawing, under its maker and model (or its type, when it has neither). Saving one of the same name replaces it. The tool's preferences list your devices, with ✕ to remove one; those already drawn stay as they are.
+Set up a device once, with its maker, model and ports, then press **Save to My Devices** in Object Info. It goes to the top of the Signal Device tool's list in every drawing, under its maker and model (or its type, when it has neither). Saving one of the same name replaces it. The tool's preferences list your devices, with ✕ to remove one; those already drawn stay as they are. **Save to File…** there saves them all to give to someone else, who picks **Add from File…**.
 
 ## Circuit
 
@@ -45,14 +45,29 @@ In **Edit Ports…**, video ports have three more settings:
 
 | Setting | Says |
 |---|---|
-| Up To | The fastest signal the port takes or gives: SD to 12G-SDI, HDMI 1.4 to 2.1, DisplayPort 1.1 to 1.4. Left at **Not known**, it is never checked |
+| Up To | The fastest signal the port takes or gives: SD to 12G-SDI, HDMI 1.4 to 2.1, HDBaseT 1.0 to 3.0, DisplayPort 1.1 to 1.4. On a fibre port it is the SDI it carries. Left at **Not known**, it is never checked |
 | Sends | For an output that makes its own picture: size, frame rate and interlaced or not. 59.94 and 60 are kept apart |
 | 3G | Level A or B, where an SDI port only does one |
 | Takes | The input an output sends, on a router or other device with several. **Straight Through** sets output 1 to input 1, 2 to 2, and so on |
 
+A **Patch Panel** (BNC, network, fibre, audio or DMX) joins each port on its back to the same number on its front. Whatever is plugged in is followed through it, and the cables on both sides are measured together against the longest run. Change which joins which under **Takes** in **Edit Ports…**.
+
 Tick **Passes Pictures On** in Object Info for a device whose video outputs send what it is fed. Routers, distribution amps and converters start with it. A format is then followed from its source through them, to every circuit it reaches. An output that **Takes** one input sends what that is fed. One that isn't set, on a device fed two different formats, gives none.
 
 HDMI and DisplayPort speeds are worked out for 8-bit colour with short blanking. Deeper colour needs more.
+
+## Network video
+
+A network port can send or take pictures as **NDI**, **NDI HX3**, **NDI HX2** or **ST 2110**. In **Edit Ports…**:
+
+1. On each sender's network port, choose the kind under **3G or Network** and its picture under **Sends**. A converter that passes on what it is fed needs no picture set.
+2. On each receiver's port, choose the kind, then tick the pictures it takes under **Takes**. It can take several, and can send one of its own as well.
+3. Set **Up To** to each port's link speed, on the switches too, so that links can be checked.
+4. Draw the network circuits as usual, through as many **Network Switch** devices as there are.
+
+Select a circuit to see the most **Network Video** it has to carry each way. [Signal Patch](#signal-patch) reports a link that carries more than its slower end can, a picture with no way to its receiver, and ST 2110 set against NDI. The **Network Video** report lists every picture, who takes it, its rate and the circuits it goes over.
+
+The figures are planning estimates of the video alone. NDI's are the most its makers publish at 50 and 60 pictures a second. Slower pictures are given the next figure up, and there is none above UHD. Each NDI receiver is counted as a copy of its own. ST 2110 is worked out for uncompressed 10-bit 4:2:2, and shared by its receivers. Leave room for sound, control and other traffic.
 
 ## Signal Patch
 
@@ -65,10 +80,10 @@ To patch several at once, choose the devices to go **From** and **To**, how many
 **Checks** lists what to look at, worst first. Click one to select it; double-click to go to it.
 
 - **Errors:** a format too fast for a port, different signals, a circuit running the wrong way, 3G levels that differ, a signal that goes round in a loop.
-- **Warnings:** an output that takes an input nothing feeds, different connectors, a number used twice, a run over the limit, a size that isn't standard SDI, a screen or router with nothing feeding it, a mixer fed two frame rates, a sync input with no reference when there is one in the diagram.
-- **Notes:** a source that nothing takes, a router output in use that isn't set to an input.
+- **Warnings:** an output that takes an input nothing feeds, different connectors, a number used twice, a run over the limit, a size that isn't standard SDI, a screen or router with nothing feeding it, a mixer fed two frame rates, a sync input with no reference when there is one in the diagram, an LED processor sent more pictures a second than the **Frame Rate** its walls are planned for.
+- **Notes:** a source that nothing takes, a router output in use that isn't set to an input, an LED wall with more pixels than any picture sent to its processor.
 
-**Longest Runs** sets the limit for each signal. Network cable starts at 100 m and DMX at 300 m, from their cabling standards. The rest have none until you set your cable's own.
+**Longest Runs** sets the limit for each signal. Network cable and HDBaseT start at 100 m and DMX at 300 m, from their standards. HDBaseT reaches less with 4K on some cable. The rest have none until you set your cable's own.
 
 The checks read only what is in the diagram. They don't replace a test with the real equipment.
 
@@ -80,7 +95,32 @@ Click where the rack's top left goes. The Tool bar picks **Front**, **Rear** or 
 
 Fill it in Object Info. **Put In** lists the devices of the diagram that go in a rack and aren't in one yet, then blank and vent panels, shelves, drawers, patch panels and power strips. Each goes in the highest free space; change its unit (**U**, counted from the bottom) to move it, or tick **Rear** to fix it to the rear rails. ✕ takes it out.
 
-A device's own height, weight and power are set in its Object Info; a height of 0 keeps it out of racks. The heights the generic devices start with are only typical, so check the real one. Object Info warns when two things are in the same place, something is past the end of the rack, or the load is more than it holds.
+A device's own height, depth, weight and power are set in its Object Info; a height of 0 keeps it out of racks. Two devices with **Half Width** ticked go side by side in one unit, and **Right** swaps the side. The heights the generic devices start with are only typical, so check the real one. Object Info warns when two things are in the same place, something is past the end of the rack, or the load is more than it holds. With a **Depth** for the rack and its devices, it also warns when one is too deep, or two back to back don't both fit. Give depths with the plugs and cables included. **Free** lists the empty units.
+
+Devices of the [Network Planner](network-planner.md) go in racks too, once they have a height in Object Info. In a rack they are part of its load on the power plan.
+
+### A rack on the plan
+
+Press **Stand on Plan** in the elevation's Object Info, then click where the rack goes. It stands there in plan and in 3D with its equipment at the right heights, front and rear, and follows its elevation from then on. The arrow in plan points out of the front. Its devices then have a place for [lengths from the plan](#lengths-from-the-plan), and the [clash check](lighting-checks.md#clashes) includes it.
+
+Object Info sets its width, castors and rotation. Its name, height and empty weight come from the elevation, and its depth too when one is set there. A device with no depth is drawn shallow. The frame is a plain one, not a maker's.
+
+**Production ▸ Structures & Grip ▸ Equipment Rack** places an empty one. To fill it, draw its elevation and press **Choose…** beside **On Plan**.
+
+## Add the screens
+
+**Production ▸ Cable/Power Planning ▸ Add Screens to Signal Diagram** draws the selected LED walls and other screens, or all of them when none is selected. For an LED wall it uses the wall's [processor, first port and backup](led-walls.md) to add:
+
+- a device for the wall, linked to it on the plan, with an input for each data run and each backup;
+- its processor, unless the diagram has one of that name;
+- the data distributors a maker's processor needs, such as Tessera XDs after a Tessera SX40. Ports count through them in turn, so port 11 is the first output of the second;
+- the source of its picture, from the wall's **Sources** in Object Info. `File: Media Server` takes that device's next free output that fits, and `File: Media Server / DP Out 2` takes that one. A name that isn't in the diagram becomes a new device. NDI and CITP sources are left out.
+
+A projection screen gets a projector and a monitor gets a monitor, linked to it on the plan and fed from its **Sources** in the same way. Those without a source are left out. So are projectors drawn on their own, which have no **Sources**.
+
+A wall with no processor takes the one it is wired to, or gets one of its own.
+
+Devices and circuits that are there already are kept, so choose it again after changing a screen. Circuits a change leaves behind aren't removed. The message at the bottom says when something couldn't be joined, such as a port that is in use.
 
 ## Lengths from the plan
 
@@ -111,17 +151,22 @@ These reports follow the diagram. Place them like any other [report](paperwork.m
 - **Reference Distribution**: each reference generator and, set in beneath it, what it feeds in
   turn, with the reference, circuit, cable and length. Devices with an unconnected reference
   input are listed last.
+- **Reference Diagram**: the same drawn from left to right, with the circuit, cable and length on
+  each run. A device that won't lock is outlined in red and the reason is given underneath.
 - **Router Matrix**: each router as a grid, with its inputs and what feeds them across, its outputs and where they go down, and × where an output takes an input.
 - **Video Outputs**: every output that makes a picture, such as a media server's, with its format, where its circuit goes and where the picture ends up.
+- **Network Video**: every picture on the network, who takes it, the most it needs and the circuits it goes over.
 - **Port Use**: how many ports of each sort every device has, used and free.
-- **Rack List**: each rack from the top down, with its weight and power.
+- **Rack List**: each rack from the top down, with its weight, power and free units.
+- **Rack Wiring**: every circuit and network cable that starts or ends in a rack, with the rack and unit of its other end.
 
-A screen linked to a device in the diagram takes its sources in the **Video Signal Flow** report from there, back to where each picture is made. Link the screen to its LED processor, or to a device of its own with a data input.
+A screen linked to a device in the diagram takes its sources in the **Video Signal Flow** report from there, back to where each picture is made. Link the screen to its LED processor, or to a device of its own with a data input. The picture is followed back through processors and data distributors.
 
 **Export…** in the Signal Patch window writes either list to Excel or CSV.
 
 ## Limits
 
+- Network video takes the way with the fewest circuits. Multicast NDI and spare paths aren't worked out.
 - Rack items are full width, and depth isn't checked.
 - An estimate knows nothing of walls or doors; draw the cable where that matters. A circuit takes one cable path at most, and the way to and from it isn't taken round walls.
 - In a `.vwx` export the diagram and racks go out as plain drawing.

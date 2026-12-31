@@ -28,6 +28,9 @@ format, the menu item for it, and where to read more.
 | STL | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **STL 3D Model…** | [3D models](3d-formats.md) |
 | FBX | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **FBX 3D Model…** | [3D models](3d-formats.md) |
 | 3D Studio `.3ds` | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **3DS 3D Model…** | [3D models](3d-formats.md) |
+| DXF, 3D | **DXF or DWG…** | **DXF 3D Model…** | [3D models](3d-formats.md) |
+| Screens as UV-mapped OBJ, with a list | | **Screens for Media Servers (OBJ)…** | [LED walls](led-walls.md#screens-for-a-media-server) |
+| Equipment and connections: JSON | | **Show Data (JSON)…** | [Show data](show-data.md) |
 | Instrument data: CSV, Excel `.xlsx` and `.xls` | **Instrument Data (CSV, Excel)…** | **Instrument Data (Excel, CSV)…** | [Paperwork](paperwork.md) |
 | Lightwright XML | **Lightwright XML…** | **Lightwright XML…** | [Paperwork](paperwork.md) |
 | ETC Eos patch CSV | | **ETC Eos Patch (CSV)…** | [Paperwork](paperwork.md) |
@@ -36,7 +39,7 @@ format, the menu item for it, and where to read more.
 | Any report: Excel `.xlsx`, CSV | | **Report (Excel, CSV)…** | [Paperwork](paperwork.md) |
 | Cable list: Excel `.xlsx`, CSV | | **Cable List (Excel, CSV)…** | [Cables and power](cables-power.md) |
 | Record data CSV | **Tools ▸ Database ▸ Import Records from CSV…** | **Tools ▸ Database ▸ Export Records to CSV…** | [Records](records.md) |
-| Worksheets: CSV, Excel `.xlsx` | **File ▸ Import ▸ Worksheet…** (also `.xls`, tab-separated, DIF, SYLK) | **File ▸ Export ▸ Worksheet…** (CSV, tab-separated, `.xlsx`) | [Worksheets](worksheets.md) |
+| Worksheets: CSV, Excel `.xlsx` | **File ▸ Import ▸ Worksheet…** (also `.xls`, tab-separated, DIF, SYLK) | **File ▸ Export ▸ Worksheet…** (CSV, tab-separated, `.xlsx`, PDF) | [Worksheets](worksheets.md) |
 
 ![File ▸ Export: every format VectorCraft writes](../images/files-menu-export.png)
 
@@ -46,7 +49,7 @@ format. See [Opening files](opening-files.md).
 
 ## Export options
 
-DXF, DWG, Vectorworks, SVG, IFC, MVR, glTF, OBJ, STL, FBX and 3DS ask a few questions
+DXF, DWG, Vectorworks, SVG, IFC, MVR, glTF, OBJ, STL, FBX, 3DS, DXF 3D, show data and screens for media servers ask a few questions
 before they write the file. The choices are kept until you quit.
 
 Every one of these dialogs starts with **What to export**:
@@ -65,6 +68,7 @@ Then come the format's own options:
 | Vectorworks | Sheet layers with their viewports; record data attached to objects. See [Vectorworks files](vwx.md). |
 | SVG | Black and white. |
 | OBJ, STL | Units and up axis. See [3D models](3d-formats.md). |
+| Screens for media servers | A file for each screen or one for all; units and up axis. See [LED walls](led-walls.md#screens-for-a-media-server). |
 | glTF, FBX, 3DS | Fixed units and axes, stated in the dialog. |
 | IFC | None beyond the scope; the schema is IFC4. |
 | MVR | Layer, object types, model format, GDTF updates, truss as GDTF, mesh quality. See [GDTF and MVR](gdtf-mvr.md). |

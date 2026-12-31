@@ -89,7 +89,7 @@ look is numbered.
 ## Export a 3D model
 
 1. Choose one of **File ▸ Export ▸ glTF 3D Model (GLB)…**, **OBJ 3D Model…**,
-   **STL 3D Model…**, **FBX 3D Model…** or **3DS 3D Model…**.
+   **STL 3D Model…**, **FBX 3D Model…**, **3DS 3D Model…** or **DXF 3D Model…**.
 2. In the export dialog, choose **What to export**: visible objects, all objects, or the
    selection (see [File formats](files.md)).
 3. Set the units (where the format lets you):
@@ -101,6 +101,7 @@ look is numbered.
    | glTF | Metres, Y up, as glTF requires |
    | FBX | Millimetres, Z up, stated in the file, so 3D programs convert |
    | 3DS | Millimetres, Z up |
+   | DXF | **Layers** (one for each class, design layer, or both), **Units** (Millimetres to start) and **Up axis** (**Z up (CAD)** to start) |
 
 4. Click **OK** and choose where to save.
 
@@ -120,18 +121,18 @@ lines, text, dimensions) and the ground are not included.
 | FBX | One model per object, with its geometry and a material of its colour or its drawing material. A material with pictures gets a UV layer and the pictures embedded, on the diffuse colour and normal map slots. |
 | STL | One mesh of triangles; no colours. |
 | 3DS | One mesh; no object names or colours. A material with a picture goes out as a textured material with mapping coordinates, and the picture is saved beside the `.3ds`. |
+| DXF | A polyface mesh for each colour of each object, on AutoCAD layers, with true colour and transparency. A large mesh goes out in several parts. AutoCAD 2004 text format, for CAD programs that don't read the others. The plan and sheets go out with [DXF…](dwg-dxf.md) instead. |
 
 ### What doesn't go out (yet)
 
-- Image fills of 2D shapes. 3DS and STL carry no normal or roughness maps. FBX has no standard roughness slot, so the roughness map goes out on a property only VectorCraft reads (the roughness value itself goes out as shininess). The coordinates follow the object's texture mapping (its projection, offset, turn, stretch and flip, or the coordinates an imported mesh came with); a mapping that wraps round an object is unwrapped across its seam, so one triangle never spans the whole picture.
+- Image fills of 2D shapes. 3DS, STL and DXF carry no normal or roughness maps. FBX has no standard roughness slot, so the roughness map goes out on a property only VectorCraft reads (the roughness value itself goes out as shininess). The coordinates follow the object's texture mapping (its projection, offset, turn, stretch and flip, or the coordinates an imported mesh came with); a mapping that wraps round an object is unwrapped across its seam, so one triangle never spans the whole picture.
 - Light beams, light sources, cameras and animation.
 - Live objects: everything goes out as plain meshes.
 
 ## Tips
 
 - For a visualiser that reads MVR (Vision, Capture, grandMA3 and others), send MVR: it
-  carries the fixtures with their patch and focus, not just their shape. **File ▸ Send to
-  Vision** does it in one step. See [GDTF and MVR](gdtf-mvr.md).
+  carries the fixtures with their patch and focus, not just their shape. See [GDTF and MVR](gdtf-mvr.md).
 - For 3D printing a model of the set, export STL in millimetres with Z up, and export
   **Selected objects only** to print one piece.
 - When a program shows an OBJ in grey, check that the `.mtl` file is next to the `.obj`; when it shows a textured one flat, check the picture files saved with them are there too. Importing works the same way: keep the pictures in the folder of the model file.
@@ -140,6 +141,7 @@ lines, text, dimensions) and the ground are not included.
 
 - Imported materials keep what is listed under Materials and pictures above; the rest of a material is not read.
 - glTF, FBX and 3DS units and axes are fixed on export.
+- A DXF 3D model carries no object names or pictures.
 - 3DS and STL exports carry no colours or names (a 3DS carries textured materials).
 
 ## See also

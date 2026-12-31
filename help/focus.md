@@ -148,7 +148,7 @@ unit on the chart has shutter cuts. See [Paperwork](paperwork.md).
   pan, tilt, level and colour back onto patched devices, as one undo step. Tick **Pan /
   Tilt**, **Level**, **Colour** and **Clear Focus** to choose what it writes. See
   [Live Preview](showcase.md).
-- **File ▸ Send to Vectorworks Vision** exports the drawing as MVR with its focus points. Focus
+- **File ▸ Export ▸ MVR…** sends the drawing with its focus points. Focus
   changed in a console or visualiser comes back through MVR-xchange or MVR import,
   matched by ID. See [GDTF and MVR](gdtf-mvr.md).
 

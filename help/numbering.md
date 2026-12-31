@@ -17,7 +17,12 @@ Numbering tool.
    - **Left → Right** or **Right → Left**: position by position (in the order the
      positions were drawn), across each one. Loose devices come last, row by row from the
      bottom of the plan.
+   - **Upstage → Downstage** or **Downstage → Upstage**: the same, but up and down the plan,
+     for booms, ladders and side pipes.
    - **Drawing order**: the order the devices were placed.
+
+   When a [stage](stage-assembly.md) is turned from the plan, **Follow the turned stage** takes left, right,
+   upstage and downstage from the nearest one.
 5. Click **Number Selected Devices**.
 
 The whole run is one undo step. The status bar says how many devices (and accessories)
@@ -37,6 +42,8 @@ Each field in the run has its own box:
 | Prefix, Suffix | Text before and after each value (`FOH-1`, `12A`). |
 | Sequence | **1, 2, 3** or **A, B, C** (letters run A … Z, then AA, AB…). |
 | Skip devices that already have a value | Leaves devices with something in this field alone; the count doesn't move on for them. |
+| Skip values already in use | Steps past values that lights outside the run have. A unit number only counts on the same position, and a circuit number under the same circuit name. The preview says who holds each one. DMX addresses always do this, unless you allow overlaps. |
+| Range by type | Pick a type to give it numbers of its own, such as 101 to 199 for spots and 201 to 299 for washes. Each range counts apart, and a device past the end of its range keeps what it had. Types not listed start at **Start at**. Not for DMX addresses. |
 | Limit: Up to | Highest value. Then **Wrap to start** goes back to the start value, or **Stop numbering** stops this field for the rest of the run. |
 
 Under the box, "Gives 1, 2, 3, …" shows the first values the field will give.

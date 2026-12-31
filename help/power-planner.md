@@ -23,6 +23,10 @@ are replaced. **Export…** writes one. **Place selected** copies the item into 
 places one, so the file stays complete without your library. Ways may differ in rating; a
 way is overloaded against its own rating.
 
+A **Breakout** also has a weight and the length of its tails. Breakouts from the library are in the **Breakout**
+menu of a [cable](cables-power.md)'s Object Info, so one can be fitted to the end of a multicore and counted in the cable
+inventory and the Electrical Kit List. The cable keeps the breakout as it was when you chose it.
+
 ## Power-patch
 
 **Power-patch unpatched loads** puts each load that is not yet on a way onto a distro:
@@ -30,6 +34,13 @@ way is overloaded against its own rating.
 - Devices on one hanging position stay together on the nearest distro with room.
 - A position too big for any one distro is split, each load going to the nearest with room.
 - Each load goes on the least-loaded leg, so L1, L2 and L3 stay balanced.
+- A rack is one load of all the devices in it. A signal device outside a rack is a load of its own, or none when it stands for something on the plan that has its own. Link the rack or device to the plan (**On Plan**) so the nearest distro is found.
+- **Hoist motors** are loads once **Motor Voltage** and **Motor Current** are typed in Object
+  Info. A three-phase motor goes only on a way that gives three phases, and nothing else is
+  put there. Tick **3-phase** on a kit item's output row (the starter kit has an **8-way Motor
+  Distro**), or **Three-phase outputs** on a distributor in Object Info. Every motor counts as
+  running at once, and the starting current is an estimate.
+- A network device is a load once its **Mains Power** is typed in Object Info. Leave it at 0 when the device runs over PoE.
 - Loads with no wattage are skipped and listed as warnings. Dimmer racks and supplies are not used.
 
 The whole patch is one undo step.
@@ -90,16 +101,33 @@ How it is worked out, so you can check it:
 
 The planner flags overloaded ways, overloaded legs, phase imbalance (percent between the
 busiest and quietest leg), neutral current (percent of the phase rating; resistive estimate),
-a generator over its kVA, fixtures without a wattage, loads on unknown ways, and more kit
-used than owned. Thresholds are settable.
+a generator over its kVA, fixtures without a wattage, loads on unknown ways, a hoist motor or LED wall for a voltage its distributor doesn't give, and more kit
+used than owned. Thresholds are settable. Set **Load limit** under 100 % to be told when a way,
+leg or generator carries more than that share of its rating, and to have circuits filled no
+further. Click a warning to select what it is about; double-click to zoom to it.
+
+## Power factors
+
+**Power Factors and Diversity** lists each kind of equipment that draws power. Type the maker's power factor to work out its amps from
+it: a 900 W light at 0.9 draws 4.35 A at 230 V. Its watts stay the same and its kVA goes up, all the way to the
+generator. Left at **Distributor's**, it takes the power factor of the distributor it is on. Hoists aren't listed, as
+their figures are already volts times amps.
+
+## Diversity
+
+Not everything runs at once. Under **Power Factors and Diversity**, set **Runs at Once** for a kind of equipment to ease what distributors, feeders and generators carry. Each output still counts all of what is on it, because any
+one circuit can run flat out. A distributor eased this way gets a note of its running and connected kW. How far to go is for the
+qualified person who checks the design.
 
 ## Sheets
 
-**Place Power Sheet**, **Place Power Cable Schedule** and **Place Power One-Line Schematic**
+**Place Power Sheet**, **Place Power Cable Schedule**, **Place Power One-Line Schematic** and **Place Electrical Kit List**
 put live tables and a drawing on the active layer, which can be a sheet layer. The sheet has
-each distro's leg amps, neutral, kW, ways used, totals and the kit list; the cable schedule
+each distro's leg amps, neutral, load (its busiest leg, or a generator's kVA, as a share of the rating), kW, ways used, totals and the kit list; the cable schedule
 has each feeder, its length, the stock length to cut, its size, current and voltage drop, a
-cut list and the circuits with drawn cables.
+cut list and the circuits with drawn cables. The kit list has the distributors, breakouts, mains cables and feed adaptors to send,
+with what you own and what is short. Feeders not drawn as cables are listed at their planned length, and circuits with no
+drawn cable aren't counted.
 
 The one-line schematic is a box per supply and distro. Under its name, leg amps and power, each
 way in use has a line with a circuit breaker symbol, its number (the dimmer number on a rack),

@@ -25,6 +25,15 @@ sheet layer…**. Type the sheet number, name and paper there. See [Viewports](v
 both viewports, and works out the scales. See
 [Viewports](viewports.md#a-plot-sheet-and-a-model-sheet).
 
+**Several at once**: **View ▸ New Sheets…** makes a sheet for each line of a list, such as
+`LX-2 Section`. A line with no number takes the next free one.
+
+**From a template**: open **Keep This Drawing's Sheets as a Template** in the same window, tick
+the sheets, name them and click **Save**. In another drawing, pick the template beside **From**.
+Its sheets come in with their title blocks and viewports, on free sheet numbers. Viewports show
+the design layers of the same names. **Fit viewports to this drawing** centres each one on what
+it shows, at the largest usual scale; turn it off to keep the template's scales.
+
 **In Tools ▸ Organization…**: the Sheet Layers tab has **New…**, **Duplicate** (copies the
 sheet and what is on it) and **Delete**.
 
@@ -137,15 +146,44 @@ printers are found, the dialog says so; use Open in Preview.
 
 - **PDF**: **One file for all the sheets** or **One file per sheet**.
 - **Images, one per sheet**, with the same resolution and format choices as Export Image.
-- **DWG of the drawing** and **Vectorworks (.vwx) of the drawing**.
+- **DWG** and **DXF**: **One file of the drawing**, or **One file per sheet**, each with the model
+  and that sheet's layout.
+- **Vectorworks (.vwx) of the drawing**.
 - **Saved views**: tick views to send each as a PDF of the drawing as that view shows it
   (or of its sheet, if the view's active layer is a sheet). A view that holds a 3D view is
   sent as that view, fitted to one page whose size you choose beside **Page for 3D views**
   (A3 landscape to begin with). Wireframe, hidden-line and shaded views go as line and
   colour drawings; a Lit view is rendered into a picture, which takes a moment.
 
-Tick the sheets, choose what to write, click **OK** and pick a folder. Files are named
-after the drawing and each sheet or view, for example `Hamlet - LX-1 Lighting Plot.pdf`.
+- **Worksheets**: tick worksheets to send each as an Excel workbook.
+
+Tick the sheets, choose what to write, click **OK** and pick a folder. Nothing already there
+is replaced: a file whose name is taken gets a number.
+
+**File names** is `{drawing} - {sheet}` to begin with, for example
+`Hamlet - LX-1 Lighting Plot.pdf`. Type your own from these words:
+
+| Word | Filled in with |
+|---|---|
+| `{drawing}` | The drawing file's name |
+| `{show}` | The show name |
+| `{sheet}` | The sheet's number and title, or the saved view's or worksheet's name |
+| `{number}`, `{title}` | The sheet's number and title apart |
+| `{rev}` | The last revision in the drawing's list |
+| `{date}` | Today, as 2026-12-30 |
+| `{set}` | The publish set, with **Publish All Sets** |
+
+A word with nothing in it is left out, with the dash or bracket that joins it on.
+
+- **In a folder "Rev B"** puts the issue in a folder for the drawing's last revision, so each
+  revision keeps its own.
+- **Keep a publish log** adds each file to `Publish Log.csv` in the folder you choose: when,
+  what is in it, its revision and its set.
+
+- **Transmittal** adds a PDF that lists the files and what is in each, with the show, client,
+  revision and date.
+
+A publish set keeps all of these choices.
 
 ![The Publish dialog](../images/sheets-publish.png)
 

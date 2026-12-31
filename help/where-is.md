@@ -116,7 +116,7 @@ and tools. If you know the Vectorworks name, this table gives ours.
 | Cue list, Timecode | **Cue stack and timecode** | [Cue stack and timecode](cue-stack.md) |
 | Lit view, Show mode, Design mode | **View ▸ Render Style ▸ Lit (Live Preview)** | [Live Preview](showcase.md) |
 | Record DMX | **Production ▸ Live Preview ▸ DMX Recording** | [Live Preview](showcase.md#record-and-play-back-dmx) |
-| Send to a visualiser | **File ▸ Export ▸ MVR…**; **File ▸ Send to Vision** | [GDTF and MVR](gdtf-mvr.md) |
+| Send to a visualiser | **File ▸ Export ▸ MVR…** | [GDTF and MVR](gdtf-mvr.md) |
 | Console patch, Eos, grandMA | **File ▸ Export** items for ETC Eos and grandMA patch files; **File ▸ Import ▸ Console Patch…** | [Consoles and exchange](consoles.md) |
 | MVR import and export | **File ▸ Import ▸ MVR…**; **File ▸ Export ▸ MVR…** | [GDTF and MVR](gdtf-mvr.md) |
 | Camera, Viewpoint, Walkthrough | **Camera** tool; **Window ▸ Palettes ▸ Walkthrough & Camera Paths** | [Walkthroughs](walkthroughs.md) |

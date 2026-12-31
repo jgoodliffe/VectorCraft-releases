@@ -37,6 +37,8 @@ The mode bar holds the settings for new tags:
 | **Shows** | A preset pop-up and the template text. In the mode bar the lines of the template are typed on one line, separated by `\|`. |
 | Shape | None, Box, Rounded Box, Circle or [QR Code](#qr-code-labels). |
 | **Text** | The printed text height in mm (0.5 to 20; 2.5 by default). For a QR code this is **Code**, its printed width (20 by default). |
+| Text style | The typeface, bold, italic, how lines of different lengths line up, and the tag's own colour and fill. Shown as the typeface's name. |
+| **In 3D** | [Shows the tag in 3D views too](#show-tags-in-3d-views). |
 | **Leader** | Draws a line from the tag to the object. |
 | Leader end | None, Arrow or Dot (shown when Leader is on). |
 | **Shoulder** | The leader comes in level to the side of the tag (shown when Leader is on). |
@@ -111,7 +113,7 @@ Select a tag to see its fields in **Object Info**:
 | Preset | Puts a preset template in Shows. |
 | Shows | The template, on as many lines as you like. |
 | Add Field… | Adds a field on a new line: Name, Class, Layer, Type, every device field and every field of every record format in the document. |
-| Shape, Text Size (mm), Leader, Leader end, Shoulder | As in the mode bar. |
+| Shape, Text Size (mm), Text Style, In 3D Views, Leader, Leader end, Shoulder | As in the mode bar. |
 | Offset X, Offset Y | Where the tag sits from its object. |
 
 You can also drag a tag with the Selection tool. It keeps that offset when its object moves.
@@ -127,7 +129,7 @@ New tags go in the class set for data tags in **File ▸ Document Settings ▸ P
 
 ## Share settings with a tag style
 
-A tag style holds a template, shape, text size, leader, leader end and shoulder. Every tag of a style changes when any one of them is changed.
+A tag style holds a template, shape, text size, text style, leader, leader end and shoulder, and whether its tags show in 3D views. Every tag of a style changes when any one of them is changed.
 
 To make a style:
 
@@ -165,9 +167,18 @@ The tag lives on the sheet layer. Its leader follows the object where the viewpo
 
 Magic sheets use the same kind of tag, pinned in place with no leader, to show each device's channel. See [Paperwork](paperwork.md).
 
+## Show tags in 3D views
+
+Tick **In 3D** in the mode bar, or **In 3D Views** in Object Info. The tag stands upright over the top of its object, with its leader coming down to it, whichever way you look.
+
+- On screen, a tag that would cover a nearer one is left out until you zoom in. 3D viewports on sheets print every tag, stacked where they would overlap.
+- A tag disappears with its object: when its layer or class is hidden, or a clip cube or section cuts it away.
+- Tags on sheets and magic sheet tags stay flat.
+
 ## Limits
 
-- A tag's outline, text and leader take its pen colour and line weight, and its fill (white when it has none), from the **Attributes** palette like other objects. There is no font or text alignment setting, and a tag style doesn't hold colours.
+- A tag with no colour or fill of its own takes them from the **Attributes** palette, white when it has no fill. Its line weight always comes from there. A QR code is always black on white.
+- In 3D, tags are drawn over scenery in front of their object, and their offset in plan isn't used.
 - `#Area#` works on closed drawn shapes only; there are no wall, space or slab area fields.
 - Fields can't do arithmetic or formatting (no prefixes or rounding rules per field).
 

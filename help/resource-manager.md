@@ -164,9 +164,10 @@ equipment that comes with VectorCraft:
 | **Lighting Fixtures** | Adds it as a fixture type, with its DMX modes, and picks the Lighting Device tool |
 | **Truss** | Sets the Truss tool to that model's profile and width |
 | **Hoists** | Sets the Hoist tool to that model's rated load |
-| **Stage Decks** | Sets the Stage Deck tool's unit to that deck's size |
+| **Stage Decks** | Sets the Stage Deck tool to build from that deck: its size, thickness, weight and rated load |
 | **Loudspeakers** | Sets the Loudspeaker tool to that model |
 | **LED Tiles** | Sets the Video Screen tool to an LED wall of that tile |
+| **Network Devices** | Carries a maker's switch, DMX node or processing unit to the drawing: see [the Network Planner](network-planner.md) |
 | **Projectors** | Sets the Video Screen tool to a projection screen with that projector's throw ratio |
 | **Symbols** | Generic plan symbols (people, furniture, risers, consoles, backline…); adds it and places it |
 
@@ -191,6 +192,8 @@ preferences, not in the drawing.
 
 The figures are for planning; check the maker's current figures before rigging or
 powering anything.
+
+The **Edit** menu beside a category adds equipment of your own: see [Your own equipment](video.md#your-own-equipment).
 
 ![Robe fixtures in the Libraries tab](../images/resource-manager-library.png)
 
@@ -238,8 +241,9 @@ libraries and imports symbols, fills, line types and record formats from them. S
 ## Purge unused resources
 
 **Tools ▸ Purge…** lists what nothing in the drawing uses: **Classes**, **Symbol
-definitions**, **Record formats** and **Empty design layers**, each with the names. Untick
-any group to keep it, then click **Purge**. Undo puts them back.
+definitions**, **Record formats**, **Empty design layers** and **Fixture types** no light has,
+each with the names. Untick any group to keep it, then click **Purge**. Undo puts them back.
+A fixture type's own plan symbol goes with it when nothing else draws it.
 
 The None and Dimension classes, the active class and the classes the Spotlight objects
 are set to use are never purged, nor the last design layer or a layer a viewport or

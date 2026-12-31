@@ -40,6 +40,12 @@ To change a type's data (names, physical data, modes, channels, wheel slots), se
 device of that type and click **Edit GDTF Data…** in Object Info; see
 [Lighting devices](lighting-devices.md).
 
+To save a light's type as a `.gdtf` file of its own, select one or more lights and choose
+**Production ▸ GDTF ▸ Export GDTF of Selected Lights…**, or click **Export…** in Object Info.
+A type that came from a GDTF saves that file, with any edits you made. For any other type
+VectorCraft writes one: its modes and channels, with a plain body in place of a 3D model.
+Several types go in one folder, and no file already there is written over.
+
 ## Add fixture types from GDTF Share
 
 ![The GDTF Share window before signing in](../images/gdtf-mvr-share.png)
@@ -141,6 +147,7 @@ import, or **Cancel** to leave the drawing as it was. You can change a type late
 ## Lasers, LED walls and aiming in MVR
 
 - **Lasers** go out as fixtures with a generated GDTF and come back as lasers ([Lasers](lasers.md)).
+- **LED tape** goes out as a fixture for each feed or universe and comes back as tape ([LED tape](led-tape.md#export)).
 - **Water jets, flame projectors and pyro** go out as fixtures with a generated GDTF per kind and come back as effect devices with their type, DMX patch and settings ([Effects](effects.md#mvr)).
   That GDTF has not yet been opened in another program.
 - **LED walls** keep their tile, pitch, bow, omitted panels and data and power setup
@@ -165,6 +172,13 @@ Choose **File ▸ Export ▸ MVR…**. The **Export MVR** dialog has:
 | GDTF: Update GDTF files | See below. |
 | Truss: Export truss as GDTF | Each truss goes as a GDTF file with its model and weight (trusses with the same model share a file); otherwise as simple geometry. |
 | Mesh Quality | **Auto**, **Low**, **Medium**, **High** or **Very High**. Lower qualities thin the models for smaller files; Auto keeps light models whole and thins heavy ones. |
+
+**Scene Objects** are everything else with a 3D body: stages, decks, walls, floors, roofs, tents and site items, truss
+structures, drapes, seating, loudspeakers, projectors, cameras, mirror balls, festoon and equipment. Other programs read
+them as plain geometry. Back in the drawing they came from they stay as they were; in a new drawing they are 3D objects.
+
+**Not in the file** lists what MVR has no place for, such as cables and dimensions. **Select Them** closes the dialog and
+selects them. The other CAD and 3D exports have the same list.
 
 A hoist on a bridle goes out at its own hook, with the bridle's legs as an object of their own beside it. Back in VectorCraft it is a bridle again.
 
@@ -203,13 +217,6 @@ the file is written:
 
 You need to be signed in to GDTF Share. The update runs in the background, as one undo
 step, then the export goes ahead.
-
-## Send to Vectorworks Vision
-
-**File ▸ Send to Vectorworks Vision** exports the whole drawing as an MVR (glTF models, GDTF fixtures)
-into a "VectorCraft Vision" folder in the system's temporary folder, and opens it in
-Vision if an app whose name starts with "Vision" is in Applications. Otherwise the status
-bar says where the file is, for Vision or another visualiser.
 
 ## Listening planes
 

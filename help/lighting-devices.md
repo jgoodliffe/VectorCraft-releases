@@ -137,7 +137,7 @@ The top rows set how it is drawn and behaves:
 | Parameters | Choose a saved layout or **All Fields**. **Edit…** opens the [layout editor](#organise-device-fields). |
 | Fixture Type | Generic or one of the drawing's types. Choosing a type sets the device's type name, wattage, weight, footprint and symbol. |
 | DMX Mode | The type's modes, with their channel counts. In a long list, type a mode's number, its channels or a word, and press **Return**. Changing mode changes the footprint (and the cells, for a type whose mode has several emitters). |
-| Edit GDTF Data… | Opens the type's GDTF for editing (see below). Shown only for a device with a fixture type. |
+| Edit GDTF Data…, Export… | Opens the type's GDTF for editing (see below), or saves it as a file. Shown only for a device with a fixture type. |
 | Symbol / Outline | A symbol in the drawing to draw with, or **Built-in outline** and the outline to use. |
 | X, Y, Rotation | Where it is and which way it faces. |
 | Label Legend | The **Drawing's legend**, another legend, or **No labels**. See [Label legends](label-legends.md). |
@@ -357,6 +357,10 @@ A unit on a stand is a floor unit whose **Stand Height** (the same as its **Z**)
 down to the floor, or the deck or platform under it. Moving, turning, copying and undoing the unit take the stand with it.
 The stand is drawn in plan and in 3D, throws shadows, adds its weight to the unit, and is listed under the Accessory
 Summary report. Hanging the unit or fixing it to a wall takes the stand away.
+
+**Plan View** chooses what the plan shows. **Symbol** is the usual one. **From Above**, **From Below**, **Front**, **Rear**,
+**Left Side** and **Right Side** draw the light's real body from that side, aimed level; use them for lights on booms,
+ladders and vertical trusses. **As Focused** draws it from above, panned and tilted as it is. Only the drawing changes.
 
 A tube also has **Tube**: **Horizontal** (as it hangs), **Upright** (on end, its light toward its front) or **Leaning**
 (tipped back by **Lean** degrees). An upright or leaning tube keeps its pose: its tilt is not used, and pan and Rotation

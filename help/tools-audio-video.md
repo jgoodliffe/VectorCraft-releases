@@ -66,7 +66,7 @@ Places a real camera, with its body, lens and support, and shows the picture it 
 | Group | Modes |
 |---|---|
 | 1 Camera | Studio Camera · Shoulder Camera · Cinema Camera · PTZ Camera · Mini Camera |
-| 2 Support | Tripod · Pedestal · Handheld · Jib · Track and Dolly · Hung |
+| 2 Support | Tripod · Pedestal · Handheld · Jib · Track and Dolly · Hung · Body-Worn Stabiliser · Telescopic Crane · Robotic Rail |
 
 Preferences: **Lens height**, **Aims at height** and **Picture width there**. The lens zooms to give that width where the camera looks, or stops at the end of its range.
 
@@ -77,12 +77,23 @@ In Object Info:
 - **Sensor**, **Lens Widest** and **Lens Longest** describe the camera. Each kind starts with plain generic figures, so set them from your own camera and lens.
 - **Focal Length** is the lens's own. Under it is the same view on a full-frame camera.
 - **Picture Width** zooms to frame a width where the camera looks. **Shot** names the result for a standing person, from an extreme close-up to a wide shot.
-- **Arm Reach** and **Pivot Height** set a jib. **Track Length** and **Track Angle** set a dolly's rails: 90° runs across the shot.
+- **Number** is the camera's number, shown before its name in plan and in the Camera Schedule.
+- **Stands At** is the height of the floor or deck under the camera's support. Attaching the camera to a stage or [scaffold](scaffold.md) sets it.
+- **Arm Reach** and **Pivot Height** set a jib or a telescopic crane. A crane also has a **Shortest Reach** and **Longest Reach**. A dashed circle in plan shows all that either can swing over.
+- **Track** sets the rails of a dolly or a robotic camera: **Straight**, **Curve**, **Corner**, **Circle** or **Oval**. Change the length, radius and turn of each piece, or add your own. **Track Angle** turns the whole track: 90° runs across the shot.
+- **Straight Sections** and **Curved Sections** are the sizes you own. **To Send** counts the sections, and so do the Camera Schedule and the equipment list. The sizes it starts with are only a start: use your hire company's.
+- **Dolly Position** rolls the camera along its track with the rails left where they are and the shot kept on its target. **Make Walkthrough** saves the whole move as a camera path to play or export. It keeps the walkthrough's own lens, not the camera's.
+- **View In 3D** draws what the camera covers as a see-through volume, in 3D views and elevations: **This Shot**, or **All It Can Turn To** when it has pan and tilt limits.
+- **Operator Space** keeps floor behind the camera for whoever works it, drawn dashed in plan.
+- **Pan and Tilt Limits** say how far it can be turned, each way from **Centre Here** and down and up from level. Plan shows the arc it covers, and a shot outside it gets a warning here and in the Camera Schedule. For a jib or crane, pan is how far the arm swings. The figures it starts with are only a start: use your head's.
+- **Lens Model** is your lens's name, for the schedule and the equipment list. It doesn't change the figures.
 - **Look Through Camera** shows its 16:9 picture in 3D.
+
+![What two cameras cover, one with its shot and one with all it can turn to](../images/new-camera-cover.png)
 
 Drag the lens or the target with the Selection tool to move them. The camera also works in [Walkthroughs](walkthroughs.md) and in the **Cameras** tab of the Visualization palette. To turn a plain camera into a video camera, click **Make It a Video Camera** in its Object Info.
 
-A worksheet can read `PARAM('Type')`, `Support`, `Sensor`, `Lens`, `Focal length`, `Full frame focal length`, `Field of view`, `Distance`, `Frame width`, `Frame height`, `Shot` and `Eye height`. A video camera exports to IFC with its shape. A Vectorworks file gets a view camera, without the body or support.
+A worksheet can read `PARAM('Type')`, `Support`, `Sensor`, `Lens`, `Lens model`, `Number`, `Operator width`, `Operator depth`, `Pan limit`, `Tilt limit`, `Focal length`, `Full frame focal length`, `Field of view`, `Distance`, `Frame width`, `Frame height`, `Shot` and `Eye height`. A video camera exports to IFC with its shape. A Vectorworks file gets a view camera, without the body or support.
 
 ## Loudspeaker
 

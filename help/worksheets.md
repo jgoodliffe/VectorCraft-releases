@@ -154,6 +154,16 @@ are numbered 2.1, 2.2 and so on, and the row's own line (marked ▾) holds its f
 Click a sub-row to select its object in the drawing, or a summarised one to select its whole group. Double-click to zoom
 to it too. Sub-rows of what is selected are lit.
 
+### Change objects from the list
+
+A small corner marks a cell you can change. Double-click it, type and press `Return`, or choose from the list. `Esc`
+leaves it as it was. The object in the drawing changes, and one Undo puts it back. On a summarised sub-row, every object
+in the group changes.
+
+This works for `=N`, `=C`, lighting device fields such as `='Lighting Device'.'Channel'`, and record fields. A cell that
+works something out, such as `='Hire'.'Rate'*2`, can't be changed there. Nor can a locked object, or the names of
+lights, distributors, network and signal devices: change those in Object Info.
+
 1. Select a cell in the row.
 2. Turn on **Row N is a database row**.
 3. Set the criteria. An object must match all of them:
@@ -161,8 +171,11 @@ to it too. Sub-rows of what is selected are lit.
    - **Class**, **Layer**: objects in this class or on this layer;
    - **Type**: the object type, as Object Info names it ("Hoist", "Lighting Device"…).
    - **Symbol**: placed instances of this symbol.
+   - **Equipment**: everything of one department, whatever its type: Lighting, Video, Audio, Rigging, Staging, Power,
+     Signal and Network, Cables, Effects, Seating and Tables, or Site.
 
-   **Add Search Conditions** adds conditions like those of Custom Selection.
+   **Add Search Conditions** adds conditions like those of Custom Selection. **Use Selection** keeps the row to the
+   objects selected in the drawing at that moment.
 4. Optionally choose a **Sort** column and **Descending**. **then by** sorts the rows that
    column leaves equal, up to three columns in all.
 5. Optionally choose **Summarise by**: one sub-row per value of that column. Numbers in the
@@ -185,7 +198,8 @@ functions:
 |---|---|
 | `N` or `NAME` | The object's name, or what it is called |
 | `C` or `CLASS`, `L` or `LAYER`, `T` or `TYPE` | Its class, layer and type |
-| `AREA`, `LENGTH` (or `PERIM`) | The area of a shape, the plan length of a line, wall, position or cable, or the perimeter of a closed shape |
+| `EQUIPMENT` | The department it belongs to, as the **Equipment** criterion names it. Empty for shapes, walls and notes |
+| `AREA`, `LENGTH` (or `PERIM`) | The area of a shape, stage deck or stage assembly (its level deck, less openings), the plan length of a line, wall, position or cable, or the perimeter of a closed shape, deck or assembly |
 | `ROUTELENGTH` | Cable length in 3D with both connection tails, before slack. Use `=ROUTELENGTH(T="Cable")` outside the database to total all runs. |
 | `WEIGHT`, `WATTS`, `MODEL` | What a light, screen, projector, loudspeaker or signal device weighs (kg, or lb in a drawing in feet), draws and is. Cables and structures have a weight too. Empty where it isn't known |
 | `WIDTH`, `HEIGHT`, `X`, `Y` | Its plan size and insertion point |
@@ -221,7 +235,7 @@ report show under the steps as you choose, and you can go back to any step.
 
 ![Create Report](../images/worksheets-create-report.png)
 
-1. **What to list**: all objects, a type of object, a symbol (its placed instances), a record
+1. **What to list**: all objects, a type of object, a family of equipment (Lighting, Video, Rigging…), a symbol (its placed instances), a record
    format (the objects carrying it) or what a search finds. A search takes the same conditions
    as **Tools ▸ Custom Selection…**, and **Use a Saved Selection** copies one of those. You can
    also keep to one class or layer.
@@ -264,7 +278,8 @@ drawing changes and prints in the PDF.
 Choose **File ▸ Export ▸ Worksheet…**, **Export…** in the worksheet window, or **Export…** on
 a worksheet in the Resource Manager. In **Export Worksheet**, choose:
 
-- **File**: CSV, tab-separated text (`.tsv`) or an Excel workbook (`.xlsx`).
+- **File**: CSV, tab-separated text (`.tsv`), an Excel workbook (`.xlsx`) or a PDF. A PDF is always the whole sheet, over
+  as many pages as it needs, with the first row at the top of each.
 - **Cells**: the whole sheet, or the cells selected in the worksheet window. A selected
   database row brings every object it lists.
 - **Formulas**: write their results as shown, or keep the formulas. Text files keep a formula

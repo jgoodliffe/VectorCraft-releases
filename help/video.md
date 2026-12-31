@@ -101,6 +101,12 @@ outside it), **Lens Range**, **Aspect** and **Lumens**. Object Info shows the
 **Image** size and the **Brightness** in lux. **Weight** and **Power** (with its
 circuit) count in the reports. The projector shows in plan with its throw and in 3D, as a body with the frame of its image and rays out to it. Give it a picture (**Media**) and the Lit 3D view and Render Image light what it lands on with that picture, as the Visualiser does.
 
+Where two projectors' pictures overlap, the plan marks the overlap on each with a thick line and
+gives its width. Object Info lists it as **Overlap**, with the edge it is on. **Fit Edge Blends**
+sets the **Edge blend** of both projectors, and of any others the picture runs on into, to match,
+so that their light adds to one. Pictures one over the other to add their light up are left as they
+are. This takes each picture as landing at its own throw, so set the throws to the surface first.
+
 ![A projector on its own (at the bottom, labelled Laser 20K) with its throw lines up to the back wall](../images/video-projector.png)
 
 ## LED walls
@@ -114,7 +120,7 @@ An LED wall is built from tiles. Its extra rows:
   away. 0 is flat.
 - **Ground Support**: tick **Ballast outriggers** for a floor-standing wall.
 - **Tiles**: across × up, and how many are active.
-- **Label**: what the plan says beside the screen. A [data tag](data-tags.md) can say more.
+- **Label**: what the plan says beside the screen. A [data tag](data-tags.md) can say more. Tick **In 3D** to stand it over the screen in elevations, other 3D views and 3D viewports too.
 - **Tile Pixels**, **Resolution**, and the **Weight** and **Max Power** of the active tiles (when the
   tile's weight and power are known).
 
@@ -122,9 +128,26 @@ The height is always a whole number of tiles; the number across is the width
 rounded to whole tiles. The [LED Wall](tools-audio-video.md#led-wall) tool draws walls
 in exact tiles, and counts a curved wall's tiles round its curve.
 
-### Your own tile, projector and device lists
+### Your own equipment
 
-The built-in lists are small. To add more, put a folder for each list under
+To add an LED tile, projector, network device, loudspeaker, truss, hoist or stage deck of your own, open the Resource Manager's
+**Libraries** tab, choose the category and use the **Edit** menu:
+
+- **New…** starts an empty entry. **Duplicate…** starts from the one chosen in the list.
+- Fill in the figures you have and leave the rest at 0. Tick **Estimate** beside any that isn't the maker's.
+- **Source** and **Checked on** say where the figures come from and when you looked. With both, the entry's figures
+  show as the maker's; without them they show as entered by hand.
+- **Add Connector** and **Add Property** keep its connectors and anything else you want to note. They are for
+  reference: cabling doesn't use them.
+- **Edit…** and **Delete** work on your own entries. Drawings that use an entry keep their own copy of its figures.
+- **Export My Equipment…** writes them all to a file. **Import Equipment…** adds the entries of such a file on
+  another computer, leaving out any the library already has.
+
+A truss of your own has no load table, even when it is a duplicate, so its spans show as not rated.
+
+### Lists in files
+
+Longer lists, and devices for the signal flow diagram, can be written as files. Put a folder for each list under
 `Local Libraries` in the VectorCraft data folder (on a Mac,
 `~/Library/Application Support/VectorCraft/Local Libraries/<your list>/`; on Windows,
 `%APPDATA%\VectorCraft\Local Libraries`; elsewhere `~/.local/share/VectorCraft/Local Libraries`)
@@ -133,8 +156,10 @@ and put a `video.json` in it, in the same format as the built-in file: `tiles` w
 `power` (W) and `pixels` (across and up, such as `[192, 192]`); `projectors` with `manufacturer`, `model`, `lumens`, `resolution`,
 `weight`, `throw_min` and `throw_max`; `devices` for the signal flow diagram with `manufacturer`, `model`, `kind`
 and `ports` (each with `name`, `count`, `dir`, `signal` and optionally `connector` and `speed`), and optionally
-`rack_units`, `weight` and `power`. A `rigging.json` with `truss`, `hoists` and `decks`
-works the same way. Restart VectorCraft to pick up changes.
+`rack_units`, `weight` and `power`. An LED processor can have `led` with its limits at 60 Hz: `pixels` in all,
+`port` for one data port and `outputs` for how many ports, and `pixels_deep` and `port_deep` for 10 or 12-bit colour. `port_by_rate` and `pixels_by_rate` set to `true` say that those go down as the frame rate goes up. A `rigging.json` with `truss`, `hoists` and `decks`, and an `audio.json` with
+`speakers`, work the same way. Restart VectorCraft to pick up changes made to these files. The app keeps its own
+entries in the folder `My Equipment`.
 
 - Your entries show a **local** tag in the Libraries tab and in the tile menu of the
   LED wall tool.
@@ -227,7 +252,7 @@ Choose **Production ▸ Lighting Reports ▸ Place Report on Layer ▸ Video Rep
 the drawing changes; see [Paperwork](paperwork.md) for editing and placing reports.
 
 - **Video Report**: one row per screen and per lone projector, with Screen, Kind,
-  Model, Image (size and aspect), Bottom, Source (throw and ratio, or the LED tiles
+  Model, Image (size and aspect), Bottom, Source (throw and ratio with any overlap, or the LED tiles
   and pitch), Output (lumens and foot-lamberts, or the LED resolution), Power,
   Weight and Circuit, then a total of screens, projectors, power and weight.
   Unnamed screens are called Screen 1, Screen 2 and so on.

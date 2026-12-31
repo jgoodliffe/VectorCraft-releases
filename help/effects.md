@@ -27,7 +27,7 @@ light the scene around them.
 2. Click toward the way it leans. A second click within 5 cm of the first stands it upright.
 
 **From the menu.** Choose **Production ▸ Effects ▸ Add Water Jet**, **Add Flame Projector** or
-**Add Pyro**. The device appears at the middle of the view, upright, and is selected.
+**Add Pyro**. The device follows the pointer, upright: click where it goes. It is then selected.
 
 Either way it is one undo step. In plan each kind has its own symbol: ripples for water, a
 flame for a projector, spokes for pyro. A device that leans draws a line the way it leans.

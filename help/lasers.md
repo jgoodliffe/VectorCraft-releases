@@ -29,7 +29,7 @@ There are two ways.
 **From the menu**
 
 1. Choose **Production ▸ Effects ▸ Add Laser**.
-2. A laser appears at the middle of the view, aimed down the plan toward the audience, and is
+2. A laser follows the pointer: click where it goes. It is aimed down the plan toward the audience, and is
    selected.
 
 Either way it is one undo step. In plan the laser draws with its scan edges dashed. In 3D it

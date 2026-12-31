@@ -18,7 +18,7 @@ you the plot, the section and the rigging plan.
    |---|---|
    | Sheet layer | An existing sheet, or **New sheet layer…** (then **Sheet number**, **Sheet name** and **Paper**, with **Landscape**). |
    | Drawing title | Printed under the viewport with its scale. Empty: no label. |
-   | Drawing number | Printed before the title, and shown by detail callouts and reference markers that point at the viewport. Empty: none. |
+   | Drawing number | Printed before the title, and shown by detail callouts and reference markers that point at the viewport. Empty: the next free number on the sheet. Clear it in Object Info for none. |
    | Scale 1: | The viewport's scale. Starts at the active layer's. |
    | From view | Only when the drawing has saved views: **The drawing as it is**, or a saved view whose layers, classes, Data Visualization and 3D view the viewport takes. |
    | View | **Top/Plan** or a standard 3D view. Starts as the view the drawing is in. A 3D view adds **Projection**, **Rendering** and **Light beams**. A section or elevation keeps its own view, and a detail stays a plan. |
@@ -78,6 +78,22 @@ so this crops without moving it.
 
 **Navigation ▸ Viewports** lists every viewport with its sheet and scale; click one to go
 to its sheet and select it. **Tools ▸ Organization… ▸ Viewports** renames and deletes them.
+
+## Line up viewports
+
+To put the same place in the model on the same place on the paper, select a viewport and choose
+another from **Line Up With** in **Object Info**. The other can be on any sheet, so a set of plans
+can be flicked through without the drawing jumping.
+
+- Two plans line up both ways. A front view lines up **across** with a plan, and a front and a side
+  view line up **up and down**. The list shows only viewports that can line up.
+- **Take its frame too** matches the frame as well, and moves the drawing inside it. Off, the whole
+  viewport moves.
+- At different scales they meet at the middle of the other viewport.
+- Perspective views can't line up, nor can viewports turned to different angles.
+
+To mark places on several sheets, draw [guides](modify.md#working-planes-guides-and-drafting-aids)
+on one and choose **Modify ▸ Guides ▸ Copy Guides to Other Sheets**.
 
 ## Class visibility and overrides
 
@@ -219,6 +235,13 @@ The picture is kept in the drawing. It stays as it is when the model changes, an
 then says so. If you change the view itself, the viewport goes back to flat colours until you
 update it. The viewport's own layers, classes and data visualization apply to the picture and
 to what lights it.
+
+## Choose a viewport's labels
+
+With a viewport selected, Object Info has:
+
+- **Device labels**: **Each device's own**, **(No Labels)**, or one [label legend](label-legends.md) for every lighting device in this viewport, in plan and in 3D. A device set to no labels stays without.
+- **Data tags**: untick **Show** to leave out the tags on design layers. Tags placed on the sheet always show.
 
 ## Data tags through viewports
 

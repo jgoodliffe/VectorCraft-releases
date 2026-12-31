@@ -77,6 +77,12 @@ Like the rest of the manager, changes apply to the drawing as you make them, and
 drag is one step to undo. The sample uses the defaults for custom parameters. Select a
 real device to check its values and see whether long labels fit.
 
+## Keep labels in place when lights turn
+
+Labels go round with a light when you turn it. Tick **Keep places when turned**, beside the legend's name, to keep them
+where they are on the page instead: the channel stays below the light and the colour above it, whichever way it faces.
+Labels of lights on a wall are always laid out from the wall.
+
 ## Show labels in 3D views
 
 Labels show only in plan until a legend asks for more. Set **In 3D views**, beside the
@@ -105,6 +111,8 @@ the least covered place with a backing behind the text. In a very crowded view a
 a clip cube or a second legend still reads better. In printed views a flat label's text is
 turned and shortened to match its plane but not slanted.
 
+A screen or LED wall can have its label there too: tick **In 3D** beside **Label** in its Object Info.
+
 Pictures have them too. In **File ▸ Export ▸ Render** tick **Label legends** (off unless
 you do): the labels are drawn over the picture at its full size, so they stay sharp, and
 text never gets too small to read. The picture frames a little wider if a label would
@@ -129,6 +137,12 @@ Use this for a different legend on movers, or none on practicals.
 Select a device: each of its labels has a handle. Drag a handle to move that label where
 it reads best (labels on the device's centre can be dragged too). Moved labels keep
 their offset when the device moves or turns, and keep their printed size.
+
+To do it for a whole plot, choose **Production ▸ Lighting ▸ Arrange Light Labels**. It moves the
+labels of the selected lights, or of all of them, that lie on other text or symbols to the nearest
+clear place. Labels you can already read stay where they are, as do numbers on a light's body and
+the labels of wall lights. A label with no clear place within 12 mm on paper stays too, and the message
+at the bottom says how many.
 
 To put them back, click **Reset Labels** in the device's Object Info (shown once a label
 has been moved).

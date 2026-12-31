@@ -19,7 +19,7 @@ The **Unit** menu offers common sizes: 2 × 1 m, 2 × 2 m, 1 × 1 m and 2 × 0.5
 
 A deck is drawn with dotted lines at the unit joints and its height. New decks go in the class **Scenery-Decks**.
 
-You can also start from a maker's deck: in the Resource Manager's **Libraries** tab, the **Stage Decks** category lists stock decks. Using one picks the Stage Deck tool with that deck's unit size.
+You can also start from a maker's deck: in the Resource Manager's **Libraries** tab, the **Stage Decks** category lists stock decks. Using one picks the Stage Deck tool to build from that deck; the tool's unit list has them too. The stage keeps the deck's make, thickness, weight and rated load, which show in Object Info and the [Deck Schedule](paperwork.md). Change the unit to another size and it is a generic deck again.
 
 ### Draw a round platform
 
@@ -52,6 +52,8 @@ Select a deck to edit it in **Object Info**:
 | X, Y | The deck's corner. |
 | Width, Depth, Height | Its size and the height of its top. |
 | Unit Width, Unit Depth | The stock unit it is built from. |
+| Deck Thickness | Top to underside. The legs make up the rest of the height. |
+| Deck | The maker's deck it is built from, or **Generic**. With one, **Rated Load** is its maker's figure for the deck alone, and **Weight** is the decks' weight, cut ones by their area, without legs or guardrails. |
 | Rotation | Its angle in plan. |
 | Handrails | Guardrails on the **Back**, **Left**, **Right** and **Front** edges. |
 | Toe Boards | Platforms only: kick boards on any edge (see below). |
@@ -81,6 +83,8 @@ With legs, more rows appear:
 - **Reference Spacing**: 0 puts a leg at every unit corner; any other value spreads legs evenly at the spacing nearest it.
 - **Leg Total**: read only, how many legs.
 - **Additions**: **None**, **Casters** or **Blocks** under the legs (not for Deck Only).
+- **Skirt Drape** (a level deck, or a whole stage): cloth hung round the open edges of the sides you choose, with its own cloth, fullness, height and colour. On a stage it is left off where another deck as high, a ramp or steps stand against the edge. **Stock Skirt Width** counts the pieces to send. The **Drape Schedule** lists it. **Skirted** closes a deck in solid instead.
+- **Openings** (a level deck): **Add Opening** cuts a hole, a grille, a recess or a section that lifts out, rectangular, round or many-sided. The deck's area, units, legs and weight leave out what is cut away, and a section that lifts out has its own line in the Deck Schedule. In a `.vwx` file a deck with openings goes as its drawing.
 - **On Site Model**: tick **Stand on site model** to cut each leg to the ground under it. The top stays level at the deck's height, so sightlines, audio and everything standing on the deck are unchanged; each leg is as long as the [site model](site-objects.md)'s height under it allows (a leg on the floor where no model reaches). **Leg Lengths** lists them grouped by length, and warns where the ground is above the deck's underside (those legs have no length). The Site Equipment report adds a **Deck Legs** row for each such deck with its cut list.
 
 Raked decks have no Structure row; they stand skirted or on legs at the unit corners.
@@ -98,9 +102,15 @@ A shaped deck lists its edges by number instead (**Edge 1**, **Edge 2**… with 
 
 For a deck of kind **Stairs**, Object Info works out the steps:
 
-- **Risers** shows how many risers and how tall each is. No riser is taller than 180 mm.
-- **Going** shows the depth of each tread.
+- **Tallest Riser** is 180 mm unless you change it. **Risers** shows how many that makes and how tall each is.
+- **Going** is the depth of each tread. Type one and a straight stair becomes as deep as it needs to be.
+- **Flights** breaks a straight stair with landings. They are as deep as the stair is wide unless you change **Landings**.
+- **Lit Edges** adds a light strip along every step, with the length it takes. Winder steps have none.
+- **Width at Top** narrows a straight stair as it climbs. **Curve** bows its steps: how far the ends of the bottom step sit behind its middle, or in front of it for a negative figure. The curve eases to a straight edge at the top, and **Going** adds the least tread depth it leaves.
+- **Limits** checks every stair in the drawing against figures you set: tallest riser, least going, width and landing, and most risers without a landing. None is filled in, because they depend on where the stairs are. This is a planning check, not a code check.
 - **Top Landing** sets a flat landing at the top of a straight stair (up to 60 % of the depth).
+
+![Lit curved steps that narrow to the top](../images/feature-steps.png)
 
 ### Turn a stair
 
@@ -135,6 +145,7 @@ To place a lift, choose **Stage Lift** in the kind menu, set **Height** in the t
 A platform's Object Info ends with a planning takeoff:
 
 - **Units**: how many full units, and how many cut units where the deck is not a whole number of units.
+- **Smaller Decks**: tick the smaller sizes you have, half as wide, half as deep or both (1 × 1 m, 2 × 0.5 m and 1 × 0.5 m beside 2 × 1 m). They go along the right and back edges in place of cut units wherever they fit exactly, and are drawn and scheduled by size. Not for shaped decks.
 - **Hardware**: legs, deck clamps (two along every seam between units) and, for decks 1000 mm or higher, cross braces. A platform with no structure set counts four legs a unit.
 - **Guardrails**: the total rail length and the number of posts (about one every 1.5 m, plus one).
 - **Toe Boards**: the total toe board length.

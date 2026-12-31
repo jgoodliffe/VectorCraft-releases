@@ -69,10 +69,15 @@ away in Object Info. Drag it like any other object.
 | Seating Report | Every row of the seating layouts, with its seats and their numbers. |
 | Video Report | Every video screen: image size, projector, brightness, LED tiles and power. |
 | LED Wall Schedule | Every LED wall: tiles, spares, size, resolution, weight, power and runs, then the tiles of each kind to send. |
-| Camera Schedule | Every video camera: type, support, sensor, lens, focal length, view, height, distance and shot, then how many of each to send. Cameras that only set a view are left out. |
-| Deck Schedule | Every deck, ramp and stair, and each piece of a stage assembly, with its units, legs, clamps, braces and guardrail, then what to send in all. |
+| LED Data Ports | Every LED wall's data runs by processor and port: tiles, first and last tile, pixels, load, backup port, and any clash. |
+| LED Processors | Every LED processor with its model, walls, ports and pixels used, and how they compare with its maker's limits. |
+| Camera Schedule | Every video camera: type, support, sensor, lens, focal length, view, where its support stands from the user origin, lens height, distance, shot, arm or rails, and the circuits of the signal device linked to it, then how many of each to send. Cameras that only set a view are left out. |
+| Deck Schedule | Every deck, ramp and stair, and each piece of a stage assembly, with its units, legs, clamps, braces, guardrail, area, weight, maker's model and rated load, then what to send in all. |
+| Stage Lift Schedule | Every lift in a stage and every stage lift: type, platform, lowest, highest, travel, capacity, load and own weight |
+| Automation Schedule | Every winch, lifting column and tower of the [kinetic arrays](kinetic-arrays.md#reports-and-worksheets), then every stage lift: lowest and highest trim, travel, how far its moves take it, capacity, load, DMX address and what is wrong with it |
+| Attachment Schedule | What is fixed to each truss, pipe, stand, scaffold and stage: item, unit, how far from its start and from its centre, how far across, height and weight. A stage, deck or scaffold is measured from its front left corner, a stand from its post. |
 | Riser Schedule | Every band riser: shape, size, height, what it stands on, how it is built, deck units, legs, casters, steps, skirt and light strip, with totals. |
-| Drape Schedule | Every drape: cloth, size, fullness, stock drapes, cloth area and weight, then totals for each cloth and height. |
+| Drape Schedule | Every drape: cloth, size, fullness, stock drapes, finished size, cloth area, cuts, length of cloth and weight, then totals for each cloth and height. |
 | Video Signal Flow | Each media source and the screen it feeds, with resolution, position and circuit. |
 | Site Equipment | Every site object (marquees, cabins, mats, fencing, cable ramps) with count, length and weight, and totals by type. |
 | Space Report | Every room (from the [Space tool](tools-building-shell.md#space)) by number, with name, use, ceiling height, area, perimeter and volume, then a total for each use and for all spaces. Flags a number used twice or missing, a very small room and a low ceiling. |
@@ -81,12 +86,19 @@ away in Object Info. Drag it like any other object.
 | Signal Circuits | The cable list of the signal flow diagram: number, signal, both ends with their connectors, cable, length and anything to check |
 | Signal Checks | What to look at in the signal flow diagram, worst first |
 | IP Schedule | Every network port that has an address, by VLAN |
+| Switch Port Schedule | Every port of every switch: medium, speed, VLANs, what is plugged in and its PoE load |
+| Network Cable Schedule | Every network cable: medium, both ends, speed and length |
+| Electrical Kit List | Distributors, breakouts, mains cables and feeders to send, with what is owned and what is short |
+| Network Universes | Every universe with its address, and the node ports it comes out of |
 | Reference Distribution | Each reference generator, and what it feeds in turn |
+| Reference Diagram | The same drawn as a [diagram](tools-signal-flow.md#reference-genlock), generator first |
 | Router Matrix | Each router as a grid: inputs and their sources across, outputs and where they go down |
 | Video Outputs | Every output that makes a picture, what it sends and where the picture ends up |
 | Port Use | The ports of every device, used and free |
+| Network Video | Every [picture on the network](tools-signal-flow.md#network-video), who takes it, its rate and its way there |
 | Drawing Changes | What was added, removed, moved or edited since the last [snapshot](lighting-checks.md#revisions) |
 | Rack List | What is at each unit of each [rack](tools-signal-flow.md#rack-elevation), with weight and power, and totals |
+| Rack Wiring | Every circuit and network cable of each [rack](tools-signal-flow.md#rack-elevation), and where its other end is |
 | Door and Window Schedule | Every door and window in the walls (D1…, W1…) with its size. |
 | Accessory Summary | Every accessory hung on the devices, counted, with weight; then the clamps and hangers (with any weights you entered) and safety bonds recorded on them. |
 | Shop Order | Devices by type, accessories, gel and gobos to order, each with spares added. |
@@ -128,8 +140,8 @@ Select the table and use Object Info. What it offers depends on the report.
 
 The schedule-style reports (Cable Inventory, Power & Data Schematic, Line-Set Schedule,
 Hoist Report, Truss Inventory, the seating and video reports, Door and Window Schedule,
-Accessory Summary, Sheet Transmittal, Focus Chart, Record Report and Worksheet), Shop
-Order, Channel Map, Cut Sheets, Site Equipment, Space Report, Mic Patch, Video Signal Flow, Signal Devices, Signal Circuits, Signal Checks, Reference Distribution, IP Schedule, Router Matrix, Video Outputs, Port Use, Drawing Changes, Rack List, DMX Patch, Console Capacity, Camera Schedule, Deck Schedule, Riser Schedule, Drape Schedule and Equipment List have fixed columns and show only
+Reference Diagram, Accessory Summary, Sheet Transmittal, Focus Chart, Record Report and Worksheet), Shop
+Order, Channel Map, Cut Sheets, Site Equipment, Space Report, Mic Patch, Video Signal Flow, LED Data Ports, LED Processors, Signal Devices, Signal Circuits, Signal Checks, Reference Distribution, IP Schedule, Switch Port Schedule, Network Cable Schedule, Network Universes, Electrical Kit List, Router Matrix, Video Outputs, Port Use, Network Video, Drawing Changes, Rack List, Rack Wiring, DMX Patch, Console Capacity, Camera Schedule, Deck Schedule, Riser Schedule, Stage Lift Schedule, Automation Schedule, Attachment Schedule, Drape Schedule and Equipment List have fixed columns and show only
 their row count.
 
 ### Split a long report over sheets

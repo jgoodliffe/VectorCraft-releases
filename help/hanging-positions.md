@@ -108,7 +108,7 @@ boom goes), and **Moment at Clamp** estimates how hard the arm and its lights tu
 
 A **pipe ladder** is an upright position with rungs, and a light on it hangs on one of them. Object Info sets the **Width**, the number of **Rungs**, how
 far the **Lowest Rung** is above the foot and how far the top one is below the top (**Top Rung Down**). Its weight is estimated from
-all its tube.
+all its tube. One standing on the floor can have a base under **Stands On**, with ballast and a **Tip Check**, as a boom can.
 
 Arms over one another, and a ladder's rungs, look like one pipe in plan. Place several lights at the same spot and each
 takes a free arm or rung. To move a light to another, type a height near it in the light's Object Info. On a ladder

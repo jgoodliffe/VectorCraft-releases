@@ -55,7 +55,8 @@ missing objects, objects sharing an id, and unused classes. **Fix** puts right t
 can, as one undo step. See [Preferences](preferences.md#check-file-health).
 
 A drawing that has grown large may also be helped by **Tools ▸ Purge…** (unused classes,
-symbols, record formats and empty layers) and **Tools ▸ Compress Images…**.
+symbols, record formats and empty layers) and **Tools ▸ Compress Images…**. For heavy imported
+models, use [**Tools ▸ Optimise Models…**](preferences.md#optimise-models).
 
 ## The 3D view is slow
 

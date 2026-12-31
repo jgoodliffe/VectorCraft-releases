@@ -93,7 +93,7 @@ place them on sheet layers, and send the rig to a console, Lightwright or Vision
 | **Live Preview ▸** | DMX Recording: [Live Preview](showcase.md). |
 | **Cable/Power Planning ▸** | Power Report…, Cable Report…, circuit assignment, running and bundling cables, Power & Data Schematic: [Cables and power](cables-power.md). |
 | **Rigging ▸** | Change Trim Height of System…, truss, house points, drops, bridles, loads, Reset Rigging IDs: [Rigging](rigging.md). |
-| **Rigging Reports ▸** | Load Overview, Rigging Report…, Hoist Report: [Rigging](rigging.md). |
+| **Rigging Reports ▸** | Load Overview, Rigging Report…, Hoist Report, Truss Build Tapes…: [Rigging](rigging.md). |
 | **Event ▸** | Create Room…, Stage…, Stair…, Screen…, Lectern…, Views…, decks from shapes, Event Capacity and Exits, Import Guest List…: [Event design](event-design.md). |
 | **Visualization ▸** | Create Schematic View… ([Hanging positions](hanging-positions.md)) and Cues… ([Live Preview](showcase.md)). |
 | **GDTF ▸** | From GDTF Share…: [GDTF and MVR](gdtf-mvr.md). |

@@ -13,17 +13,19 @@ Four parametric objects for the site around a show. Each draws in plan and 3D, c
 Use the **Site** tool set.
 
 - **Marquee** and **Site Cabin**: click two opposite corners. The length runs along the longer side.
-- **Ground Protection** and **Fence**: click each corner of the route and double-click or press Enter at the end. A fence takes **Add Gate** in Object Info, with where it starts along the path and its width.
+- **Ground Protection** and **Fence**: click each corner of the route and double-click or press Enter at the end. For ground protection over an area, click round its edge, then set **Covers** to **Area** in Object Info. A fence takes **Add Gate** in Object Info, with where it starts along the path and what it is **For**.
 
 Everything else is set in **Object Info**. Path objects list their points, which you can edit, add to and remove.
 
 ## What each one counts
 
 - **Marquee**: pole, frame or clear-span style, width, length, eave height and roof rise, and a bay length. Object Info lists bays, poles or legs (and king poles), floor, roof and wall area, an approximate weight and ballast per leg.
-- **Site cabin**: office, welfare unit, toilet block, container or generator housing, with a generic size and weight you can replace, units side by side and stacked.
-- **Ground protection**: track mats or road plates along the path, across a strip width. Mats are counted on each straight run, so a corner counts its mats twice. The weight of a mat comes from thickness times density unless you enter it.
+- **Site cabin**: office, welfare unit, toilet block, shower unit, dressing room, accommodation, container or generator housing, with a generic size and weight you can replace, units side by side and stacked. The same tool places a single toilet, fuel and water bowsers, waste bins, skips and lighting towers. Bowsers, bins and skips have no weight until you enter one, since it depends on what is in them.
+- **Ground protection**: track mats, road plates, walkway tiles or grass mats, along a path across a strip width or over an area. A right-angle corner is laid once; at any other bend mats overlap, and a warning says so. An area lies along its longest side unless you change **Laid At**, and lists how many mats go over its edge. **Smaller Mats** uses a second size round the edges where a whole mat would hang over. The weight of a mat comes from thickness times density unless you enter it, and a smaller one weighs by its size.
 - **Crowd Barrier** (Site set): the Fence object laid as a **Crowd Barrier** or **Stage Barricade**. The mode bar sets the unit length, height and **foot depth**, and which side the feet reach to (**Audience side** or **Stage side**: draw the line with the stage on your left, the audience on your right). The plan shades each unit's foot footprint, and counts straight, corner and gate units. At a bend of more than 5° the feet of the two units meet on a mitre, so the outside of the corner is filled with no gap and the inside has no overlap, and the two units share one stand there in 3D; a gate beside the bend leaves that foot square. Corner units sit at bends over 5°. The Site Equipment report lists the units and warns when seats of a seating layout stand inside the feet.
-- **Fence**: crowd barrier, stage barricade, temporary fence or pedestrian barrier. Panels are counted between gates and corners in equal lengths no longer than the panel length. Object Info lists panels, gates, runs, stands, clamps and ballast blocks.
+- **Fence**: crowd barrier, stage barricade, temporary fence, pedestrian barrier or steel security fence. Panels are counted between gates and corners in equal lengths no longer than the panel length. Tick **Curved** to run a smooth line through the points. A gate is for people on foot, vehicles or an emergency exit, and each is counted apart. **Stays Every** puts a brace behind the fence at that spacing and at both sides of a gate. Object Info lists panels, gates, runs, stands, clamps, stays and ballast blocks.
+
+![Site units, a curved steel fence with stays and gates, and mats over an area](../images/site-units.png)
 
 ## Rope and stanchion
 
@@ -67,7 +69,7 @@ The **Site Equipment** report ([Paperwork](paperwork.md#place-a-report-in-the-dr
 
 ## Ballast
 
-The marquee sum is uplift (wind pressure `½ρv²` times a factor over the plan area) less the marquee's own weight, shared over its legs, times a safety factor. The fence sum is overturning about the downwind foot against the weight of panel and blocks, times a safety factor. You set the wind speed, the factors, the foot arm and the block weight.
+The marquee sum is uplift (wind pressure `½ρv²` times a factor over the plan area) less the marquee's own weight, shared over its legs, times a safety factor. The fence sum is overturning about the downwind foot against the weight of panel and blocks, times a safety factor. Stays aren't counted in it. You set the wind speed, the factors, the foot arm and the block weight.
 
 ## Worksheets
 

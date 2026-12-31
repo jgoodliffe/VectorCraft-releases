@@ -154,8 +154,11 @@ including the GDTF files of the fixture types used and the view panes as you lef
 A save writes a temporary file beside the drawing first and then swaps it in, so a crash
 during a save never leaves a half-written file.
 
-Each `.vcd` records the version of the format it was written in. VectorCraft opens files
-from every earlier version. A file saved by a newer VectorCraft than yours is refused with
+VectorCraft opens files from every earlier version. It also saves each drawing in the
+oldest format that holds everything in it, so a drawing that uses nothing new still opens in
+VectorCraft 0.9.48. When something in it needs a later version, the status bar says which as
+you save, and **File Info** shows it at any time. Taking the new thing out again lets earlier
+versions open the drawing. A file saved by a newer VectorCraft than yours is refused with
 a message that names both versions: update VectorCraft
 ([Install and update](install.md#updates)) to open it.
 
@@ -164,7 +167,7 @@ To give a drawing to someone without VectorCraft, export it: see [File formats](
 ## File Info
 
 **File ▸ File Info…** holds the show name, venue, designer and date. Title blocks and
-paperwork show these. Below them it lists where the file is, its size, and how many
+paperwork show these. Below them it lists where the file is, its size, which versions open it, and how many
 objects, layers, classes, symbols and lighting devices the drawing has.
 
 ![File Info for the sample plot](../images/opening-files-file-info.png)

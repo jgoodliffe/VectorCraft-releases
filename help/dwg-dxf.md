@@ -103,6 +103,21 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
   mirrored inserts and array inserts.
 - Block attributes come in as text.
 
+**Linked drawings (external references)**
+
+- A drawing the file links to comes in as a symbol, placed as the link is. Its layers and
+  blocks are named after the link: `Survey|WALLS`.
+- Like pictures, it is looked for only in the drawing's own folder and the folders inside it,
+  whatever path the link gives. Put the linked DWG and DXF files there before you import.
+- The dialog lists each link and whether it was found. A missing one keeps its link, with
+  nothing drawn.
+- Untick **Linked drawings** to leave them all as links, for exporting back to DXF. Choose a
+  placement in **Navigation ▸ References** to edit it.
+- Links inside a linked drawing are followed too, except its overlays, which AutoCAD leaves out
+  as well.
+- A link comes in once: import again to pick up later changes to its file. It keeps the scale
+  the link gives, so check the size of one drawn in other units.
+
 **Text and dimensions**
 
 - TEXT and MTEXT, in the text style's TrueType face (or the font the MTEXT names),
@@ -224,7 +239,7 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
 - A viewport's per-layer colours, line types and line weights.
 - SHX stroke fonts (shown in VectorCraft's sans-serif face), MTEXT columns, and mixed
   fonts within one MTEXT.
-- External references (xrefs) and PDF underlays in DWG files.
+- PDF underlays in DWG files.
 
 ## Export a DWG or DXF file
 
@@ -310,7 +325,7 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
 - 3D viewports on sheets go out as the lines they draw, cut to their frame, not as live
   layout viewports. Model space holds only the plan. (DXF has a live option for simple
   solids and walls; a 3D view that shows none of them turns it off.)
-- 3D solids are not written; DWG and DXF carry the 2D plan.
+- DWG and DXF carry the 2D plan. For the 3D model as DXF meshes, use **File ▸ Export ▸ DXF 3D Model…** ([3D models](3d-formats.md)). Solids that a CAD program can edit as solids are not written.
 
 ## Tips
 
@@ -324,7 +339,7 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
 ## Limits
 
 - DWG from R13/R14 and password-protected DWG aren't read.
-- Xrefs and the PDF underlays of a DWG don't import; images don't export.
+- The PDF underlays of a DWG don't import, and clipped links come in whole; images don't export.
 - Only the Dimension tool's aligned dimensions (and imported plain ones) go out as
   AutoCAD dimensions; other kinds, and their standards, go out as lines and text.
 - DXF export writes AutoCAD 2004 only.

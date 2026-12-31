@@ -5,7 +5,7 @@
 VectorCraft keeps two kinds of settings: **VectorCraft Preferences**, which are yours and
 apply to every drawing, and **Document Settings**, which are saved in the drawing and
 travel with it. This page covers both, and the Tools commands that look after a file:
-Origin, Purge, Check File Health and Compress Images.
+Origin, Purge, Optimise Models, Check File Health and Compress Images.
 
 ## VectorCraft Preferences
 
@@ -223,8 +223,32 @@ objects, design and sheet layers, classes, symbols and lighting devices it has.
 ### Purge…
 
 **Tools ▸ Purge…** lists what nothing in the drawing uses: classes, symbol definitions,
-record formats and empty design layers, each with its names. Untick any group to keep it,
+record formats, empty design layers and fixture types no light has, each with its names. Untick any group to keep it,
 then click **Purge**. One undo step.
+
+### Optimise Models
+
+**Tools ▸ Optimise Models…** makes heavy imported models lighter, in the whole drawing or in
+the selection. It shows the meshes, faces and points now and after before you click
+**Optimise**. One undo step.
+
+| Level | What goes |
+|---|---|
+| Conservative | Only what can't be seen: objects and faces that are there twice, and faces with no area |
+| Standard | Also parts up to 10 mm across, meshes named bolt, screw, nut, washer or rivet, and text and dimensions inside models. Points within 1 mm become one |
+| Aggressive | The same with parts up to 50 mm and points within 10 mm, and meshes that look alike joined. For scenery seen from far off |
+| Boxes | A plain box for each symbol, and for each mesh outside one |
+
+Change any of the numbers and words to suit. A part is a piece of a mesh that touches nothing
+else in it.
+
+- **Keep the originals** holds the models as they were in the drawing, so **Restore Originals**
+  in the same window can put them back later, even after saving. They return to where they were,
+  with changes made to them since lost. **Discard Originals** makes the file smaller.
+- Only imported meshes change. Equipment, walls and solids drawn here, locked objects and
+  objects with records stay as they are.
+- A mesh with a picture mapped on it keeps its points, so the picture stays in place.
+- A model made of nothing but small parts keeps them.
 
 ### Check File Health
 

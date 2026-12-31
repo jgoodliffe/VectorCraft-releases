@@ -133,7 +133,8 @@ Where two pictures overlap the light doubles, which shows as a bright band. Give
 projector an **Edge blend** (Object Info ▸ Projector, L T R B as a percent of the picture's
 width or height) as wide as the overlap, on the sides that overlap: for a left and a right
 projector, the right edge of the left one and the left edge of the right one. Each picture
-fades over that width and the two add to one. The easiest way to keep the picture continuous is
+fades over that width and the two add to one. **Fit Edge Blends** in Object Info works the widths
+out from the drawing. The easiest way to keep the picture continuous is
 to put both projectors on one [media canvas](#one-picture-across-several-screens-media-canvas) and give
 their slots the same overlap. The edge blend is one undo step and is saved with the drawing.
 Pictures land on everything in front of the lens, the floor and set pieces included, and a

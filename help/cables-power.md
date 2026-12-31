@@ -26,6 +26,7 @@ Distributors are named PD-A, PD-B… and dimmer racks DIM-A, DIM-B…, skipping 
 | Generator Rating | For a generator: kVA the total load is checked against (0 skips the check). |
 | Location | Free text, shown in the Power Report. |
 | Fed From | The distributor and output feeding this one (not shown for a source or generator). A warning shows under it when the output's connector or breaker is smaller than this one's supply, or gives one phase where it takes three. |
+| Input Connector | What its own supply plugs into; a distributor from your kit has it already. A different connector on the output feeding it is listed as needing an adaptor, for a qualified person to check. |
 | Output Connector | The connector on every output: pick from the list (16 A CEE, 32 A CEE, 63 A CEE, 125 A CEE, Powercon, Socapex, Schuko, 13 A) or type your own. |
 | Output Overrides | Give one output a different connector: pick **Out** n and a connector, then click **Set** (an empty connector clears the override). |
 | First Dimmer, Dimmers | Dimmer racks only: the first dimmer number and the range it covers. |
@@ -100,7 +101,14 @@ Choose **Production ▸ Cable/Power Planning ▸ Power Report…**. The window s
 - **Voltage drop** for each power cable: length, current and drop, flagged over 5%.
 - **Unknown circuits**: loads whose Circuit Name matches no distributor.
 
+**Excel…** and **CSV…** save every output in use with its load, current, rating and percentage, then what is on no circuit.
+
 Current is watts ÷ (phase voltage × the distributor's power factor).
+
+### Lasers and effects
+
+Type a laser's, flame's or other effect's **Power** in Object Info, from its data sheet, and it is a load like any other: it
+goes on a circuit and counts in the reports. At 0 W it is left off.
 
 ### Inrush at switch-on
 
@@ -157,6 +165,7 @@ Sockets come from the object: a distributor has **Feed In** and **Out 1**, **Out
 | Fibre | LC | 10, 20, 50, 100, 150, 300 |
 | Speaker | speakON | 2, 5, 10, 20, 30, 50 |
 | RF (coax), Control | BNC or D-sub 9 | 2, 5, 10, 20, 30 |
+| [LED tape leader](led-tape.md#leaders-as-cables) | Bare ends | Required length only |
 
 The length needed (route, rises and slack) is made up from the shortest stock length that reaches, or from the longest lengths joined and finished with the shortest that covers the rest. The tag along the cable reads like "C3 16A 10 m", adding a breakout or a bundle name when it has one. Stock lengths and weights per metre are generic planning figures, not any maker's data.
 
@@ -173,7 +182,8 @@ For these CEE 125 A, Powerlock and Cam Lock types, connector names identify the 
 | Sockets | The socket at each end. |
 | Type, Connector | The cable type and its usual connector. |
 | Bundle | The bundle it runs in. |
-| Breakout | **None**, **Socapex → 6× 16A Breakout**, **Socapex → 6× TRUE1 Breakout**, **Harting → 6× 16A Breakout**, **3-way Power Splitter** or **4-way DMX Opto-Splitter**. Drawn fanned out at the end and counted in the report. |
+| Breakout | **None**, **Socapex → 6× 16A Breakout**, **Socapex → 6× TRUE1 Breakout**, **Harting → 6× 16A Breakout**, **3-way Power Splitter** or **4-way DMX Opto-Splitter**, or a breakout from your [kit list](power-planner.md). Drawn fanned out at the end and counted in the report. |
+| Tail Length | How far the breakout's own tails reach (with a breakout only). That much less cable is needed; voltage drop still counts the tails. |
 | From, To | What each end plugs into. |
 | Run Height, Start Height, End Height | Changing the run height detaches the cable from a shared path, shifts its profile and leaves both connection heights fixed. Changing only a connection height keeps the link. |
 | Route Vertex, Vertex Height | Choose a point along the run and set its height above the layer. Adding a point interpolates its height. Changing a vertex height releases only the shared stretch containing that vertex. Lead and bridge edits keep the links. **Level at Run Height** releases guides at different heights. |

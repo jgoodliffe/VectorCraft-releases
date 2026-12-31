@@ -26,6 +26,13 @@ The array moves, turns and mirrors as one object, and each change is one undo st
 - **Winch Ratings**: capacity, maximum speed and acceleration, travel, cable length, fittings and winch weight, and a dynamic factor applied to the load. A **Speed Limit** below the winch's own is a house limit.
 - **Moves**: each move takes the array from where it is to a shape, starting at a second on the show clock and taking a time. The shapes are **Flat**, **Wave**, **Ripple**, **Tilt plane**, **Sphere** and **Random** (repeatable from a seed). Moves can be sliding phases of one wave to travel it across the array. A shape that asks a winch for more than its travel is clipped and reported.
 
+## DMX addresses
+
+1. Type **DMX per Winch**: the channels one winch takes, from its maker.
+2. Type the **Universe** and **First Channel** of the first winch. The others follow in order, and none is split between universes.
+
+Winches you add carry on from the last. Each winch is on the [DMX Patch](dmx-patch.md) map, where you can move one on its own, and a light on the same channels is reported as a clash.
+
 ## Speed and load checks
 
 Every move is eased so each winch starts and stops gently. Object Info lists the peak speed and acceleration the busiest winch is asked for, and, when it is over the limit, the shortest time the move may take. Load is the element plus fittings times the dynamic factor, against the capacity. Object Info also warns about a cable shorter than the travel and elements that would go below the layer.
@@ -35,6 +42,10 @@ Every move is eased so each winch starts and stops gently. Object Info lists the
 Open the Visualiser and play or scrub the show clock: the elements move with it. In a CAD 3D view the array is shown at its **Rest Extension**.
 
 ## Reports and worksheets
+
+**Production ▸ Rigging Reports ▸ Automation Schedule** lists every winch, column and tower, then every stage lift. Each has its lowest and highest trim, travel, capacity, load and address. **Moves Lowest** and **Moves Highest** are how far that winch's own moves take it. **Note** says what is wrong with it: over capacity, a move that is too fast or past its travel, going below the layer, or channels used twice. Winches are numbered from the array: K1.5 is the fifth of the first array.
+
+![The Automation Schedule of an array and a stage lift](../images/automation-schedule.png)
 
 Each array adds a row to the **Hoist Report** with its number of winches, rated load, loaded percentage, travel and speed. A worksheet can read an array with `PARAM('Winches')`, `Capacity`, `Load`, `Utilisation`, `Travel`, `Speed`, `Element`, `Support`, `Weight` and `Moves`.
 

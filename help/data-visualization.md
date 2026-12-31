@@ -39,7 +39,7 @@ On the right, for the selected visualization:
 | Show on the drawing | Switches this one on (the same as choosing it in the View bar). |
 | Name | Its name, as listed in the View bar and in viewports. |
 | Colour by | What it looks at: **Class**, **Layer**, **Object Type**, any **Lighting Device** field, or any field of the file's record formats. Changing it starts the colours again from the values in the drawing. |
-| Override | What takes the colour: **Fill**, **Pen**, and **Text** (text objects and device labels of matching objects). |
+| Override | What takes the colour: **Fill**, **Pen**, and **Text** (text objects and device labels of matching objects). In 3D, a filled object loses its material, so the colour is the one in the key. |
 | Line weight | Tick to give matching objects a pen weight (0.05 to 2 mm). |
 | Line style | The object's own, or a set line style. |
 | Other objects | How objects that aren't coloured draw: **Draw normally**, **Gray**, **Use colour** (pick it beside the pop-up) or **Hide**. |

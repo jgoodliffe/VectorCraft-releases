@@ -172,12 +172,15 @@ The **Duplicate Array** dialog has four kinds:
 
 | Kind | Settings |
 | --- | --- |
-| **Linear** | **Number of copies**, **X Offset** and **Y Offset** from one copy to the next, and **Rotate each copy** by an angle. |
-| **Circular** | **Number of copies**, **Centre X** and **Centre Y** (**Use Selection Centre** fills them in), **Angle between copies**, and **Rotate copies** (or keep them upright). |
-| **Rows × Columns** | **Columns**, **Rows**, **Column spacing (X)** and **Row spacing (Y)**. |
-| **Along a Path** | Select the objects and a line, arc, polyline or outline, clicking the path last. Then **By number** (Number of copies, spread from end to end) or **By spacing** (Distance between copies), and **Turn copies to follow the path**. The copies are centred on the path; the path itself isn't copied. |
+| **Linear** | **Number of copies**, **X Offset**, **Y Offset** and **Z Offset** (up) from one copy to the next, and **Rotate each copy** by an angle. |
+| **Circular** | **Number of copies**, **Centre X** and **Centre Y** (**Use Selection Centre** fills them in), **Angle between copies**, **Each copy higher by** for a spiral, and **Rotate copies** (or keep them as they are). **Standing on edge** makes an upright circle instead, with the selection at the bottom: set its **Radius** and how far it is **Turned on plan**. |
+| **Rows × Columns** | **Columns**, **Rows**, **Column spacing (X)** and **Row spacing (Y)**, **Each row higher by**, and how far the grid is **Turned on plan**. A row spacing of 0 with each row higher makes an upright wall of lights; both together make a rake. |
+| **Along a Path** | Select the objects and a line, arc, polyline, outline or 3D curve, clicking the path last. Along a 3D curve, lights go to its height and other objects rise and fall with it. Then **By number** (Number of copies, spread from end to end) or **By spacing** (Distance between copies), and how much to leave clear at the start and end. **Copies face** along the path, inward, outward (a light's beam side to or from the middle) or the same way as the original. **Stagger** sets every other copy that far to the left of the path. **Climb** raises the last copy that far above the first, the rest in a straight line between; lights hung on a position keep its height. **One object at each stop, in turn** repeats a pattern: two lights give A, B, A, B. The copies are centred on the path; the path itself isn't copied. |
 
-The copies become the selection. Copied lighting devices hang on copied positions.
+![Lights up a spiral, round an upright circle and in an upright grid](../images/arrays-upright.png)
+
+The copies become the selection. Copied lighting devices hang on copied positions. A light
+copied to another height without its position comes off it, so it stays at that height.
 
 ## Combine shapes
 
@@ -212,10 +215,12 @@ Smoothing**.
 
 **Modify ▸ Create Objects from Shapes…** builds real objects along the selected lines,
 polylines, rectangles and arcs: **Walls** (with a **Thickness** and **Height**), **Soft
-goods (borders)** (with a **Height**), **Truss** or **Lighting pipes**.
+goods (borders)** (with a **Height**), **Truss** or **Lighting pipes**. **Band risers** makes
+[risers of the stage](stage-assembly.md#band-risers) from closed shapes drawn on it.
 
 **Modify ▸ Simplify Mesh…** merges the points of the selected meshes that are closer
-than a distance you set, to make heavy imported models lighter.
+than a distance you set. To lighten whole models, with their small parts and doubles, use
+[**Tools ▸ Optimise Models…**](preferences.md#optimise-models).
 
 **Modify ▸ Trace Bitmap…** draws closed polylines round the parts of the selected
 pictures that are darker than a **brightness** you set (1 to 254).
@@ -261,6 +266,11 @@ undo steps.
   - **Release Guide** moves selected guides back to the active class.
   - **Lock Guides** and **Unlock Guides** lock or unlock every guide.
   - **Show Guides** shows or hides the Guides class (also in **View ▸ Show ▸**).
+  - **Print Guides** puts guides on paper too. It is off to begin with, so PDFs, prints and
+    sheet pictures leave them out. A drawing that already had guides keeps printing them until
+    you turn it off.
+  - **Copy Guides to Other Sheets** puts this sheet's guides, or only the selected ones, on
+    every other sheet with the same paper size. Guides already there aren't doubled.
   - **Clear Guides** deletes every guide.
 - **Modify ▸ Drafting Aids ▸** adds reference marks:
   - **Locus at Selection Centre** puts a 2D locus at the middle of the selection.

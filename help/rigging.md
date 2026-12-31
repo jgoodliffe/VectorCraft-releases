@@ -72,6 +72,7 @@ A truss's Object Info has:
 - **Tower Hardware** (upright truss only): **Base**, **Top** and **Sleeve**, to count a base plate, a top plate or head, and a sleeve block.
 - **Weight (kg/m)**: an estimate for the profile and width. Type your own figure, or click **Default** to go back to the estimate.
 - **Upright**: makes any position stand or hang upright, with **Top Height (Z)** and **Bottom Height**.
+- **Stands On** (an upright pipe or truss that reaches the floor): a **Tank Trap**, **Square Plate**, **Round Plate** or **Wheeled** base with its ballast, drawn in plan and 3D. **Tip Check** compares the pull of the lights and side arms on the boom with what the base holds. It is a planning estimate, and lights without a weight are listed, not guessed.
 
 The parts list counts one connector set per chord at every joint. A box truss has 4 chords, a triangle 3 and a ladder 2. A joint is section to section, truss to block, or truss to truss. For conical couplers, each set is a coupler, two pins and two safety clips. Bolted plates count four M12 bolts, four nyloc nuts and eight washers per joint.
 
@@ -511,6 +512,34 @@ What it takes for granted:
 
 It is a planning figure, not a certified calculation. A competent person checks and signs off the rig.
 
+## Truss build tapes
+
+A build tape is a strip as long as the truss, printed at full size. Lay it along the truss on the floor and hang each light and hoist at its mark.
+
+Select one or more trusses or pipes, or none for all of them, and choose **Production ▸ Rigging Reports ▸ Truss Build Tapes…**. Runs that meet end to end at one height make one tape, so a circle truss is one tape as long as its circumference. A tower, boom or ladder is taped from its foot up.
+
+| Setting | What it does |
+|---|---|
+| **Truss** | Every tape, or one of them. |
+| **Paper** | **Roll** makes pages up to 5 m long. A sheet size cuts the tape into sheets: trim them on the dashed lines and join them end to end. |
+| **Landscape**, **Portrait** | The tape runs across the page, or down it. |
+| **Tape width** | How wide the strip is. On a sheet too small for it, it is narrower. |
+| **Measured from** | Where the scale starts: the start of the run, its middle or its end. |
+| **Each light says** | Text and [data tag](data-tags.md) fields, such as `#Unit Number#`. |
+| **1000 mm prints as** | For a printer that isn't true to size. Print a tape, measure 1000 mm of it and type what it comes to. |
+| **List what to collect** | The lights, hoists, loads and truss sections for the run, ahead of its start. |
+
+On the tape:
+
+- A black line and a ring is a light. The ring is on the side it hangs, and the arrow is the way it points.
+- A red line and a triangle is a hoist. A thin red line is another load.
+- A double grey line is a joint between truss sections, or a corner. A dashed grey line is the middle.
+- The small grey triangles say which edge is upstage.
+
+Print the PDF at 100%, never "fit to page", then check that the 100 mm line at its start is right before you use it. A tape shows where things were drawn. It does not check the rig.
+
+Corner and junction pieces have no tape. What hangs on side arms is on the tape of the upright they are clamped to.
+
 ## The Rigging menu
 
 ![Production ▸ Rigging](../images/rigging-menu.png)
@@ -529,7 +558,7 @@ It is a planning figure, not a certified calculation. A competent person checks 
 | **Add Distributed Load at Selection…** | The same, spread along the whole of each selected position. |
 | **Reset Rigging IDs** | Numbers the rig afresh, from the back of the plan forward, then left to right. Truss runs get Position IDs T1, T2…, other positions P1, P2…, and hoists Hoist IDs M1, M2…. Rigging points are renamed by kind (HP1, BC1, SB1, SP1…). |
 
-**Production ▸ Rigging Reports ▸** has **Load Overview**, **Rigging Report…**, **Structural Analysis** and **Hoist Report**, described above.
+**Production ▸ Rigging Reports ▸** has **Load Overview**, **Rigging Report…**, **Structural Analysis**, **Hoist Report**, **Show Loads in Plan** and **Truss Build Tapes…**, described above.
 
 ## Limits
 
