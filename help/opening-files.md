@@ -141,11 +141,20 @@ list VectorCraft. Use **File ▸ Open…** in VectorCraft instead.
 | **File ▸ Save** | ⌘S | Saves the drawing. The first time, it asks for a name and place. |
 | **File ▸ Save As…** | ⇧⌘S | Saves under a new name; you go on working in the new file. |
 | **File ▸ Save a Copy As…** | | Writes a copy (named "… copy.vcd" to begin with); you go on working in the original. |
+| **File ▸ Save a Copy for Earlier Version…** | | Writes a copy that an earlier VectorCraft can open. See [below](#a-copy-for-an-earlier-version). |
 | **File ▸ Save All** | | Saves every open drawing with changes. Drawings never saved ask where to go. |
 | **File ▸ Revert to Last Saved Version** | | Throws away the changes since the last save, after asking. This can't be undone. It is available only for a saved drawing with changes. |
 
 The window's title shows the drawing's name, with "— Edited" while it has unsaved
 changes. Its document tab shows a ● before the name.
+
+### A copy for an earlier version
+
+A drawing that uses nothing new opens in earlier versions as it is: **File ▸ File Info** says from which. For one that does, choose
+**File ▸ Save a Copy for Earlier Version…** and the version, 0.9.48 or 0.9.49. Before you save, it lists the objects that version doesn't
+have, which are left out, and those that stay but lose newer settings. Your own drawing isn't changed.
+
+![What an earlier version would lose, before the copy is saved](../images/older-copy.png)
 
 ### The .vcd format
 

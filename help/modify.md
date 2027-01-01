@@ -179,6 +179,9 @@ The **Duplicate Array** dialog has four kinds:
 
 ![Lights up a spiral, round an upright circle and in an upright grid](../images/arrays-upright.png)
 
+With lights selected and [focus points](focus.md#place-focus-points) in the drawing, **Focus lights on** puts the whole
+array on one of them.
+
 The copies become the selection. Copied lighting devices hang on copied positions. A light
 copied to another height without its position comes off it, so it stays at that height.
 

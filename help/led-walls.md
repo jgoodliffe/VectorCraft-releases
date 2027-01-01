@@ -48,6 +48,9 @@ Drawing the wall itself, cutting out panels, and the screen settings are in
      wall tipping or sliding, indoors or in wind.
    - **Cabinet Seams**: draws every cabinet in 3D. Turn it off for one plain surface, which is
      quicker for a very large wall.
+   - **Cabinet Backs**, with the seams on: draws a rim and a power and data box behind each cabinet, for views from
+     backstage. It is a usual shape, not the maker's, and takes up no more depth than the tile's. See-through tiles and
+     floors have none.
    - **Weight** and **Max Power**, when the tile's weight and power are known. The weight takes
      in the bars and hardware, and is what the truss and hoists carry, spread along the wall
      column by column. Average power shows for
@@ -200,6 +203,10 @@ map turns with it, and the rear view and the wall schedule say so. A panel that 
 top pixel of that part. The map, the picture on the wall in 3D and the meshes for media servers follow, and it says which other
 panels show the same pixels. The panel itself stays where it hangs. **Turn** and **Flip** leave the 3D picture as it is, since
 the processor puts it right.
+
+**Forward** hangs a panel in front of its wall, or behind it below zero. Click the panel and type how far, up to 5 m. Plan, 3D
+and the picture follow. The grid shows it lighter in front and darker behind. Brackets for it are not drawn, and its weight
+still counts at the wall.
 
 1. Select the wall.
 2. In Object Info, click **Export Pixel Map…**.

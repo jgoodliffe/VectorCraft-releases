@@ -158,6 +158,10 @@ To give each device the next unit number as it is hung, turn on **Number units o
 hanging positions** in **File ▸ Document Settings ▸ Production Preferences…**. For
 channels and other fields see [Numbering](numbering.md).
 
+## Number a truss's sections
+
+**List…** beside **Pieces** in Object Info gives each section the ID on the real one: see [Pieces](pieces.md).
+
 ## Change Trim Height of System
 
 Select one level run and choose **Production ▸ Rigging ▸ Change Trim Height of

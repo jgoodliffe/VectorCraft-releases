@@ -89,7 +89,7 @@ place them on sheet layers, and send the rig to a console, Lightwright or Vision
 | **Device Numbering…** (⌥⇧⌘N) | Number devices: [Numbering](numbering.md). |
 | **Find and Modify…** | Find objects by their data and change them: [Selection](selection.md). |
 | **Lighting ▸** | DMX Patch…, Auto Number Positions (⌥⇧⌘O), Focus Lighting Devices… (⌥⇧⌘F), Focus Lighting Devices Along Path…, Replace Lighting Device… (⌥⇧⌘R), Convert to Lighting Device, Convert to Hanging Position, Label Legend Manager… (⌥⇧⌘L), Create Label Legend from Lighting Device…, Assign Legend to Lighting Devices…, Create Labels…, Lighting Symbol Maintenance…; then Attach Selected Devices and Hoists to Positions, Create Pipe from Shape, Space Devices Evenly, Spread Devices Along Position, Turn Devices to Their Focus Points, Show Focus Lines; then the Select … Lighting Devices commands and Turn Lighting Devices On/Off. |
-| **Lighting Reports ▸** | Generate Paperwork…, Instrument Schedule…, Instrument Summary & Patch Check…, Place Report on Layer ▸ (every report), Lightwright Data Exchange…, Inventory and Equipment List…: [Paperwork](paperwork.md). |
+| **Lighting Reports ▸** | Generate Paperwork…, Instrument Schedule…, Instrument Summary & Patch Check…, Place Report on Layer ▸ (every report), Lightwright Data Exchange…, Inventory and Equipment List…, Tour Venues…: [Paperwork](paperwork.md). |
 | **Live Preview ▸** | DMX Recording: [Live Preview](showcase.md). |
 | **Cable/Power Planning ▸** | Power Report…, Cable Report…, circuit assignment, running and bundling cables, Power & Data Schematic: [Cables and power](cables-power.md). |
 | **Rigging ▸** | Change Trim Height of System…, truss, house points, drops, bridles, loads, Reset Rigging IDs: [Rigging](rigging.md). |

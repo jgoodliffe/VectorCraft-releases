@@ -87,7 +87,9 @@ The Resource Browser (⌘R) is a resizable window with three parts.
 - **The source tree** on the left:
   - **This File**: **All Resources**, then each kind with a count, and the folders
     inside each kind.
-  - **Libraries**: the built-in equipment categories.
+  - **Libraries**: **All Equipment**, then each built-in category: lights, truss, hoists,
+    decks, loudspeakers, LED tiles, projectors, video and control, network devices and
+    symbols.
   - **Other Files**: the library files listed under Other Files.
   - **Vectorworks**: the Vectorworks libraries, when Vectorworks is installed.
 - **The grid** in the middle: a thumbnail of each resource drawn from the resource
@@ -99,6 +101,19 @@ The Resource Browser (⌘R) is a resizable window with three parts.
   maps, a wall style's thickness and layers…) and buttons.
 
 ![The Resource Browser showing this file's resources](../images/resource-manager-browser.png)
+
+### Search all equipment at once
+
+Click **All Equipment** at the top of **Libraries** and type a maker or model. It looks
+through every category together, so *Barco* lists its projectors and its screen processors together. Each one's kind is under its name. The
+**All Types** menu narrows it to one kind. In the docked Resource Manager, choose **All
+Equipment** in the category menu.
+
+Double-click an item to use it: each one sets up the right tool. **Video and Control**
+items (mixers, media servers, LED processors, converters) set up the
+[Signal Device tool](tools-signal-flow.md).
+
+![All equipment by one maker in the Resource Browser](../images/resource-manager-all.png)
 
 ### Use a resource
 

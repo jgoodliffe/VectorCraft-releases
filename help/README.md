@@ -120,6 +120,7 @@ been checked with real hardware, the page says so.
 - [Soft goods](soft-goods.md)
 - [Stage decks](stage-decks.md)
 - [Stage assemblies](stage-assembly.md)
+- [Pieces](pieces.md): number truss sections, stage decks and LED cabinets
 - [Scaffold builds](scaffold.md)
 - [Ladder truss arrays and floor stands](truss-arrays.md)
 - [Lighting track runs](lighting-track.md)

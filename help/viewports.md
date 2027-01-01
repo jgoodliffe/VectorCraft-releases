@@ -63,6 +63,8 @@ Select the viewport (click its frame) and use **Object Info**:
 | Layers | **All visible design layers**, or untick it and tick the layers to show. |
 | View rotation | Turns the drawing inside the frame about its centre. |
 | Line weight scale | Multiplies every line weight inside the viewport. |
+| Outlines | On a 3D view drawn in lines. The weight of the line round each object: see [Heavier outlines](#heavier-outlines). |
+| Cut edges | On a section or a Clip Cube view drawn in lines. The weight of the line round each face that is cut. |
 | Fixtures | On a level 3D view drawn in lines (elevations and sections). **Draw as outlines**: see [Fixtures from the side](#fixtures-from-the-side). |
 | Drop shadows | Untick **Show** to leave out the plan [shadows](attributes.md#drop-shadows) of what the viewport shows and of its annotations. |
 | Cut faces | On a section or a Clip Cube view. **Fill by class** gives each cut object its own or its class's fill and hatch, or the viewport's class or layer fill where one is set; off, every cut is solid gray. An object with no fill cuts white. Lit viewports keep their rendered picture. |
@@ -134,6 +136,19 @@ dots, or as the area they cover where dots would run together.
 
 Printing, PDF, DXF and DWG match the sheet. Untick **Draw as outlines** to draw every edge of
 the body instead.
+
+
+## Heavier outlines
+
+An elevation, section or other 3D view drawn in lines reads better when the outside of each object is heavier than the
+edges within it. Select the viewport and choose a weight for **Outlines**, such as 0.35 mm. For a section, choose a
+heavier one for **Cut edges**, such as 0.7 mm.
+
+![The same view with every edge alike, and with 0.35 mm outlines](../images/outline-weights.png)
+
+Gaps within an object, as in a truss or a window in a wall, keep thin lines. A class's or layer's own weight changes the
+outline only where it is heavier. On screen, lines stay thin unless **Zoom line thickness** is on; prints and exports
+have the weights. DWG live 3D views can't hold them, so such a viewport is exported as lines.
 
 ## Crop a viewport
 
@@ -241,7 +256,7 @@ to what lights it.
 With a viewport selected, Object Info has:
 
 - **Device labels**: **Each device's own**, **(No Labels)**, or one [label legend](label-legends.md) for every lighting device in this viewport, in plan and in 3D. A device set to no labels stays without.
-- **Data tags**: untick **Show** to leave out the tags on design layers. Tags placed on the sheet always show.
+- **Labels**: **As in the drawing** follows [View ▸ Labels](label-legends.md#show-and-hide-labels). Tick or untick a kind to choose for this viewport alone, such as screens without their names, or data tags shown on one sheet only. Labels placed on the sheet always show.
 
 ## Data tags through viewports
 

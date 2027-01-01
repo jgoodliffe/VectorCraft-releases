@@ -81,7 +81,8 @@ VectorCraft keeps its own files in `~/Library/Application Support/VectorCraft/`:
 
 | What | Where in the folder |
 |---|---|
-| Preferences, palette layout, workspaces, custom shortcuts and menus | `Preferences.json` |
+| Preferences, palette layout, workspaces, custom shortcuts and menus, tool presets | `Preferences.json` |
+| The tools' last settings | `Tool Settings.json` |
 | Templates saved with **File ▸ Save as Template…** | `Templates/` |
 | Autosave backups of drawings that have never been saved | `Backups/` |
 | The library folder and files added to the Resource Manager's other files | `libraries.json` |

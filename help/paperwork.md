@@ -68,6 +68,8 @@ away in Object Info. Drag it like any other object.
 | Event Seating | Tables by kind with their seats, plus theatre seating capacity. |
 | Seating Report | Every row of the seating layouts, with its seats and their numbers. |
 | Video Report | Every video screen: image size, projector, brightness, LED tiles and power. |
+| Projector Schedule | Every projector: model, lens, position, throw, image, lens shift, what it lands on and lux. |
+| Piece Schedule | Every section, deck or cabinet of the trusses, stages and LED walls whose [pieces](pieces.md) have IDs or notes: size, weight, ID and note. |
 | LED Wall Schedule | Every LED wall: tiles, spares, size, resolution, weight, power and runs, then the tiles of each kind to send. |
 | LED Data Ports | Every LED wall's data runs by processor and port: tiles, first and last tile, pixels, load, backup port, and any clash. |
 | LED Processors | Every LED processor with its model, walls, ports and pixels used, and how they compare with its maker's limits. |
@@ -80,6 +82,7 @@ away in Object Info. Drag it like any other object.
 | Drape Schedule | Every drape: cloth, size, fullness, stock drapes, finished size, cloth area, cuts, length of cloth and weight, then totals for each cloth and height. |
 | Video Signal Flow | Each media source and the screen it feeds, with resolution, position and circuit. |
 | Site Equipment | Every site object (marquees, cabins, mats, fencing, cable ramps) with count, length and weight, and totals by type. |
+| Site Order Sheet | What the site equipment comes to by kind and size, with [spares and hire prices](site-objects.md#order-and-price-the-site). |
 | Space Report | Every room (from the [Space tool](tools-building-shell.md#space)) by number, with name, use, ceiling height, area, perimeter and volume, then a total for each use and for all spaces. Flags a number used twice or missing, a very small room and a low ceiling. |
 | Mic Patch | Each microphone, the stage-box input it is on and its console channel, in box and input order, with clashes flagged; then how full each stage box is. See [Audio/Video tools](tools-audio-video.md#microphone). |
 | Signal Devices | Each device in the [signal flow diagram](tools-signal-flow.md) by location, with its ports and how many are used; then how many of each to supply |
@@ -103,6 +106,8 @@ away in Object Info. Drag it like any other object.
 | Accessory Summary | Every accessory hung on the devices, counted, with weight; then the clamps and hangers (with any weights you entered) and safety bonds recorded on them. |
 | Shop Order | Devices by type, accessories, gel and gobos to order, each with spares added. |
 | Equipment List | The [equipment list](#inventory-and-equipment-list): what is needed, spare, owned and short, and who supplies it. |
+| Tour Equipment | What this drawing and each of its [venues](#tour-venues) needs, and the most of each item. |
+| Venue Differences | What is missing, substituted or added at each [venue](#tour-venues), and where. |
 | Channel Map | A row per position with its channels in order along the run. |
 | Focus Chart | Devices grouped by focus point, for the focus session. |
 | Record Report | Every object with a chosen record format attached, a column per field. |
@@ -141,7 +146,7 @@ Select the table and use Object Info. What it offers depends on the report.
 The schedule-style reports (Cable Inventory, Power & Data Schematic, Line-Set Schedule,
 Hoist Report, Truss Inventory, the seating and video reports, Door and Window Schedule,
 Reference Diagram, Accessory Summary, Sheet Transmittal, Focus Chart, Record Report and Worksheet), Shop
-Order, Channel Map, Cut Sheets, Site Equipment, Space Report, Mic Patch, Video Signal Flow, LED Data Ports, LED Processors, Signal Devices, Signal Circuits, Signal Checks, Reference Distribution, IP Schedule, Switch Port Schedule, Network Cable Schedule, Network Universes, Electrical Kit List, Router Matrix, Video Outputs, Port Use, Network Video, Drawing Changes, Rack List, Rack Wiring, DMX Patch, Console Capacity, Camera Schedule, Deck Schedule, Riser Schedule, Stage Lift Schedule, Automation Schedule, Attachment Schedule, Drape Schedule and Equipment List have fixed columns and show only
+Order, Channel Map, Cut Sheets, Site Equipment, Site Order Sheet, Space Report, Mic Patch, Video Signal Flow, LED Data Ports, LED Processors, Signal Devices, Signal Circuits, Signal Checks, Reference Distribution, IP Schedule, Switch Port Schedule, Network Cable Schedule, Network Universes, Electrical Kit List, Router Matrix, Video Outputs, Port Use, Network Video, Drawing Changes, Rack List, Rack Wiring, DMX Patch, Console Capacity, Camera Schedule, Deck Schedule, Riser Schedule, Stage Lift Schedule, Automation Schedule, Attachment Schedule, Drape Schedule, Piece Schedule, Equipment List, Tour Equipment and Venue Differences have fixed columns and show only
 their row count.
 
 ### Split a long report over sheets
@@ -243,6 +248,34 @@ it is linked to equipment on the plan, which is counted already.
 
 What you own is saved with the drawing. The **Equipment List** report puts the same list on a
 sheet, and **File ▸ Export ▸ Report…** writes it to Excel.
+
+## Tour Venues
+
+![Three venues of one drawing and the equipment they need between them](../images/new-tour.png)
+
+**Production ▸ Lighting Reports ▸ Tour Venues…** keeps a list of the venues one design goes to, the
+most equipment any of them needs, and how each differs from this drawing.
+
+1. Open the master design and press **New Venue…**. It saves a copy of the drawing under the name you
+   give it and lists it. Press **Open** to change that copy to suit the venue.
+2. Venues already drawn come in with **Add Drawing…**.
+3. After a venue's file is saved it shows as **Out of date**. **Read Again** reads the ones that have changed.
+
+- **Equipment** has a column for each venue. **Most** is the most of each item any one of them needs,
+  so it is what to send out. Spares and what you own come from the [equipment list](#inventory-and-equipment-list),
+  and **Short** is what to hire.
+- **Differences** lists what a venue is **Missing**, what it has **Substituted**, and what is **Added**,
+  with where each is. A light moved or renumbered is still the same light. Taking one from one place
+  and adding another like it elsewhere is no difference.
+- Clear the tick beside a venue to leave it out. Clear the one beside **This drawing** when it is only
+  a master and never goes on.
+
+What was last read of each venue is saved with the drawing, so its reports work without the files. They
+are **Tour Equipment** and **Venue Differences** in **Place Report on Layer**.
+
+A change to the master doesn't change the venues' copies. In a drawing added with **Add Drawing…**,
+things are matched by unit number, name or place. Cables, accessories and other small parts
+are counted under Equipment, but not listed under Differences.
 
 ## Create Report
 

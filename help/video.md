@@ -91,11 +91,17 @@ To place a projector without a screen (for example throwing onto a wall or a set
 piece):
 
 1. Choose the **Projector** tool (or the **Video Screen** tool with **Projector only** turned on in the Tool bar).
-2. Set the **Aspect:**, **Throw ratio:**, **Lens height:** and **Lumens:** in the Tool bar.
-3. Click the projector's lens.
+2. Pick a **Model:** from the library with **▾** in the Tool bar, or set the **Aspect:**, **Throw ratio:**, **Lens height:** and **Lumens:** yourself.
+3. Click the projector's lens. On or beside a truss or pipe, it hangs there.
 4. Click where it throws its image. The throw reaches that point.
 
-Select it to set its **Model**, **X**, **Y**, **Lens Height**, **Rotation**, **Tilt**,
+**Hung On** says which truss or pipe it hangs under, and moves it to another or to none. **Drop** is the gap from the
+underside of the truss to the top of the projector, for its frame or clamps. It moves and trims with the truss, and its
+**Weight** counts in the truss's load, its hoists, the Load Overview and Structural Analysis.
+
+![A projector hung under a truss, with what it hangs on and its drop in Object Info](../images/video-projector-hung.png)
+
+Select it to set its **Model** (**▾** lists the library's), **X**, **Y**, **Lens Height**, **Rotation**, **Tilt**,
 **Throw**, **Throw Ratio** (with the lens range shown, in a warning colour when
 outside it), **Lens Range**, **Aspect** and **Lumens**. Object Info shows the
 **Image** size and the **Brightness** in lux. **Weight** and **Power** (with its
@@ -106,6 +112,20 @@ gives its width. Object Info lists it as **Overlap**, with the edge it is on. **
 sets the **Edge blend** of both projectors, and of any others the picture runs on into, to match,
 so that their light adds to one. Pictures one over the other to add their light up are left as they
 are. This takes each picture as landing at its own throw, so set the throws to the surface first.
+
+Object Info says what the picture **Lands On**, with the share of it on each thing, and the
+**Light There** in lux, for the distance and slant of each surface. It counts what is shown, and
+the floor where nothing is drawn. When something straight ahead is nearer or farther than the
+throw, **Meets At** gives the distance and **Set Throw** takes it.
+
+Tick **Show Coverage** to see the space the light crosses in 3D views, stopping at whatever it
+meets. The edge of the picture is drawn where it lands, in plan and in 3D. A projection screen has
+**Show Coverage** too, from its projector to the screen.
+
+![A picture landing on a flat, a platform, the floor and the back wall](../images/new-coverage.png)
+
+These are planning figures: the light is taken as even over the picture, with nothing lost in the
+lens or the room.
 
 ![A projector on its own (at the bottom, labelled Laser 20K) with its throw lines up to the back wall](../images/video-projector.png)
 
@@ -139,6 +159,9 @@ To add an LED tile, projector, network device, loudspeaker, truss, hoist or stag
   show as the maker's; without them they show as entered by hand.
 - **Add Connector** and **Add Property** keep its connectors and anything else you want to note. They are for
   reference: cabling doesn't use them.
+- **Add Mounting Point** keeps how many there are, what fixes to them and the most each may carry. VectorCraft shows
+  what each takes when the weight is shared evenly, in a warning colour when that is more than it may. A real load is
+  rarely shared evenly, so treat it as a guide. Projectors carry theirs into the drawing, under **Mounting**.
 - **Edit…** and **Delete** work on your own entries. Drawings that use an entry keep their own copy of its figures.
 - **Export My Equipment…** writes them all to a file. **Import Equipment…** adds the entries of such a file on
   another computer, leaving out any the library already has.
@@ -256,6 +279,9 @@ the drawing changes; see [Paperwork](paperwork.md) for editing and placing repor
   and pitch), Output (lumens and foot-lamberts, or the LED resolution), Power,
   Weight and Circuit, then a total of screens, projectors, power and weight.
   Unnamed screens are called Screen 1, Screen 2 and so on.
+- **Projector Schedule**: one row per projector, on its own or with a screen, with Model, Lens,
+  Lumens, where its lens is, Turn and Tilt, Throw, Throw Ratio (with the lens's range), Image,
+  Lens Shift and Keystone for a screen's projector, what it Lands On, and Lux.
 - **Video Signal Flow**: one row per media source, with the Signal kind, the Screen it
   feeds, its Kind, Resolution, where it is Hung On, and its Circuit. A screen with no
   sources shows "(none set)". A screen linked to a device in the

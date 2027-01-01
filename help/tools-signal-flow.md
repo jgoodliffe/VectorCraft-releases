@@ -122,6 +122,21 @@ A wall with no processor takes the one it is wired to, or gets one of its own.
 
 Devices and circuits that are there already are kept, so choose it again after changing a screen. Circuits a change leaves behind aren't removed. The message at the bottom says when something couldn't be joined, such as a port that is in use.
 
+## Add the plan's cables
+
+![A console, switches, a node and two lines of lights, cabled on the plan and taken into the diagram](../images/signal-from-plan.png)
+
+**Production ▸ Cable/Power Planning ▸ Add Plan Cables to Signal Diagram** turns the signal cables you have drawn on the plan, and the links of the [Network Planner](network-planner.md), into circuits. Select cables or equipment first to add only those cables and what is plugged into that equipment.
+
+- Equipment that isn't in the diagram gets a device, linked to it. A network device brings its own ports. Others get the usual ports for their kind, and one more where a cable needs it.
+- Each circuit has its cable's number, unless another circuit has that already.
+- A circuit that is there already is matched to its cable instead of being drawn twice, so choose the command again after drawing more.
+- A device you drew yourself is given no new ports. The message at the bottom names the first cable with no free port.
+
+Both ends of a cable have to be plugged into something: draw it from one object to the other. Power cables are left out. The signal is the usual one for the cable's type: a video cable is taken as SDI, an audio cable as mic or line, unless the devices' ports say otherwise. The way a signal goes follows the ports, or else the way the cable was drawn. Deleting a cable leaves its circuit.
+
+The [Signal Patch](#signal-patch) checks also list a cable between two devices of the diagram that no circuit joins.
+
 ## Lengths from the plan
 
 Link a device to the equipment it stands for: press **Choose…** beside **On Plan** in Object Info, then click it in Top/Plan. Link a rack the same way, and every device in it is there too.

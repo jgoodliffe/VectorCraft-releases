@@ -19,12 +19,14 @@ always use, buttons to hide the rig while you work on the stage.
    *Listening on 127.0.0.1:9760*. Change the port if another program uses it.
 3. **Command list…** opens a window with every command and every menu command id.
 
+![Remote Control in VectorCraft Preferences](../images/new-remote.png)
+
 It is **off** until you tick it, and off again after you untick it.
 
 ## Safe by design
 
-- **This computer only.** It listens on `127.0.0.1`, so nothing on your network or the
-  internet can reach it. Requests that carry a web page's `Origin` or a different host
+- **This computer only**, until you [let others in](#control-it-from-another-computer). It listens on
+  `127.0.0.1`, so nothing on your network or the internet can reach it. Requests that carry a web page's `Origin` or a different host
   name are refused, so a web page open in your browser cannot press your buttons.
 - **No files, no programs.** Nothing opens, saves, exports, imports or prints a file,
   runs a program, checks for updates, uses Project Sharing or any network service, closes
@@ -32,7 +34,7 @@ It is **off** until you tick it, and off again after you untick it.
 - **Menu rules apply.** A command that is greyed in the menu is refused, and so is one that
   would touch the drawing while a dialog is open or something is being dragged. Anything that
   changes the drawing is one undo step, so **Edit ▸ Undo** takes it back.
-- There is no password because only programs on your own computer can connect. Do not
+- Programs on your own computer need no password. Other computers always need the key. Do not
   forward the port.
 
 ## The commands
@@ -86,19 +88,72 @@ refresh them.
 **Command list…** window, for example `Undo`, `Tool(Line)`, `Group`, `FitToObjects`.
 An id is the command's name in VectorCraft and does not change between releases.
 
+## Control it from another computer
+
+For a controller or a copy of Companion on another machine:
+
+1. In **Preferences ▸ Remote Control**, tick **Let other computers on this network connect**. It is off until you do.
+2. **Copy** the key, and have the other program send it with every request as a header:
+   `Authorization: Bearer` and the key.
+3. Use the address shown after *Listening on*, such as `http://192.168.1.20:9760/command`. macOS or Windows may ask
+   whether to let VectorCraft accept connections.
+
+Only computers on a private network, such as the show's own, are answered. A request without the key is refused with
+401, and can't even read the command list. **New Key** stops the old one at once. Requests and the key are not
+encrypted, so anyone who can watch the network's traffic can read them: use it only on a network you trust. OSC and
+the Stream Deck plug-in still work on this computer only.
+
+## Companion, QLab and other OSC programs
+
+Tick **Listen for OSC too** under **Remote Control** to send the same commands as Open Sound Control
+messages, over UDP to `127.0.0.1` and the same port. In Bitfocus Companion, use its generic OSC
+connection. It has to run on the same computer.
+
+The address is `/vectorcraft/` and the command. Its arguments follow in the order of the table above:
+
+| To do this | Address | Arguments |
+|---|---|---|
+| Go | `/vectorcraft/cue.go` or `/vectorcraft/cue/go` | none |
+| Front view | `/vectorcraft/view` | `Front` |
+| Hide a layer | `/vectorcraft/layer` | `Rig`, `0` |
+| Select the washes on LX 1 | `/vectorcraft/select` | `Wash`, `LX 1` |
+
+- To leave out an optional argument before one you want, send an empty text.
+- A button that sends 1 when it goes down and 0 when it comes up works: after a command's own arguments,
+  a 0 is ignored.
+- Each message is answered with `/vectorcraft/reply`: the command, 1 if it worked or 0 if not, and what
+  was wrong. It goes to the port the message came from.
+- `/vectorcraft/state` also sends back `/vectorcraft/state/cue`, `playing`, `view`, `render`, `selected`
+  and `unsaved`, for buttons to show.
+- Messages in a bundle run at once, whatever time it gives.
+
 ## The Stream Deck plug-in
 
-The plug-in has these actions: **Run Command**, **Cue** (Go, Back, Release or go to a cue
-number), **Set View** (standard view, render mode or saved view), **Toggle Layer** (a layer
-or a class) and **Playback**. Buttons show state: a layer button is lit when
-the layer is visible, a tool button when its tool is active, a cue button shows the
-current cue number. It is built with Elgato's Stream Deck SDK and is not distributed
-with VectorCraft's app; see `integrations/streamdeck/README.md` in the source for how to
-build and install it.
+This is a **beta**: it hasn't been tried on a real Stream Deck yet. Please
+[say how it goes](https://github.com/jgoodliffe/VectorCraft-releases/issues).
+
+1. Download `app.vectorcraft.streamdeck.streamDeckPlugin` from the
+   [download page](https://github.com/jgoodliffe/VectorCraft-releases/releases/latest). It needs the Stream Deck app 7.1 or newer.
+2. Open the file to install it.
+3. Turn on **Remote Control** in VectorCraft, then drag an action from **VectorCraft** in Stream Deck's list onto a key or dial.
+
+| Action | On a | What it does |
+|---|---|---|
+| **Run Command** | key | Any menu command by its id. Lit while it's ticked, such as the tool in use; dim when it can't run. |
+| **Cue** | key | Go (with the current cue's number), Back, Release, or go to a cue number. |
+| **Set View** | key | A standard view, a render mode or a saved view. |
+| **Toggle Layer** | key | Shows or hides a layer or class. Lit while it's visible. |
+| **Playback** | key | Plays, pauses or rewinds the Visualiser. |
+| **Selected** | key | How many objects or lights are selected. Press to zoom to them, or to clear the selection. |
+| **Dial** | dial | Zooms, moves the view, or steps through layers, standard views or cues. Press it, or tap the strip, for what the strip says. |
+
+Each key takes your own title and its own colour when lit. A key that can't do its job turns red for three
+seconds and says why. **offline** means VectorCraft isn't open, or **Remote Control** isn't ticked.
 
 ## Limits
 
 - Cue Go, Back and Release move the Visualiser's own cue stack; they do not send anything
   to a lighting console.
 - Playback works on the Visualiser's clock. A drawing with nothing to play stays paused.
-- Not tested with a physical Stream Deck here; the plug-in follows the published SDK.
+- The plug-in was tested with VectorCraft and a stand-in for the Stream Deck app, not yet with a real Stream Deck.
+- OSC was tested with messages made here to the published OSC 1.0 layout, not with Companion or QLab.

@@ -57,7 +57,11 @@ The tools are described set by set in [Basic tools](tools-basic.md),
 
 With several objects selected, Shape offers a **Class** pop-up that changes them all,
 and for lighting devices the device fields, where an edit applies to every selected
-device. With nothing selected, Shape says **No selection** and counts the drawing's
+device. When they are all the same kind, such as LED walls, projectors, decks, drapes, stands,
+trusses or loudspeakers, Shape shows the first one's rows, and what you change is set on all
+of them in one undo step. Each keeps its own place, name, number and address, so those rows
+change nothing here, and a button in the rows acts on the first object alone. With nothing
+selected, Shape says **No selection** and counts the drawing's
 objects and lighting devices.
 
 **Window ▸ Palettes ▸ Shape**, **Data** and **Render** open Object Info at that tab.

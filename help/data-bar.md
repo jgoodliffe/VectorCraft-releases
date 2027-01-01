@@ -66,6 +66,7 @@ Units…**. You can also type the unit after the number:
 | `4ft` | 4 feet |
 | `3'6"`, `3'-6"` or `3' 6` | 3 feet 6 inches |
 | `3'` | 3 feet |
+| `1m 200mm` or `3ft 6in` | A larger unit, then a smaller one |
 | `6 1/2"` or `3'6 1/2"` | Inches with a fraction |
 | `3m/4`, `1.5+0.3` or `2*(1.2+300mm)` | A sum |
 
@@ -100,7 +101,6 @@ both in the greyed value and in what you type. The status bar shows the rotation
 - The X and Y fields before the first click only show the position; you can't type a
   starting point there. Click the first point (snapping helps; see
   [Snapping](snapping.md)).
-- No arithmetic or fractions in the fields.
 - No data bar in 3D views.
 
 ## See also

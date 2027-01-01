@@ -25,8 +25,9 @@ one for a warning.
 | Stacked devices | Devices at the same place in plan and height, within the **Stacked within** distance (25 mm to start). A chain of close devices is one row. |
 
 Click a row to select its devices. Double-click to zoom to them too. As you fix the drawing,
-the list follows. **Show all** picks one kind of problem to list. **Copy as CSV** puts the
-listed rows on the clipboard for a spreadsheet.
+the list follows. **Show all** picks one kind of problem to list, and **By check** changes
+the order: errors first, a position at a time to walk the rig, or by channel. **Copy as CSV** puts the
+listed rows on the clipboard in that order.
 
 ## Clashes
 
@@ -45,12 +46,20 @@ layers.
 
 A moving light is also listed when its head *can swing into* something as it pans and tilts, such
 as the next light or a truss beside it. That goes by its own body and tilt range, with any pan. To
-check lights only as they stand, turn off **Moving Heads' Swing** under **Include**.
+check lights only as they stand, turn off **Swing** under **Include**.
+
+A jib or telescopic crane is checked the same way once its **Pan and Tilt Limits** are on in Object
+Info. **Pan** is how far its arm swings each way, and **Lowest Lens** and **Highest Lens** are how
+high it takes the camera. The weights behind its pivot count, and a crane's arm is run out to its
+longest.
 
 Things that move in a straight line are run through their travel, and what they meet on the way is
 listed too:
 
 - a batten with a lineset, and all that hangs on it, from its trim to its **Out Trim**
+- a truss on hoists, and all that hangs on it, from the floor up to its trim. Only what is fixed
+  in the air already is listed, such as a house bar or a balcony. Other trusses and what stands
+  below can go in afterwards.
 - a stage lift, and what stands on it, between its lowest and highest
 - what a kinetic array's winches carry
 - a camera on a track or robotic rail
@@ -68,6 +77,33 @@ What stands in front of a lens is listed as well:
 Things at the picture, or right behind it, are what it lands on. To leave this out, turn off
 **Blocked Pictures and Shots** under **Include**.
 
+### Seats that can't see the stage
+
+![A camera and its operator in front of some seats, with those that can't see marked in red](../images/new-seats.png)
+
+The list also has what hides the stage from seats: a camera and its operator, a mixing desk, a column, a
+speaker stack. Each row says how many seats it costs, and they are marked in red in plan. Rest the pointer
+on the row for their names. **Copy as CSV** includes them.
+
+- A seat counts when it loses at least half of a performer 1.7 m tall at the layout's point of focus. Set
+  **Stage Distance** and **Stage Height** in the seating layout's Object Info to put that at your stage.
+- A camera's operator counts when **Operator Space** is ticked in the camera's Object Info. They are taken
+  as 1.75 m tall, in the middle of that space.
+- Other people in the audience aren't counted here: use
+  [the seating layout's sightlines](event-design.md#check-sightlines-and-set-the-rake) for those.
+
+To leave this out, turn off **Seats' View** under **Include**.
+
+### Openings, doors and steps
+
+![A case in front of a door, one at the foot of some steps and one over a hole in a stage](../images/clash-room.png)
+
+- **Stage Openings** under **Include** lists what stands over a hole in a stage, on a section that
+  lifts out, or across the edge of a lift.
+- **Keep clear** is the room to leave on both sides of a door and past both ends of steps and ramps,
+  up to 2 m high. It starts at 900 mm, which is only a planning figure: set it to your venue's rule.
+  0 leaves these out. Anything under 50 mm high can be walked over and isn't listed.
+
 Click a row to select both objects. Double-click to zoom to the place, in plan or in 3D.
 **Ignore** stops listing the selected pair. That is kept with the drawing, and **List Ignored
 Again** brings all such pairs back.
@@ -78,8 +114,9 @@ above, drapes against drapes, and walls and models against each other. Things in
 tent or cabin aren't clashes either.
 
 The check goes by the shapes the 3D view draws. A symbol with no 3D part can't clash. A head's swing
-leaves out a scanner's mirror and lights that only tilt. Travel leaves out jibs and cranes, trusses
-raised on hoists, and the swing of a moving batten. What blocks a lens is looked for only where things
+leaves out a scanner's mirror and lights that only tilt. Travel leaves out the swing of a moving batten.
+Room for steps that turn is only checked at their foot, and power distributors have no front marked,
+so the room to work at one isn't checked. What blocks a lens is looked for only where things
 are drawn. Check anything close on site.
 
 ## Copy unit numbers and channels

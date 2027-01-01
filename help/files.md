@@ -28,7 +28,7 @@ format, the menu item for it, and where to read more.
 | STL | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **STL 3D Model…** | [3D models](3d-formats.md) |
 | FBX | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **FBX 3D Model…** | [3D models](3d-formats.md) |
 | 3D Studio `.3ds` | **3D Model (OBJ, STL, glTF, 3DS, FBX)…** | **3DS 3D Model…** | [3D models](3d-formats.md) |
-| DXF, 3D | **DXF or DWG…** | **DXF 3D Model…** | [3D models](3d-formats.md) |
+| DWG or DXF, 3D | **DXF or DWG…** | **DWG 3D Model…** or **DXF 3D Model…** | [3D models](3d-formats.md) |
 | Screens as UV-mapped OBJ, with a list | | **Screens for Media Servers (OBJ)…** | [LED walls](led-walls.md#screens-for-a-media-server) |
 | Equipment and connections: JSON | | **Show Data (JSON)…** | [Show data](show-data.md) |
 | Instrument data: CSV, Excel `.xlsx` and `.xls` | **Instrument Data (CSV, Excel)…** | **Instrument Data (Excel, CSV)…** | [Paperwork](paperwork.md) |
@@ -49,7 +49,7 @@ format. See [Opening files](opening-files.md).
 
 ## Export options
 
-DXF, DWG, Vectorworks, SVG, IFC, MVR, glTF, OBJ, STL, FBX, 3DS, DXF 3D, show data and screens for media servers ask a few questions
+DXF, DWG, Vectorworks, SVG, IFC, MVR, glTF, OBJ, STL, FBX, 3DS, DXF 3D, DWG 3D, show data and screens for media servers ask a few questions
 before they write the file. The choices are kept until you quit.
 
 Every one of these dialogs starts with **What to export**:

@@ -10,6 +10,11 @@ The **Basic** palette holds the everyday tools: selecting and viewing, text and 
 - The **Tool bar**, under the View bar, shows the active tool's modes. Each group of modes shows as a row of buttons, mostly icons (hover over one for the mode's name); a group too long for that is a pop-up. On/off modes are single toggles. The status bar names the first group's mode, for example "Rectangle Tool 1: Corner to corner Mode".
 - `U` `I` `O` `P` `[` `]` step the first to sixth mode group on to its next mode. An on/off mode (a check box or toggle) counts as a group of its own.
 - Sizes, counts and names go in the tool's preferences dialog. Open it with the preferences button at the right-hand end of the Tool bar; its title is "*Tool name* Tool Preferences". Changes apply as you make them. When a tool has nothing beyond its modes, the button is dimmed and its tip says so.
+- Tools keep their settings when you quit. Names, numbers, library symbols and wall styles are
+  not kept, as they belong to one drawing.
+- **Presets**, in the tool's preferences dialog, keeps sets of a tool's settings. **Save As**
+  saves the current ones under a name, picking a name uses them, and **Defaults** puts the tool
+  back as it came. A tool with nothing worth saving has no **Presets**.
 - At the left of the Tool bar are **Auto-Plane** and the working-plane pop-up (see [Working planes](working-planes.md)). Most tools draw in Top/Plan only; in a 3D view the Tool bar then says "This tool works in Top/Plan". Line, Rectangle, Rounded Rectangle, Circle, Oval, Arc, Polyline, Polygon and 2D Locus also draw on the working plane in 3D views.
 - While drawing: `Tab` types a length and angle, `Shift` constrains the angle, `⌫` takes back the last click, `Enter` or a double-click finishes an open-ended tool, `K` closes a polygon or polyline, `Esc` cancels. See [Drawing](drawing.md).
 
@@ -276,6 +281,16 @@ Edits the vertices and edges of the selected object.
 |---|---|
 | 1 | Move Vertex · Marquee Vertices · Add Vertex · Delete Vertex · Change Vertex · Move Edge |
 | 2 Vertex kind (Add Vertex and Change Vertex only) | Corner · Bézier · Cubic · Arc |
+
+It also reshapes what is laid along a path: LED tape, festoons, lighting tracks, fences and barriers, rope lines, railings, cable ramps, cable trays and ground protection.
+
+- Drag a point to move it. The Selection tool does this too.
+- **Add Vertex** puts a point where you click on the path, and **Delete Vertex** takes one out. Two points are the least, or three when the path is closed.
+- Heights stay with their points. Gates, openings and track feeds stay where they stand on the line, or as near as they still fit.
+- On a track or fence that bends smoothly round its points, gates and feeds keep their share of the length instead.
+- An arc of track has its radius and sweep in Object Info, not points to drag.
+
+A drape has a handle at each end, and one at its middle to bow it. One hung on a pipe or truss stays on it.
 
 No preferences dialog. See [Modify](modify.md).
 

@@ -96,8 +96,12 @@ legend's name, to:
 
 Each label stands at its device's height, with its container, colour, typeface and size.
 Hidden layers, classes and objects, Data Visualization and the Clip Cube apply to the
-labels as they do to the devices. Labels are drawn over the model, so a wall in front
-does not hide them.
+labels as they do to the devices.
+
+Labels are drawn over the model. Tick **View ▸ Labels ▸ Hide Behind Scenery in 3D** to leave out the labels of
+lights, screens and tagged objects that are wholly behind a wall, set, drape, screen or building. Lights, pipes,
+trusses, hoists and cables never hide a label, and nothing does in Wireframe or through a see-through LED screen.
+The choice is saved in the drawing, and 3D viewports and rendered pictures follow it.
 
 On screen, text never shrinks below a readable size: a legend that would be smaller is
 enlarged as a whole, and labels that would then cover one another are left out. Every
@@ -116,10 +120,20 @@ A screen or LED wall can have its label there too: tick **In 3D** beside **Label
 Pictures have them too. In **File ▸ Export ▸ Render** tick **Label legends** (off unless
 you do): the labels are drawn over the picture at its full size, so they stay sharp, and
 text never gets too small to read. The picture frames a little wider if a label would
-otherwise fall off the edge. As in the 3D view, scenery does not hide them, and labels
-that would cover one another are left out. Dark text with no container gets a white box,
+otherwise fall off the edge. As in the 3D view, labels that would cover one another are left out. Dark text with no container gets a white box,
 so that it reads on a dark picture. **Export Image ▸ Current view** has the labels as the
 view shows them, and a rendered viewport has them as other 3D viewports do.
+
+## Show and hide labels
+
+**View ▸ Labels** lists the kinds of label on the design layers: lights, data tags, hanging positions, hoists and
+rigging points, loads, stage, drapes, site and buildings, screens, audio, power and network, seating, and effects.
+Untick one to leave its names and figures out of the drawing, in plan, 3D, print and exports. The objects stay. **All
+Labels** hides or shows every kind.
+
+- The choice is saved in the drawing, and can be undone.
+- A viewport can make its own choice: see [Choose a viewport's labels](viewports.md#choose-a-viewports-labels).
+- Notes, dimensions, schedules and signal diagrams are not labels, and always show.
 
 ## Give a device its own legend
 

@@ -7,8 +7,10 @@ and send it to a console, a pixel-mapping program or the [Visualiser](visualiser
 
 ![Tape laid in plan: a patched RGB run fed from the middle, a pixel loop fed at both ends, with feeds, cut points and drivers marked](../images/led-tape-plan.png)
 
-The built-in tape types are generic, with typical figures and no maker's name. For a real
-product, enter the figures from the maker's public spec sheet and save it as your own type.
+Most built-in tape types are generic, with typical figures. Four City Theatrical QolorFLEX tapes
+have the voltage, watts, LED spacing, cut length and width from the maker's own sheets; those
+give no longest run, so it's set to one 5 m reel. For another product, enter the figures from
+the maker's public spec sheet and save it as your own type.
 
 ## Lay tape
 
@@ -74,6 +76,18 @@ size (a generic case until you type one), its circuit and what is on each output
 too many watts or too many pixels. Feeds a driver has no room for go back to a driver of the tape's own. Tapes take
 outputs in the order of their names, so adding one can renumber the outputs after it.
 
+### Power supplies
+
+Where the drivers or decoders run from DC, select them and choose **Production ▸ LED Tape ▸ Place Power Supplies**. Drivers of one
+voltage share a supply up to 600 W, a planning figure, and each is sized for its load plus a quarter. Select a placed supply as well
+and it fills up first. To feed a driver from another supply, or from the mains again, use **Powered From** in its Object Info.
+
+The supply then has the mains load and the circuit. It warns when it carries too many watts or a driver with tape of another
+voltage. The LED Tape Spec orders it once, with the cable to each driver. That length is straight there, and up or down. Cable size
+and voltage drop aren't worked out.
+
+![Two LED drivers fed from one power supply](../images/led-tape-supplies.png)
+
 ### Leaders as cables
 
 Leaders start as dashed lines. Select tapes or placed drivers and choose **Production ▸ LED Tape ▸ Draw Leaders as Cables** to
@@ -97,7 +111,8 @@ run limit per type, not a cable calculation.
 
 The drivers' mains load counts in the [power planner](power-planner.md) like a light's: give
 the tape a **Circuit Name** and **Circuit Number** in Object Info, or let **Power Plan** put it
-on a distributor. A placed driver is the load instead of its tapes, and has the circuit.
+on a distributor. A placed driver is the load instead of its tapes, and has the circuit, and a power supply is the load
+instead of its drivers.
 
 ## Patch
 

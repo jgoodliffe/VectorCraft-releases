@@ -52,6 +52,11 @@ VectorCraft's own settings. Point at a setting to see more about it.
 **Remember render mode and projection for 3D views**: the next session starts 3D views the
 way the last one left them.
 
+**Light detail**: Full, Medium or Low. In a big show nearly everything a 3D view has to draw is the
+lights' bodies. Medium leaves out screws, feet and vents and draws curves with fewer facets: about 40% of
+the faces. Low is about 20%, and still has each light's shape, size and lens. It changes the drawing's 3D
+views on this computer only. Renders, exports and the plan keep full detail.
+
 ### Editing
 
 | Setting | Does |
@@ -230,12 +235,12 @@ then click **Purge**. One undo step.
 
 **Tools ▸ Optimise Models…** makes heavy imported models lighter, in the whole drawing or in
 the selection. It shows the meshes, faces and points now and after before you click
-**Optimise**. One undo step.
+**Optimise**, with pictures of the model that changes most. One undo step.
 
 | Level | What goes |
 |---|---|
 | Conservative | Only what can't be seen: objects and faces that are there twice, and faces with no area |
-| Standard | Also parts up to 10 mm across, meshes named bolt, screw, nut, washer or rivet, and text and dimensions inside models. Points within 1 mm become one |
+| Standard | Also parts up to 10 mm across, meshes named bolt, screw, nut, washer or rivet, and text, dimensions and construction lines inside models. Points within 1 mm become one |
 | Aggressive | The same with parts up to 50 mm and points within 10 mm, and meshes that look alike joined. For scenery seen from far off |
 | Boxes | A plain box for each symbol, and for each mesh outside one |
 
@@ -249,6 +254,9 @@ else in it.
   objects with records stay as they are.
 - A mesh with a picture mapped on it keeps its points, so the picture stays in place.
 - A model made of nothing but small parts keeps them.
+- Construction lines are unfilled lines in a class with Construction, Defpoints or Guide in its name. Lines
+  drawn straight on a layer stay: [**Modify ▸ Guides ▸ Clear Guides**](modify.md) removes your own.
+- There is no picture of a model with more than 1.5 million faces.
 
 ### Check File Health
 

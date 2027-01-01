@@ -33,6 +33,12 @@ A device is an object like any other: move, rotate, copy and undo it, and it dra
 - its **ports**: name, medium (Cat6, Cat6 PoE, fibre multimode or singlemode, DMX, wireless),
   IP address, mask and VLAN, and for a DMX port the universe it outputs.
 
+### Hang a device on a truss
+
+Pick a pipe or truss under **Hung On** in Object Info, for a DMX node or splitter clamped to it, say. The device hangs
+beneath the nearest point and goes with the position when it moves. Its **Weight** counts in the hoist loads and the
+[Load Overview](rigging.md#load-overview). A device in a rack can't hang by itself.
+
 ## IP scheme and addresses
 
 Pick **10.x.x.x / 8**, **2.x.x.x / 8**, **192.168.1.x / 24** or a custom network. **Assign
@@ -144,7 +150,7 @@ to Excel or CSV.
 
 **Place Network Sheet** lists devices and ports with IPs and VLANs, then the VLANs, universes
 and cables. **Place Network Schematic** draws devices in columns by kind with cables coloured
-by medium and their lengths. Place either on a sheet layer; both update as the drawing changes.
+by medium and their lengths. With more than four kinds, similar ones share a column, so it fits across an A3 sheet. Place either on a sheet layer; both update as the drawing changes.
 
 To lay the schematic out yourself, select it and drag the handle on top of a box. The box stays there when devices or cables are added, and its cables follow. It goes in line with a box it is nearly level with. **Boxes ▸ Arrange** in Object Info puts them all back in columns. Every network schematic in the drawing has the same layout.
 

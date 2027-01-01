@@ -19,13 +19,31 @@ Everything else is set in **Object Info**. Path objects list their points, which
 
 ## What each one counts
 
-- **Marquee**: pole, frame or clear-span style, width, length, eave height and roof rise, and a bay length. Object Info lists bays, poles or legs (and king poles), floor, roof and wall area, an approximate weight and ballast per leg.
+- **Marquee**: a [style](#tents-and-marquees), width, length, eave height and roof rise, and a bay length. Object Info lists bays, poles or legs (and king poles), floor, roof and wall area, an approximate weight and ballast per leg.
 - **Site cabin**: office, welfare unit, toilet block, shower unit, dressing room, accommodation, container or generator housing, with a generic size and weight you can replace, units side by side and stacked. The same tool places a single toilet, fuel and water bowsers, waste bins, skips and lighting towers. Bowsers, bins and skips have no weight until you enter one, since it depends on what is in them.
-- **Ground protection**: track mats, road plates, walkway tiles or grass mats, along a path across a strip width or over an area. A right-angle corner is laid once; at any other bend mats overlap, and a warning says so. An area lies along its longest side unless you change **Laid At**, and lists how many mats go over its edge. **Smaller Mats** uses a second size round the edges where a whole mat would hang over. The weight of a mat comes from thickness times density unless you enter it, and a smaller one weighs by its size.
+- **Ground protection**: track mats, road plates, walkway tiles or grass mats, along a path across a strip width or over an area. A right-angle corner is laid once; at any other bend mats overlap, and a warning says so. **Product** picks a maker's panel, from eps or GL events, and sets its size and weight, with the rating the maker gives; change either and it's generic again. An area lies along its longest side unless you change **Laid At**, and lists how many mats go over its edge. **Smaller Mats** uses a second size round the edges where a whole mat would hang over. The weight of a mat comes from thickness times density unless you enter it, and a smaller one weighs by its size.
 - **Crowd Barrier** (Site set): the Fence object laid as a **Crowd Barrier** or **Stage Barricade**. The mode bar sets the unit length, height and **foot depth**, and which side the feet reach to (**Audience side** or **Stage side**: draw the line with the stage on your left, the audience on your right). The plan shades each unit's foot footprint, and counts straight, corner and gate units. At a bend of more than 5° the feet of the two units meet on a mitre, so the outside of the corner is filled with no gap and the inside has no overlap, and the two units share one stand there in 3D; a gate beside the bend leaves that foot square. Corner units sit at bends over 5°. The Site Equipment report lists the units and warns when seats of a seating layout stand inside the feet.
 - **Fence**: crowd barrier, stage barricade, temporary fence, pedestrian barrier or steel security fence. Panels are counted between gates and corners in equal lengths no longer than the panel length. Tick **Curved** to run a smooth line through the points. A gate is for people on foot, vehicles or an emergency exit, and each is counted apart. **Stays Every** puts a brace behind the fence at that spacing and at both sides of a gate. Object Info lists panels, gates, runs, stands, clamps, stays and ballast blocks.
 
 ![Site units, a curved steel fence with stays and gates, and mats over an area](../images/site-units.png)
+
+## Tents and marquees
+
+![A hip-roofed marquee, a walkway, two pagodas, an entrance tent and numbered gazebos](../images/new-tents.png)
+
+Draw one with the **Marquee** tool, then set it in **Object Info**.
+
+- **Style**: Pole, Frame and Clear-span marquees, a **Pagoda** or **Pop-up gazebo** made in square units with a roof over each, a **Walkway** and an **Entrance**, both open at the ends. Choosing a style sets its usual bay, roof and frame weight.
+- **Roof**: Ridge, Hip, Pyramid or Peak. A pyramid or peak stands over each bay.
+- **Walls** fits or takes off all of them. Under it is a button for each bay of each side: click one to go from solid (**S**) to window (**W**), entrance (**E**) and open (**–**). Shift-click sets the whole side.
+- **Floor**: boards, carpet or carpet on boards.
+- **Lining** hangs a lining under the roof and inside the solid walls, in the colour you pick.
+
+The fill in the Attributes palette colours the cover. Object Info counts the windows and entrances, and adds the floor and lining to the weight at estimates of 15 kg/m² for boards, 1 kg/m² for carpet and 0.15 kg/m² for lining. They are left out of the ballast sum, since they don't hold the tent down. The frame's weight is an estimate too: change **Section kg/m** to your supplier's.
+
+### Number pitches
+
+Select the tents, cabins or tables of a market or camp site and choose **Production ▸ Event ▸ Number Pitches…**. Type a prefix and the first number, choose the order, and press **Number**. Rows follow the way the first one is turned. Each gets its number as its name, shown on the plan and in the Site Equipment report. **Name on Plan** in Object Info shows or hides it. Locked ones are left out.
 
 ## Rope and stanchion
 
@@ -67,13 +85,25 @@ The **Cable Tray** tool (Cable/Power Planning set) is described in [Cable/Power 
 
 The **Site Equipment** report ([Paperwork](paperwork.md#place-a-report-in-the-drawing)) lists every site object with its count (bays, units, mats, panels, pieces, tables), length, weight and notes, then a total for each type.
 
+## Order and price the site
+
+![The Site Order window with spares and prices](../images/site-order.png)
+
+**Production ▸ Event ▸ Site Order…** lists what the drawing's site equipment comes to by kind and size: tents, cabins, mats, fence panels with their stands, clamps, stays and blocks, gates, ramps, posts, dance floor panels and furniture.
+
+- **Spares** adds a percentage of the loose parts, rounded up. Tents, cabins, gates and tables get none.
+- Type a price **Per Day** or **Per Week** for anything you hire. The total is for the **Hire period**, and says how many lines have no price. Prices are kept in the drawing's price list, with the truss and hoist prices.
+- **Place in Drawing** adds the **Site Order Sheet** report, which follows the drawing. **Export CSV…** saves the same list.
+
+No prices come with VectorCraft. The Truss Inventory's hire total doesn't include the site.
+
 ## Ballast
 
 The marquee sum is uplift (wind pressure `½ρv²` times a factor over the plan area) less the marquee's own weight, shared over its legs, times a safety factor. The fence sum is overturning about the downwind foot against the weight of panel and blocks, times a safety factor. Stays aren't counted in it. You set the wind speed, the factors, the foot arm and the block weight.
 
 ## Worksheets
 
-A worksheet reads any of them with `PARAM('Count')`, `Length`, `Weight`, `Ballast`, `Type` and `Name`; marquees add `Bays`, `Width`, `Poles`, `Area` and `Style`; cabins `Units` and `Area`; ground protection `Mats`, `Area` and `Mat kg`; fences `Panels`, `Gates`, `Corners`, `Straight`, `Foot depth`, `Stands`, `Clamps` and `Blocks`; cable ramps `Pieces`, `Channels`, `Width` and `Height`; rope and stanchion `Posts`, `Ropes`, `Openings`, `Longest rope`, `Height` and `Style`.
+A worksheet reads any of them with `PARAM('Count')`, `Length`, `Weight`, `Ballast`, `Type` and `Name`; marquees add `Bays`, `Width`, `Poles`, `Area`, `Style`, `Roof`, `Floor`, `Windows`, `Entrances` and `Lining` (m²); cabins `Units` and `Area`; ground protection `Mats`, `Area` and `Mat kg`; fences `Panels`, `Gates`, `Corners`, `Straight`, `Foot depth`, `Stands`, `Clamps` and `Blocks`; cable ramps `Pieces`, `Channels`, `Width` and `Height`; rope and stanchion `Posts`, `Ropes`, `Openings`, `Longest rope`, `Height` and `Style`.
 
 ## Planning aids only
 

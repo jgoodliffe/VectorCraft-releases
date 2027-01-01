@@ -72,6 +72,7 @@ models, use [**Tools ▸ Optimise Models…**](preferences.md#optimise-models).
 - Each view pane keeps its own copy of the model on the graphics card. On a large file use
   one pane or two, not four (**View ▸ Multiple View Panes**).
 - Lower **Curve resolution** in **VectorCraft Preferences ▸ Display**.
+- For a slow 3D view of a big rig, set **Light detail** to Medium or Low in **VectorCraft Preferences ▸ 3D views**.
 
 ## The Visualiser is choppy, or lights are missing
 

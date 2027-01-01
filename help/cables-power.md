@@ -79,6 +79,14 @@ Loudspeakers, video screens and projectors that draw power have their own **Circ
 
 An LED wall draws more than one output gives, so each of its [power chains](led-walls.md#power-chains) is a load of its own and goes on its own output. A big wall needs several distributors: assign it to one, then to the next, or let the [power planner](power-planner.md) spread it.
 
+## Hang a distributor on a truss
+
+In Object Info, pick a pipe or truss under **Hung On** and type the distributor's **Weight** from its data sheet. This works for any distributor, dimmer rack, circuit bar or drop box. It then hangs beneath the nearest point of that position and goes with it when it moves. Its weight counts in the hoist loads, the [Load Overview](rigging.md#load-overview) and the structural checks. One with no weight is listed there as a problem. Pick **(Not hung)** to put it back on the floor.
+
+Each item of power kit can have a **Weight** too, which its distributors take when they are made. Cables and the distributor's stand or flying frame aren't included.
+
+Network devices, such as a DMX node or splitter on a truss, hang the same way: see [Network planner](network-planner.md#hang-a-device-on-a-truss).
+
 ## Multi-circuit bars and drop boxes
 
 A circuit bar or drop box is a distributor with the **Circuit Bar** role, made with the **Multi-Circuit Object** tool (Lighting tool set, see [Lighting tools](tools-lighting.md#multi-circuit-object)). Its circuits work like a distributor's outputs: a device is on circuit *n* of bar CB1 when its Circuit Name is `CB1` and its Circuit Number is `n`. Each circuit has the rating and phase of an output, so they count in the Power Report and Power sheet (type **Circuit Bar**, with the circuits in use) and in the balancing and feeder planning.
@@ -86,7 +94,7 @@ A circuit bar or drop box is a distributor with the **Circuit Bar** role, made w
 In Object Info a bar has, besides the distributor settings:
 
 - **Style**: bar (one row of outlets) or drop box (two rows). Changing the style or the **Outputs** count resizes the body.
-- **Hung On**: the position it hangs from, and **Assign Devices**, which puts the devices hung there that have no circuit on its circuits in order along the position.
+- **Assign Devices**: once the bar hangs on a position, puts the devices hung there that have no circuit on its circuits in order along the position.
 - **Circuit Labels**: a label for each circuit ("Stage left", "Down R"…). Labels show beside the circuit number in the Power Report's circuit list.
 
 In plan it draws as a body with numbered outlets; in 3D and MVR it is a box hung under its position. The ratings are planning figures: set the real ones from the maker's data in Object Info.

@@ -22,6 +22,8 @@ checking how things line up; it gets busy on a full rig.
 
 Only the edges you would see; surfaces are filled with the background so they hide what
 is behind them. This is the clean line drawing for elevations and isometrics on sheets.
+On sheets, in PDFs and in exported images, each edge is cut exactly where it goes behind
+something.
 
 ### Dashed Hidden Line
 
@@ -280,6 +282,10 @@ shadows. Very large files build their 3D scene in the background; a "Building 3D
 label shows at the top of the view meanwhile.
 
 **Sketch** is always drawn by the processor, stroke by stroke.
+
+On sheets and in exports, the coloured areas of **Shaded** and **Shaded with Edges** are
+sorted back to front, so small parts that touch can show in the wrong order. Their edges
+are exact.
 
 Without a usable graphics card, every mode is drawn by a simpler processor painter:
 surfaces are sorted back to front, Lit (Live Preview) draws like Shaded with no spotlights,

@@ -325,7 +325,7 @@ or the Finder as a new drawing (see [Opening files](opening-files.md)).
 - 3D viewports on sheets go out as the lines they draw, cut to their frame, not as live
   layout viewports. Model space holds only the plan. (DXF has a live option for simple
   solids and walls; a 3D view that shows none of them turns it off.)
-- DWG and DXF carry the 2D plan. For the 3D model as DXF meshes, use **File ▸ Export ▸ DXF 3D Model…** ([3D models](3d-formats.md)). Solids that a CAD program can edit as solids are not written.
+- DWG and DXF carry the 2D plan. For the 3D model as meshes, use **File ▸ Export ▸ DWG 3D Model…** or **DXF 3D Model…** ([3D models](3d-formats.md)). Solids that a CAD program can edit as solids are not written.
 
 ## Tips
 

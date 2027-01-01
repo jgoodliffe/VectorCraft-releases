@@ -212,7 +212,9 @@ Loads besides lighting devices (banners, cable picks, set pieces) go on a pipe o
 
 Loads are drawn in plan with their name and weight. They count in the hoist loads, the Load Overview and the position's **Total Weight**.
 
-Soft goods, flown video screens and loudspeakers hung from hoists also load the rig. See [Soft goods](soft-goods.md), [Video](video.md) and [Loudspeakers](loudspeakers.md).
+**Cables** load a pipe or truss they run along, and the Load Overview lists each one. A cable counts where it is drawn within about 150 mm of the pipe or truss, at its height, for 1 m or more. Its slack is included. Where it drops to the floor, the drop hangs from the end of the run. A cable with a **Run Height** of 0 is on the floor and weighs on nothing. To add cable weight by hand instead, turn off **Count cables** in the [Load Overview](#load-overview).
+
+Soft goods, flown video screens, [distributors and network gear hung on a truss](cables-power.md#hang-a-distributor-on-a-truss) and loudspeakers hung from hoists also load the rig. See [Soft goods](soft-goods.md), [Video](video.md) and [Loudspeakers](loudspeakers.md).
 
 ## Rigging accessories
 
@@ -395,11 +397,11 @@ To treat a pipe or truss as a counterweight lineset batten, tick **Fly-System Li
 
 - **Lineset #** and **Use / Description**;
 - **Out Trim**;
-- **Extra Load (kg)**: scenery, soft goods or cable beyond the devices and the batten;
+- **Extra Load**: what the drawing doesn't show on the batten, such as scenery;
 - **Arbor Capacity**;
 - **Counterweight**. Click **Balance** to load the counterweight to match the batten.
 
-**Lineset Balance** shows Balanced, batten heavy, arbor heavy, or OVER CAPACITY.
+**Lineset Balance** shows Balanced, batten heavy, arbor heavy, or OVER CAPACITY. It counts the batten, everything hung on it (lights with their accessories, drapes, screens, projectors, festoon, mirror balls and [cables](#add-loads)), inserted loads and Extra Load. Point at it for each part. Versions up to 0.9.49 counted only the batten, lights and Extra Load, so if you typed a drape's or cable's weight into Extra Load, take it out again.
 
 The Rigging Report's **Fly-System Linesets** section lists each lineset's distance from the plaster line, load, arbor weight and balance. **Place Line-Set Schedule** puts a live table on the layer, and **Export Linesets CSV…** saves one.
 
@@ -414,7 +416,7 @@ The Rigging Report's **Fly-System Linesets** section lists each lineset's distan
 - **Load Summary** gives one row per position, with a column for each category and a total.
 - **Load Details** lists each load: its position, category, item, weight, and whether it is a point or distributed load. Click an item to select it, or double-click to select and zoom to it.
 
-The categories are Lighting Device, Video Screen, Inserted Load, Structure (a position's own weight), Hoist (a hoist and its chain), Soft Goods and Loudspeaker. A lighting device counts as flown when it is on a position or more than 2.5 m up.
+The categories are Lighting Device, Video Screen, Inserted Load, Structure (a position's own weight), Hoist (a hoist and its chain), Soft Goods, Loudspeaker, Cable, and Power and Network. A lighting device counts as flown when it is on a position or more than 2.5 m up.
 
 Use **Search**, the category pop-up and **Problems only** to filter the list. Problems are No weight, Not on a position, and No hoist holds this position (a run that rests or hangs on another is held by it). **Copy as CSV** copies the rows shown, ready to paste into a worksheet or spreadsheet.
 
@@ -567,7 +569,8 @@ Corner and junction pieces have no tape. What hangs on side arms is on the tape 
 - Load cases do not change Object Info, the Load Overview, bridle leg pulls on the plan, Manage Bridle Parts, kinetic winches or fly-system linesets. Only one support or leg is lost at a time.
 - Truss span checks need a separate manufacturer's load table. Stock lengths and masses alone cannot establish permitted loads.
 - The hoist body is schematic. Verify the configuration and all weights with a qualified rigger.
-- The lineset balance counts the batten, the devices with their accessories and entered hanger weights, and Extra Load. Inserted loads are not counted.
+- The lineset balance leaves out hoists on the batten and other runs resting on it.
+- Cables on towers, ladders and corner blocks, and cable trays hung from a truss, aren't counted as load. Nor are cable breakouts.
 
 ## See also
 

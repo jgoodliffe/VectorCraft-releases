@@ -2,7 +2,7 @@
 
 [← Guide](README.md)
 
-A kinetic array is a row, grid or circle of winches (or floor-standing lifting columns and wind-up towers), each carrying one element: a ball, bar, light, LED tile or panel. Heights follow shapes you choose, on the show clock, in 3D and in the Visualiser.
+A kinetic array is a row, grid or circle of winches, lifting columns or wind-up towers, each carrying one element: a ball, bar, light, LED tile, panel, tube or ring, or a real light from the drawing. Heights follow shapes you choose, on the show clock, in 3D and in the Visualiser.
 
 ![A kinetic array in plan](../images/kinetic-arrays-plan.png)
 
@@ -21,10 +21,33 @@ The array moves, turns and mirrors as one object, and each change is one undo st
 ## What you can set
 
 - **Layout**: single, row, grid or circle, with counts, spacing or radius. An array is limited to 400 winches.
-- **Lifted By**: a hung winch, a lifting column or a wind-up tower. A winch hangs the element from the **Winch Height**; a column or tower stands on the layer and lifts the element from its **Lowest Top**.
-- **Carries**: ball, bar, light, LED tile or panel, each with a generic size and weight you can replace. Lights and LED tiles glow in the Visualiser.
-- **Winch Ratings**: capacity, maximum speed and acceleration, travel, cable length, fittings and winch weight, and a dynamic factor applied to the load. A **Speed Limit** below the winch's own is a house limit.
-- **Moves**: each move takes the array from where it is to a shape, starting at a second on the show clock and taking a time. The shapes are **Flat**, **Wave**, **Ripple**, **Tilt plane**, **Sphere** and **Random** (repeatable from a seed). Moves can be sliding phases of one wave to travel it across the array. A shape that asks a winch for more than its travel is clipped and reported.
+- **Lifted By**: a hung winch, a column or a wind-up tower.
+  - A **Winch** hangs the element from the **Winch Height**.
+  - A **Lifting column** or **Wind-up tower** stands on the layer and lifts the element from its **Lowest Top**.
+  - A **Hung column** is fixed by its top at the **Fixing Height** and extends down.
+  - A **Sideways column** is fixed at one end at the **Fixing Height** and reaches out level, along the array's x. In a circle the columns reach outwards.
+  - A hung or sideways column is its **Closed Length** when shut, and that plus its travel when open.
+- **Carries**: ball, bar, light, LED tile, panel, tube, ring or mounting plate, each with a generic size and weight you can replace. A tube's sizes are its length and thickness; a ring's are its outer diameter and the thickness of its tube. Lights and LED tiles glow in the Visualiser.
+- **Lines Each**: one, two or three lines to each element of a hung array. A tube starts with two and a ring with three. Lines that aren't under the winch run up to pulleys and along to it. The load is still one winch's: the lines share it.
+- **Lean** and **Turn**: tip each element, its far end down, and turn it from the array. **Face Outwards** turns the elements of a circle to face away from its middle; with a **Turn** of 90° they lie round it. An element that leans needs two lines or more, and Object Info says so.
+- **Product**: a maker's own winch, column or tower, with its published capacity, speed, travel, weight and DMX channels. There are five Wahlberg DMX winches (1 to 50 kg), Wahlberg's Lifting Column standing or sideways, and VMB's TE-071, TE-074, TE-076 and TE-086 towers. It is listed once it can be used the way **Lifted By** says. Change a figure by hand and it is **Generic** again.
+- **Ratings**: capacity, maximum speed and acceleration, travel, cable length, fittings and winch weight, and a dynamic factor applied to the load. A **Speed Limit** below the winch's own is a house limit.
+- **Nearest Stop** and **Furthest Stop**: the least and most travel you let it use. A move that asks for more is held at the stop and reported. A furthest stop of 0 is all the travel.
+- **Show Travel in 3D**: a pale volume round each element from one stop to the other. It isn't exported.
+- **Own Trims**: click **Add Winch** for one that sits further out than the rest, or carries another weight. It keeps its trim whatever the moves are, and when the array is mirrored. Winches are numbered as in the Automation Schedule.
+- **Moves**: each move takes the array from where it is to a shape, starting at a second on the show clock and taking a time. The shapes are **Flat**, **Wave**, **Ripple**, **Tilt plane**, **Sphere**, **Spiral** (a stair once round the centre; a negative amount climbs the other way) and **Random** (repeatable from a seed). Moves can be sliding phases of one wave to travel it across the array. A shape that asks a winch for more than its travel is clipped and reported.
+
+## Carry real equipment
+
+1. Set **Carries** to **Mounting plate**, or keep any other element.
+2. Place lights on the winches or columns in plan. Near is enough.
+3. Select the array and click **Attach** beside **Equipment**. For one light, select it and choose the array under **Goes With**.
+
+A light goes to its element's height: hung under what hangs or reaches out, standing on top of what stands. One on its own stand keeps its height. It then moves, turns and mirrors with the array, and up and down as you change **3D Shows** or the rest extension. Its weight is added to that winch's load, and Clash Detection checks its whole way. Stage decks, screens, loudspeakers and other equipment can be attached too; they keep the height you gave them. **Release** lets go.
+
+Attached equipment doesn't move with the show clock in the Visualiser yet.
+
+![Moving lights on six columns, with their travel shown](../images/new-kinetic.png)
 
 ## DMX addresses
 
@@ -35,11 +58,13 @@ Winches you add carry on from the last. Each winch is on the [DMX Patch](dmx-pat
 
 ## Speed and load checks
 
-Every move is eased so each winch starts and stops gently. Object Info lists the peak speed and acceleration the busiest winch is asked for, and, when it is over the limit, the shortest time the move may take. Load is the element plus fittings times the dynamic factor, against the capacity. Object Info also warns about a cable shorter than the travel and elements that would go below the layer.
+Every move is eased so each winch starts and stops gently. Object Info lists the peak speed and acceleration the busiest winch is asked for, and, when it is over the limit, the shortest time the move may take. Load is the element, what is attached to it and the fittings, times the dynamic factor, against the capacity. A column carries less sideways than upright: type the maker's sideways rating as the capacity. Object Info also warns about a cable shorter than the travel and elements that would go below the layer.
 
 ## In the Visualiser
 
-Open the Visualiser and play or scrub the show clock: the elements move with it. In a CAD 3D view the array is shown at its **Rest Extension**.
+Open the Visualiser and play or scrub the show clock: the elements move with it. In a CAD 3D view and in exports the array is shown at the second typed in **3D Shows**: 0 is its **Rest Extension**, before the first move.
+
+![Tubes on two lines each, in a spiral, with their travel shown](../images/kinetic-tubes.png)
 
 ## Reports and worksheets
 
@@ -47,8 +72,8 @@ Open the Visualiser and play or scrub the show clock: the elements move with it.
 
 ![The Automation Schedule of an array and a stage lift](../images/automation-schedule.png)
 
-Each array adds a row to the **Hoist Report** with its number of winches, rated load, loaded percentage, travel and speed. A worksheet can read an array with `PARAM('Winches')`, `Capacity`, `Load`, `Utilisation`, `Travel`, `Speed`, `Element`, `Support`, `Weight` and `Moves`.
+Each array adds a row to the **Hoist Report** with its number of winches, rated load, loaded percentage, travel and speed. A worksheet can read an array with `PARAM('Winches')`, `Capacity`, `Load`, `Utilisation`, `Travel`, `Speed`, `Element`, `Support`, `Weight`, `Lines`, `Tilt` and `Moves`.
 
 ## Planning aids only
 
-All sizes, weights, ratings, speeds and clearances are generic figures you edit. They are not maker data. Anything hung or moving over people needs an engineer's or the supplier's sign-off.
+Sizes, weights, ratings, speeds and clearances are generic figures you edit, unless you pick a **Product**. Even then the acceleration, fittings and dynamic factor are generic: the makers don't publish them. Check a product's figures with its supplier. Anything hung or moving over people needs an engineer's or the supplier's sign-off.

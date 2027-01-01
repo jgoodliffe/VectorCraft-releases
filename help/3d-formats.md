@@ -48,7 +48,7 @@ import again and change **File units**. If it lies on its back, change **Up axis
 - The model's shape, as mesh solids that show in 3D views and draw in plan.
 - **OBJ**: one mesh for each group or object in the file, named after it.
 - **FBX**: one mesh for each model in the file, placed, turned and scaled as in the
-  file, named after it. Binary FBX from version 6.1 to 7.7 is read.
+  file, named after it. Binary and text (ASCII) files from version 6.0 to 7.7 are read.
 - **glTF** and **3DS**: one mesh for each material the file uses (a model with one material is one
   mesh), named after the file.
 - **STL**: one mesh, named after the file. Binary and text STL are both read.
@@ -83,13 +83,12 @@ look is numbered.
 - Occlusion maps, a normal map's strength, texture transforms and second coordinate sets, and
   glows that light only part of a surface.
 - Cameras, lights, animation and bones.
-- Text (ASCII) FBX files: save them as binary FBX first.
 - Editable history: a mesh can't be turned back into the solids it was modelled from.
 
 ## Export a 3D model
 
 1. Choose one of **File ▸ Export ▸ glTF 3D Model (GLB)…**, **OBJ 3D Model…**,
-   **STL 3D Model…**, **FBX 3D Model…**, **3DS 3D Model…** or **DXF 3D Model…**.
+   **STL 3D Model…**, **FBX 3D Model…**, **3DS 3D Model…**, **DXF 3D Model…** or **DWG 3D Model…**.
 2. In the export dialog, choose **What to export**: visible objects, all objects, or the
    selection (see [File formats](files.md)).
 3. Set the units (where the format lets you):
@@ -102,6 +101,7 @@ look is numbered.
    | FBX | Millimetres, Z up, stated in the file, so 3D programs convert |
    | 3DS | Millimetres, Z up |
    | DXF | **Layers** (one for each class, design layer, or both), **Units** (Millimetres to start) and **Up axis** (**Z up (CAD)** to start) |
+   | DWG | As DXF, and **Format**, the AutoCAD release it is for |
 
 4. Click **OK** and choose where to save.
 
@@ -122,6 +122,7 @@ lines, text, dimensions) and the ground are not included.
 | STL | One mesh of triangles; no colours. |
 | 3DS | One mesh; no object names or colours. A material with a picture goes out as a textured material with mapping coordinates, and the picture is saved beside the `.3ds`. |
 | DXF | A polyface mesh for each colour of each object, on AutoCAD layers, with true colour and transparency. A large mesh goes out in several parts. AutoCAD 2004 text format, for CAD programs that don't read the others. The plan and sheets go out with [DXF…](dwg-dxf.md) instead. |
+| DWG | The same meshes as DXF in a much smaller file, for AutoCAD 2004 to 2018. The plan and sheets go out with [DWG…](dwg-dxf.md). |
 
 ### What doesn't go out (yet)
 
@@ -141,7 +142,7 @@ lines, text, dimensions) and the ground are not included.
 
 - Imported materials keep what is listed under Materials and pictures above; the rest of a material is not read.
 - glTF, FBX and 3DS units and axes are fixed on export.
-- A DXF 3D model carries no object names or pictures.
+- A DXF or DWG 3D model carries no object names or pictures.
 - 3DS and STL exports carry no colours or names (a 3DS carries textured materials).
 
 ## See also

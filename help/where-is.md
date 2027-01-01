@@ -64,6 +64,7 @@ and tools. If you know the Vectorworks name, this table gives ours.
 | Instrument Summary, Instrument Schedule | **Production ▸ Lighting Reports ▸ Instrument Summary & Patch Check…** and **Instrument Schedule…** | [Paperwork](paperwork.md) |
 | Channel hookup, Dimmer hookup, Colour pull | **Place Report on Layer** (Channel Hookup, Dimmer Hookup, Color Pull, Gobo Pull) | [Paperwork](paperwork.md) |
 | Magic sheet | **Generate Paperwork…** (magic sheets), or the Channel Map report | [Paperwork](paperwork.md) |
+| A tour's venues, and what each needs | **Tour Venues…** | [Paperwork](paperwork.md#tour-venues) |
 | Shop order, Inventory | **Inventory and Equipment List…**; **Shop Order** | [Paperwork](paperwork.md) |
 | Lightwright link | **Production ▸ Lighting Reports ▸ Lightwright Data Exchange…** | [Paperwork](paperwork.md) |
 | Light Info Record, Data tag | **Data tags**; the device's **Data** fields in Object Info | [Data tags](data-tags.md) |

@@ -85,8 +85,8 @@ In Object Info:
 - **Dolly Position** rolls the camera along its track with the rails left where they are and the shot kept on its target. **Make Walkthrough** saves the whole move as a camera path to play or export. It keeps the walkthrough's own lens, not the camera's.
 - **View In 3D** draws what the camera covers as a see-through volume, in 3D views and elevations: **This Shot**, or **All It Can Turn To** when it has pan and tilt limits.
 - **Operator Space** keeps floor behind the camera for whoever works it, drawn dashed in plan.
-- **Pan and Tilt Limits** say how far it can be turned, each way from **Centre Here** and down and up from level. Plan shows the arc it covers, and a shot outside it gets a warning here and in the Camera Schedule. For a jib or crane, pan is how far the arm swings. The figures it starts with are only a start: use your head's.
-- **Lens Model** is your lens's name, for the schedule and the equipment list. It doesn't change the figures.
+- **Pan and Tilt Limits** say how far it can be turned, each way from **Centre Here** and down and up from level. Plan shows the arc it covers, and a shot outside it gets a warning here and in the Camera Schedule. For a jib or crane, pan is how far the arm swings, and **Lowest Lens** and **Highest Lens** are how high it takes the camera; the [clash check](lighting-checks.md#clashes) looks for what it can hit. The figures it starts with are only a start: use your head's.
+- **Lens Model** is your lens's name, for the schedule and the equipment list. **▾** lists 29 Fujinon and Canon zooms at the makers' figures, those that cover the camera's **Sensor**, and sets the lens's range too. One with a built-in extender is listed again with it in. A name you type doesn't change the figures.
 - **Look Through Camera** shows its 16:9 picture in 3D.
 
 ![What two cameras cover, one with its shot and one with all it can turn to](../images/new-camera-cover.png)
