@@ -225,7 +225,9 @@ one Undo removes it all.
 
 ## Update viewports
 
-Viewports redraw as the model changes. Work on the sheet itself, such as moving a note, leaves
+Viewports redraw as the model changes. In a big drawing that takes a moment, and you can carry on
+meanwhile: a viewport marked **Updating…** still shows what it did before. Prints and exports always
+wait for the finished drawing. Work on the sheet itself, such as moving a note, leaves
 them as they are drawn, so the sheet of a big rig stays quick. **View ▸ Update Selected
 Viewports** and **View ▸ Update All Viewports** draw them all again. They also turn section and
 elevation viewports to what their markers show now, if you moved or turned the markers, and

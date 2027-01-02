@@ -119,7 +119,7 @@ In 3D the housing is dark unless you give the hoist a fill, a material or a Data
 | Hoist Weight (kg), Chain Weight (kg/m) | Its own dead load. **Total Weight** shows the hoist plus its chain. |
 | Hire / Day, Hire / Week | This hoist's own price. 0 uses the price list. |
 | Type | **Climbing** (the body hangs on the load and climbs the chain) or **Fixed** (the body hangs from the steel and lowers the chain). This changes how it is drawn in 3D. |
-| Hangs From | The rigging point above it, if one is drawn. |
+| Hangs From | The rigging point above it, or the truss it is fixed to, if one is drawn. |
 | Low Hook Height | The height of the rigging point it hangs from. |
 | Lift (Chain on Hoist) | How much chain the hoist carries. |
 | Trim | The height of the position it carries. Editing it moves that position and everything on it. |
@@ -181,6 +181,18 @@ A leg pulls sideways as well as down, so the point's **Load** is the two togethe
 
 If a leg is anchored to nothing drawn, its share goes to the point the hoist hangs from, if it has one.
 
+### Hoists and bridles fixed to a truss
+
+A truss can hold hoists of its own: a motor slung under a mother grid, say. VectorCraft takes a hoist, a beam clamp, a spreader or a bridle leg as fixed to a pipe or truss when it is on it in plan and at its height (within 300 mm), and hangs from no rigging point. Object Info names the truss under **Hangs From**, or **Leg 1 On** for a bridle.
+
+The truss then carries what the hoist holds, and the hoist with its chain. That reaches the truss's own hoists in the Rigging Report, Show Loads in Plan, the load cases and Structural Analysis. The report lists it under **Load passed between runs**.
+
+If it should not count, change the hoist's **Low Hook Height** to the height it really hangs from.
+
+- A bridle leg also pulls the truss sideways, towards the hoist. [Structural Analysis](#structural-analysis) counts that: two legs on one truss squeeze it between them, and legs on two trusses pull each one aside, so its hoists lean. The Rigging Report counts only the part straight down.
+- In a load case with one support lost, losing a hoist or a bridle leg under the truss also works the truss out again, with its own hoists. Where what is left below would tip, the truss has no figure for that loss, and the report says so.
+- Trusses hoisted from one another in a ring have no figures, and the report says so.
+
 **Production ▸ Rigging ▸ Manage Bridle Parts…** lists every bridle leg in the drawing. For each leg it shows the length, angle and tension, and the steels and shackles it takes. Steels are counted from stock lengths of 10, 5, 3, 2, 1 and 0.5 m, with one more shackle than steels. At the bottom, click a hoist's name to give it a two-leg bridle (3 m wide, apex 1.5 m down), or click it again to take the bridle off.
 
 ![Manage Bridle Parts, before any hoist has a bridle](../images/rigging-bridles.png)
@@ -198,6 +210,7 @@ The offsets appear:
 
 - beside each hoist and rigging point in plan and on paper (untick **Plan Labels** on the origin to hide them);
 - in the **Hoist Report**, as **Origin**, **Left / Right** and **Up / Down stage**;
+- in a [data tag](data-tags.md#write-a-template), with the **Hoist Floor Mark** preset, and in [worksheets and Create Report](worksheets.md#equipment-figures), as `Origin`, `Offset across` (+ is stage left) and `Offset upstage` in mm;
 - in **Export Point Offsets CSV…** in the Rigging Report, which also lists rigging points and bridle anchors, with signed millimetres.
 
 Offsets are measured in plan only, to the hoist's or point's position (a bridled hoist's apex); heights stay in Low Hook Height and Trim. This is not the **User Origin** (Tools ▸ Set User Origin…), which only moves where the rulers and coordinate readouts count from.
@@ -244,7 +257,7 @@ The mark and the words tell the states apart without relying on colour:
 
 A support that carries load [passed from another run](#trusses-that-rest-or-hang-on-one-another) says how much and from where on a second line. **load not worked out** and a ringed **?** mark a support that has no figure.
 
-**est.** marks a rigging point's or bridle leg's figure that includes a hoist and chain whose weight the Hoist Report also marks estimated. The figures sit just past the edge of the pipe or truss: a hoist's to the right, a rigging point's to the left, starting with its name. The pull of a bridle leg is beside its anchor. The labels print, and follow the layer and class of their hoist or point. The lowest support of each layer also says that the loads are a planning estimate to be checked by a qualified rigger. To move a load, select its hoist or point and drag the round handle on the load's mark. It stays where you put it, with a line back when it is far away; **Reset** beside **Load on Plan** in Object Info puts it back. The setting is saved with the drawing.
+**est.** marks a rigging point's or bridle leg's figure that includes a hoist and chain whose weight the Hoist Report also marks estimated. The figures sit just past the edge of the pipe or truss: a hoist's to the right, a rigging point's to the left, starting with its name. The pull of a bridle leg is beside its anchor. The labels print, and follow the layer and class of their hoist or point. The lowest support of each layer also says that the loads are a planning estimate to be checked by a qualified rigger. To move a load, select its hoist or point and drag the round handle on the load's mark. Each leg of a bridle has a handle on its own pull. What you move stays where you put it, with a line back when it is far away; **Reset** beside **Load on Plan** in Object Info puts it all back. The setting is saved with the drawing.
 
 ### A load case on the plan
 
@@ -318,9 +331,13 @@ A pipe or truss can rest on others or hang from them, and its load then reaches 
 
 A run meets another where their centrelines cross in plan, or where one ends against the other's side. A drop pipe or tower standing upright meets a run it stands under or on. Runs lying alongside one another have no one meeting place and are not worked out.
 
-**How it is worked out.** Each crossing is a rigid support for the run above or hung, like a hoist, and a point load on the run that holds it. The point load includes that run's own weight, devices, drops and inserted loads. Chains add up: A on B on C. Crossings, hoists and dead-hangs on one run share its load as one continuous beam. A run that stands on the floor takes what is put on it. Connections, deflection of the carrying run and the strength of the joint are not checked. These are planning estimates: have the rig checked by a qualified rigger.
+**How it is worked out.** Each crossing is a rigid support for the run above or hung, like a hoist, and a point load on the run that holds it. The point load includes that run's own weight, devices, drops and inserted loads. Chains add up: A on B on C. Crossings, hoists and dead-hangs on one run share its load as one continuous beam. A run that stands on the floor takes what is put on it. The sag of the carrying run is not allowed for. These are planning estimates: have the rig checked by a qualified rigger.
 
 **Where it shows.** The hoist table gains **Passed in** (the part of the load that came from other runs, and which), the report lists each load passed with where it lands, and Object Info shows **Carries**, **Passes On** and, on a hoist or point, **Passed In**. [Loads on the plan](#loads-on-the-plan) add a line such as "incl. 63.3 kg from X1". The Hoist Report gains a **Passed load** column, the load cases factor the passed load and solve linked runs together with each hoist gone, and truss span checks include the point loads.
+
+**Joints.** Type what each clamp, sling or block may carry as **Joint Rating** in **Object Info** of the run that rests or hangs. Take it from the maker. **Passes On** then says how much of the rating each joint uses, and **Load passed between runs** in the Rigging Report warns of any over it. With [load cases](#load-cases), the worst case counts, including a hoist lost. A joint with no rating isn't passed: the report counts those. The rating is checked for load straight down only, so sideways and twisting forces are for your rigger to check. A [side arm](hanging-positions.md)'s joint is its clamp, with its own rating.
+
+![Structural Analysis with a joint over its rating when a hoist is lost](../images/new-joint-loads.png)
 
 **When there is no number.** The report says why in words, and gives no load for any support of the runs linked together, because a partial figure would be too low:
 
@@ -451,17 +468,18 @@ For each structure the window lists:
 
 - **Run**, and how much of its maker's load table is **Used**: green to 50%, amber to 100%, red above. Then its largest bending, shear, sideways bending, pull or squash, and twist. **Sinks** is how far it sags, when the table gives its stiffness.
 - **Held by**: what each hoist, dead-hang and tower foot holds, without the hoist's own weight, beside its rating. Red is over the rating.
+- **Joint**: what each run that rests or hangs on another passes on, beside its **Joint Rating**.
 - Notes on anything that hangs slack or is estimated.
 
 Click a name to select it on the drawing. With a run selected, a diagram shows one of the forces along it; move the pointer along it to read figures. **Copy as CSV** copies everything.
 
-**Load case** works the whole structure out again with a load case's factors, the same cases the Rigging Report uses. **Edit Cases…** makes and changes them. In a case with **One support lost**, a list shows what losing each hoist or dead-hang would do to the rest: the most of a load table used, and the support closest to its rating. Click one to see all its forces, in the window and on the drawing. The figures are for the rig at rest again. The jolt when a support goes is not in them.
+**Load case** works the whole structure out again with a load case's factors, the same cases the Rigging Report uses. **Edit Cases…** makes and changes them. In a case with **One support lost**, a list shows what losing each hoist or dead-hang would do to the rest: the most of a load table used, and the support or joint closest to its rating. Click one to see all its forces, in the window and on the drawing. The figures are for the rig at rest again. The jolt when a support goes is not in them.
 
 **Show on Drawing** colours each run along its length while the window is open, in plan and in 3D, with its highest figure where it works hardest. Grey is not rated. In a 3D view, **Sag in 3D** also draws the shape the rig sags to, 25 times larger than life unless you choose otherwise. The colours are not printed.
 
-**Save Report…** makes an A4 PDF for an engineer to check. It has a list of anything over its limit or not rated, a plan of each structure, what every support holds against its rating, what each bridle leg pulls down and sideways on the steel, the forces through each joint, what the wind asks of each tower foot or hoist, and the loads, bending, shear and sag along each level run. It ends with how the figures are worked out, where each load table came from, and a space to sign. The window and the report are in kilograms, metres and kN, or in pounds, feet and lbf when the drawing is in inches or feet.
+**Save Report…** makes an A4 PDF for an engineer to check. It has a list of anything over its limit or not rated, a plan of each structure, what every support holds against its rating, what each bridle leg pulls down and sideways on the steel, the forces through each joint, what runs that rest or hang on others pass on against their **Joint Rating**, what the wind asks of each tower foot or hoist, and the loads, bending, shear and sag along each level run. It ends with how the figures are worked out, where each load table came from, and a space to sign. The window and the report are in kilograms, metres and kN, or in pounds, feet and lbf when the drawing is in inches or feet.
 
-The joint forces are for checking bolts, corner blocks and couplers against their maker's data, because VectorCraft has no limits for them. In a case with **One support lost**, the report also gives the largest of each force with any one support gone, and the most each bridle leg pulls on the steel, straight and sideways, with a support or one of the bridle's own legs gone.
+The joint forces are for checking bolts, corner blocks and couplers against their maker's data, because VectorCraft has no limits for them. A **Joint Rating** covers only the load straight down where one run rests or hangs on another. In a case with **One support lost**, the report also gives the largest of each force with any one support gone, and the most each bridle leg pulls on the steel, straight and sideways, with a support or one of the bridle's own legs gone.
 
 ### Wind on a rig
 
@@ -492,7 +510,7 @@ Click a row to see the forces in that wind. Screens and curtains are also tried 
 The pressure and shape factors come from EN 1991-1-4. How much of a truss is solid, and the size of each light, are estimates. Before you rely on a figure:
 
 - Use the gust speed for the site, height and season. VectorCraft doesn't work that out.
-- Hang screens and curtains on the truss or tower they are fixed to. Loads typed in, loudspeakers and cables have no wind on them.
+- Hang screens and curtains on the truss or tower they are fixed to. If the bottom of one is tied to the ground or to ballast, tick **Tied at Bottom** in its Object Info: the ties then take half the wind on it, and Structural Analysis says how much they must hold. Tightening them also pulls down on the truss, which is not counted. Leave it off when it is tied to the towers. Loads typed in, loudspeakers and cables have no wind on them.
 - Whether the tower, its base and its joints can take the forces is not checked.
 - Whether the steel over a hung rig can take the sideways pull is not checked.
 
@@ -560,7 +578,7 @@ Corner and junction pieces have no tape. What hangs on side arms is on the tape 
 | **Add Distributed Load at Selection…** | The same, spread along the whole of each selected position. |
 | **Reset Rigging IDs** | Numbers the rig afresh, from the back of the plan forward, then left to right. Truss runs get Position IDs T1, T2…, other positions P1, P2…, and hoists Hoist IDs M1, M2…. Rigging points are renamed by kind (HP1, BC1, SB1, SP1…). |
 
-**Production ▸ Rigging Reports ▸** has **Load Overview**, **Rigging Report…**, **Structural Analysis**, **Hoist Report**, **Show Loads in Plan** and **Truss Build Tapes…**, described above.
+**Production ▸ Rigging Reports ▸** has **Load Overview**, **Rigging Report…**, **Structural Analysis**, **Hoist Report**, **Boom Check** ([side arms](hanging-positions.md#side-arms-and-pipe-ladders)), **Show Loads in Plan** and **Truss Build Tapes…**, described above.
 
 ## Limits
 

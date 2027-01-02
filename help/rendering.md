@@ -49,8 +49,8 @@ colour-coded studies, and with Data Visualization.
 Every lighting device is a spotlight that lights the model:
 
 - its beam and field angles and falloff come from its photometric data;
-- its colour comes from its gel, and its brightness from its dimmer level or the active
-  cue;
+- its colour comes from its gel and its own lamp ([gels and lamps](photometrics.md#gels-and-lamps)),
+  and its brightness from its dimmer level or the active cue; a tungsten lamp warms as it dims;
 - gobos project in the beam: a pattern from the device's Gobo text (Breakup, Window,
   Leaf, Star and so on), a picture you load, or a slot on its GDTF gobo wheel
   ([lighting devices](lighting-devices.md));

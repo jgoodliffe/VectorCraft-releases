@@ -88,8 +88,8 @@ through Undo and after reopening the drawing.
 
 ### Dimension standards and settings
 
-Choose **File ▸ Document Settings ▸ Document Preferences…** and look under
-**Dimensions**:
+Click **Settings…** on the Dimension tool's bar, or choose **File ▸ Document Settings ▸
+Document Preferences…** and its **Dimensions** tab:
 
 | Setting | What it does |
 | --- | --- |
@@ -269,9 +269,25 @@ added, changed or removed. Object Info has **Title**, **Keynotes of every layer*
    **▲** moves a note up and **✕** removes it.
 
 Long notes wrap to the **Width**. **Numbering** is numbers, letters, bullets or none.
+**Columns** sets a long list side by side, each column the **Width** you gave. A note is
+never split between two columns.
 
 General notes with the same title share their notes: place them on every sheet, change
 one, and the rest follow. To write different notes, give the block another title.
+
+### Keep notes for every drawing
+
+- **Lists ▾ ▸ Save This List for Every Drawing** keeps the whole list under its title. In
+  another drawing, pick it from **Your Lists ▾** on the Tool bar before you place the
+  notes, or from **Lists ▾** in Object Info to add the notes that aren't there yet.
+- **Notes ▾ ▸ Save This Text for Every Drawing** keeps the last note alone. **Save This
+  Text in This Drawing** keeps it with the drawing, for everyone who opens it.
+
+Your lists are kept on this computer. To take them to another, choose **Lists ▾ ▸ Save to
+File…** here and **Add from File…** on the other. A list or note of the same name
+replaces the one already there.
+
+Changing a list doesn't alter notes already placed.
 
 ## Graphic legend
 
@@ -283,11 +299,13 @@ one, and the rest follow. To write different notes, give the block another title
 It lists the lights, truss, hoists, symbols, scenery and other equipment on the design
 layers, hidden ones included, and follows them as they change. In Object Info:
 
-- **Shows** picks the types to list, and **Layer** and **Class** narrow it further. If you
+- **Shows** picks the types to list. **Equipment** is all but cables and walls;
+  **Everything** has those too. Tick **Cable** alone for a cable key. **Layer** and **Class** narrow it further. If you
   rename that layer or class, pick it again.
 - **Picture** is the printed size of each picture. **Same scale** makes bigger things look
   bigger; otherwise each picture fills its square.
-- **Counts** shows how many there are of each.
+- **Counts** shows how many there are of each, and the length of cables and walls. A
+  cable's length is what to allow, slack included.
 
 Truss and pipe are pictured as a short piece and counted by the run, not by the section.
 For lights alone, with their wattage and other fields, use the

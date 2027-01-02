@@ -202,7 +202,8 @@ opening in it. See [Symbols that go in walls](symbols.md#symbols-that-go-in-wall
 
 **Production ▸ Event ▸ Create Room…** builds a room's walls round the selected shape (or
 a typed size), with a **Room name**, **Walls** (a wall style or Plain wall with a
-**Thickness**), **Ceiling height** and an optional **Floor slab**. See
+**Thickness**), **Ceiling height** and an optional **Floor slab** and **Ceiling**. The walls can stand on,
+inside or outside the line. See
 [Event design](event-design.md).
 
 **Modify ▸ Create Objects from Shapes…** can also put walls along selected lines,

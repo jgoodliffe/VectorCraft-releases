@@ -52,12 +52,32 @@ Select a deck to edit it in **Object Info**:
 | X, Y | The deck's corner. |
 | Width, Depth, Height | Its size and the height of its top. |
 | Unit Width, Unit Depth | The stock unit it is built from. |
+| Units From | Shaped decks only: how far in from the left and the front of the outline the first whole unit starts. |
 | Deck Thickness | Top to underside. The legs make up the rest of the height. |
 | Deck | The maker's deck it is built from, or **Generic**. With one, **Rated Load** is its maker's figure for the deck alone, and **Weight** is the decks' weight, cut ones by their area, without legs or guardrails. |
 | Rotation | Its angle in plan. |
 | Handrails | Guardrails on the **Back**, **Left**, **Right** and **Front** edges. |
 | Toe Boards | Platforms only: kick boards on any edge (see below). |
+| Edge Curve | Platforms only: how far the middle of each edge bows out, or in when negative (see below). |
 | Rail Height | Shown when it has handrails: the rail height (1100 mm to start with). |
+
+### Change a platform's outline
+
+**Curve an edge.** Type a distance beside the edge in **Edge Curve**, for example 1200 beside **Front** for a thrust that bows out
+1.2 m. The edge becomes an arc, with a handle at its middle to drag. Type 0 to make it straight again.
+
+**Add, move and delete corners.** Select the deck and choose the **Reshape** tool (`-`):
+
+- **Add Vertex**: click on an edge. A rectangle becomes a shaped deck, with a handle at each corner. On a curved edge you get two edges on the same curve.
+- **Move Vertex** and **Move Edge**: drag a corner, or an edge with both its corners.
+- **Delete Vertex**: click a corner. The edges either side of it become one straight one. Three corners are the least.
+
+Guardrails and toe boards stay on their edges. On a deck with a curved edge the stock units stay where they are, and only those at
+the new outline are cut. On one with straight edges they are laid again from its left and front; **Units From** starts them
+elsewhere, and they then stay put too. The outline can't cross itself. A
+deck with more than 20 edges, such as a round one, can't be reshaped this way.
+
+![A deck with its front bowed out](../images/stage-deck-curved.png)
 
 ### Rake a platform
 
@@ -145,7 +165,7 @@ To place a lift, choose **Stage Lift** in the kind menu, set **Height** in the t
 A platform's Object Info ends with a planning takeoff:
 
 - **Units**: how many full units, and how many cut units where the deck is not a whole number of units.
-- **Smaller Decks**: tick the smaller sizes you have, half as wide, half as deep or both (1 × 1 m, 2 × 0.5 m and 1 × 0.5 m beside 2 × 1 m). They go along the right and back edges in place of cut units wherever they fit exactly, and are drawn and scheduled by size. Not for shaped decks.
+- **Smaller Decks**: tick the smaller sizes you have, half as wide, half as deep or both (1 × 1 m, 2 × 0.5 m and 1 × 0.5 m beside 2 × 1 m). They go along the right and back edges in place of cut units wherever they fit exactly, and are drawn and scheduled by size. Tick the **triangle** sizes too if you have triangular decks: half a unit, or half a 1 × 1 m, cut corner to corner. On a shaped deck they and the smaller decks make up the units its edge crosses, so a corner off at 45° needs no cut decks. An edge at another angle, or a curve, is still cut. Long triangles are left- or right-handed: the count is of both together.
 - **Hardware**: legs, deck clamps (two along every seam between units) and, for decks 1000 mm or higher, cross braces. A platform with no structure set counts four legs a unit.
 - **Guardrails**: the total rail length and the number of posts (about one every 1.5 m, plus one).
 - **Toe Boards**: the total toe board length.
@@ -160,7 +180,7 @@ A **stage plug** is a free-form piece of stage, made to fill a gap that stock de
 2. In the Tool bar, choose the structure. Leave **One Piece** on for a piece made to fit, or turn it off to cut the outline from the Stage Deck tool's stock units.
 3. Click each corner of the outline. Double-click, press `Enter` or click the first corner to finish. The outline can't cross itself.
 
-Drag its corners with the **Reshape** tool. In Object Info, **Width** and **Depth** stretch the whole outline. A plug in one piece has no unit corners, so its legs are spread at the **Reference Spacing** and stand along every edge.
+Its corners and edges [change like any platform's](#change-a-platforms-outline). In Object Info, **Width** and **Depth** stretch the whole outline. A plug in one piece has no unit corners, so its legs are spread at the **Reference Spacing** and stand along every edge.
 
 ## Make a deck from a shape
 

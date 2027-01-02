@@ -37,7 +37,8 @@ A device is an object like any other: move, rotate, copy and undo it, and it dra
 
 Pick a pipe or truss under **Hung On** in Object Info, for a DMX node or splitter clamped to it, say. The device hangs
 beneath the nearest point and goes with the position when it moves. Its **Weight** counts in the hoist loads and the
-[Load Overview](rigging.md#load-overview). A device in a rack can't hang by itself.
+[Load Overview](rigging.md#load-overview). A device in a rack
+can't hang by itself, but [its rack can](tools-signal-flow.md#a-rack-on-the-plan).
 
 ## IP scheme and addresses
 
@@ -73,6 +74,21 @@ what is plugged in, and links between switches carry every VLAN in use.
 The same button has the port's **Speed** and what the device **Sends** from it. The planner adds up
 what could cross each link, as if everything sent went everywhere, and warns when that is more than
 its speed. Links in a loop aren't added up.
+
+### Link groups
+
+Two or more cables side by side between two switches are a loop unless the switches treat them as one link (link aggregation, a LAG or an
+EtherChannel). **Group Links** in the planner groups the cables between two managed switches that have the same speed, medium and VLANs. Or give the
+ports the same **Link Group** number behind their **…** button, at both ends.
+
+A group counts as one link, as fast as its cables together. Checks lists a group that isn't grouped at the other end, goes to two devices, or has
+ports of different speeds or VLANs. A single stream still goes over only one of the cables, so it can't be faster than that one.
+
+### Multicast
+
+sACN, Dante and tracking data go to many devices at once. A switch sends them only to those that ask (IGMP snooping), and something has to keep
+asking who is listening. Tick **IGMP Querier** in one switch's Object Info, and give that switch an address. Checks lists a VLAN that carries one of
+these with no switch set to ask. If a router does it, leave it as it is.
 
 ### Primary and secondary networks
 
@@ -130,11 +146,31 @@ cables don't, by way of any switches. **From Diagram** in the planner cables the
 - duplicate addresses, addresses outside their VLAN's network, at either end of it, or reserved;
 - different masks on one VLAN, VLANs whose networks overlap, and a gateway outside its network;
 - a switch port on another VLAN than what is plugged in, and a VLAN that doesn't get to every switch it is used on;
+- a link group that doesn't match at both ends, and a multicast VLAN with no IGMP querier;
 - loops between switches, links slower than what could cross them, and 10 Gb/s on Cat6 over about 55 m;
 - universes with no node port;
 - node ports outputting a universe nothing is patched on.
 
 Click a line to select what it is about; double-click to zoom to it.
+
+## Switch configuration
+
+1. In the planner, click **Switch Configuration…** under **Checks**. It opens on the switch you have selected.
+2. Choose the **Commands**: **Cisco IOS**, or **NETGEAR managed** for its M4250 and M4300 families.
+3. Set what the switch calls its **Copper Ports** and **Fibre Ports**, with `#` for the number. Some switches number ports `0/1` where
+   others have `1/0/1`, so check this on yours.
+4. Click **Copy** or **Save As…**, and paste the text into the switch's command line.
+
+![A switch's VLANs and ports as commands](../images/switch-configuration.png)
+
+It sets up the VLANs in use, and each port's own VLAN and tagged VLANs. What is plugged in goes beside each port as a comment. Ports without a VLAN
+are left as they are. It doesn't set addresses, passwords or PoE, or save the switch's settings.
+
+For Cisco it also puts ports in their link groups (by LACP), turns on IGMP snooping for the VLANs that carry multicast, and sets the switch as the
+querier if it is one. For NETGEAR these are only comments saying what to set in the switch's own pages.
+
+The commands follow the makers' published guides but haven't been tried on a real switch. Check them first, and send them from a port
+whose VLAN doesn't change, so that you don't lose the connection.
 
 ## Sheets
 
@@ -143,7 +179,7 @@ Click a line to select what it is about; double-click to zoom to it.
 **Place Schedule** puts one of these [reports](paperwork.md) in the drawing. **Save As…** in its Object Info writes it
 to Excel or CSV.
 
-- **Switch Port Schedule**: every switch port with its speed, VLANs, what is plugged in and its PoE load.
+- **Switch Port Schedule**: every switch port with its speed, VLANs, link group, what is plugged in and its PoE load.
 - **Network Cable Schedule**: every cable with both ends, speed and length.
 - **Network Universes**: every universe with its address and node ports.
 - **IP Schedule**: every port with its VLAN, network, address, mask and gateway.

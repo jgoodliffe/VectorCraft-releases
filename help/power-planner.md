@@ -78,8 +78,27 @@ A distro whose voltage differs from that of the one feeding it is worked as a tr
 the power passes on, so the current in its feeder goes as the voltages (20 A at 115 V is
 10 A at 230 V). A warning asks you to check that there really is one.
 
-There is no figure, and the reason is given, when a size is missing or is not one that
-IEC 60228 lists (AWG sizes are not), when aluminium is below 16 mm², when a three-phase
+### A distro fed through a transformer
+
+Tick **Transformer** in the fed distro's Object Info, whether or not it changes the voltage, and type what its plate or data sheet says:
+
+| Row | What it is |
+|---|---|
+| Transformer Rating | kVA, all its phases together. |
+| Impedance | Its impedance voltage, as a per cent (*uk* or *%Z*). |
+| Full-Load Loss | Watts lost in its windings at its rated current (*Pk*). |
+| No-Load Loss | Watts lost in its core whenever it is fed (*P0*). |
+
+**Transformer Load** then shows how much of its rating it carries, its voltage drop and its losses. The drop is added to the total from the supply,
+in the planner and on the cable schedule, and the losses to the load on everything that feeds it. Over its rating it is a warning, and
+**Power-patch unpatched loads** won't fill it past that.
+
+![A distro's transformer in the voltage drop table](../images/power-transformer-drop.png)
+
+A figure that isn't given is never guessed: the drop needs the first three, and a warning says when it is left out.
+
+There is no figure, and the reason is given, when a size is missing or is neither one that
+IEC 60228 lists nor an American one (14 AWG to 500 kcmil), when aluminium is below 16 mm², when a three-phase
 distro is fed from a single-phase one, or when the chain does not reach a supply. One missing
 feeder leaves everything beyond it without a total. **≥** (*at least*, *min.* on sheets) means
 a load on the way has no wattage.
@@ -87,21 +106,23 @@ a load on the way has no wattage.
 How it is worked out, so you can check it:
 
 - Resistance: IEC 60228's maximum d.c. resistance at 20 °C (flexible class 5 copper, class 2
-  aluminium), taken to a conductor temperature of 70 °C.
+  aluminium), taken to a conductor temperature of 70 °C. An American size is worked out as the
+  [NBS copper wire tables](https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf) do: from its area, with 2% for the twist of its strands.
 - IEC 60364-5-52 annex G, with a reactance of 0.08 mΩ/m, which suits conductors laid
   together. Single cores laid apart drop more.
 - The length is the stock length to lay, not the measured length.
 - The power factor is the fed distro's. Loads further down with a lower one are not added in.
 - A three-phase feeder counts its unbalanced neutral current, with the neutral the same size
   as the phases. The worst phase is shown, and totals add the worst of each cable.
-- Harmonics, joints, connectors, temperature above 70 °C and the transformer's own drop and
-  losses are not counted.
+- A transformer's drop is worked from its impedance and its full-load loss, at the load's current and power factor. Each phase is
+  worked by itself; how a delta winding shares an unbalanced load between the lines feeding it isn't, nor is the current it takes to magnetise.
+- Harmonics, joints, connectors and temperature above 70 °C are not counted.
 
 ## Warnings
 
 The planner flags overloaded ways, overloaded legs, phase imbalance (percent between the
 busiest and quietest leg), neutral current (percent of the phase rating; resistive estimate),
-a generator over its kVA, fixtures without a wattage, loads on unknown ways, a hoist motor or LED wall for a voltage its distributor doesn't give, and more kit
+a generator over its kVA, fixtures without a wattage, loads on unknown ways, anything whose **Voltage** in Object Info its distributor doesn't give (blank is not checked, unless the library gives the light's, projector's or loudspeaker's), and more kit
 used than owned. Thresholds are settable. Set **Load limit** under 100 % to be told when a way,
 leg or generator carries more than that share of its rating, and to have circuits filled no
 further. Click a warning to select what it is about; double-click to zoom to it.

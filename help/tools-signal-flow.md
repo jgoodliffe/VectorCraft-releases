@@ -31,7 +31,7 @@ Set up a device once, with its maker, model and ports, then press **Save to My D
 
 ![Cameras, a playback computer and a vision mixer joined by circuits, with their cable list](../images/new-signal.png)
 
-Click a port, then the port it goes to, in either order. The click lands on the port whose name is under the mouse. The circuit runs square from one to the other and follows both devices when they move.
+Click a port, then the port it goes to, in either order. The click lands on the port whose name is under the mouse. The circuit runs square from one to the other, round any device in between, and follows both devices when they move.
 
 Only like joins like: an output or two-way port to an input or two-way port, with the same signal. To go from HDMI to SDI, put a converter between them. Each port takes one circuit; use a distribution amp or a router to split a signal.
 
@@ -105,6 +105,8 @@ Press **Stand on Plan** in the elevation's Object Info, then click where the rac
 
 Object Info sets its width, castors and rotation. Its name, height and empty weight come from the elevation, and its depth too when one is set there. A device with no depth is drawn shallow. The frame is a plain one, not a maker's.
 
+To fly it, pick a pipe or truss under **Hung On**. The rack hangs beneath it and goes with it when it moves, and its weight with everything in it counts in the hoist loads and the [Load Overview](rigging.md#load-overview). Object Info says when something in it has no weight. Set **Castors** to 0 if it flies without them.
+
 **Production ▸ Structures & Grip ▸ Equipment Rack** places an empty one. To fill it, draw its elevation and press **Choose…** beside **On Plan**.
 
 ## Add the screens
@@ -144,13 +146,13 @@ Link a device to the equipment it stands for: press **Choose…** beside **On Pl
 A circuit between two linked devices then has a length:
 
 - the length of the cable drawn between them, if there is one, slack included (power cables don't count);
-- otherwise an estimate, marked **~** in the list. It runs square to the plan along the floor, or along a cable path that goes its way, up or down to each end, with 10% slack.
+- otherwise an estimate, marked **~** in the list. It runs square to the plan along the floor, or along the cable paths that go its way, up or down to each end, with 10% slack.
 
 A length you type always wins. Two devices in one rack get none. Circuits follow when the equipment moves.
 
 ### Draw the cables
 
-**Production ▸ Cable/Power Planning ▸ Draw Signal Circuits on Plan** draws a cable for each circuit linked at both ends, so that it counts in the [cable report](cables-power.md). Select circuits or devices first to draw only theirs. Each cable has its circuit's number and type, and follows the [cable path](cables-power.md#cable-paths-and-cable-areas) that goes its way, as long as that isn't more than about twice as far. With no such path it goes round walls and scenery where it can. Reshape it as you like: the circuit takes its length.
+**Production ▸ Cable/Power Planning ▸ Draw Signal Circuits on Plan** draws a cable for each circuit linked at both ends, so that it counts in the [cable report](cables-power.md). Select circuits or devices first to draw only theirs. Each cable has its circuit's number and type, and follows the [cable paths](cables-power.md#cable-paths-and-cable-areas) that go its way, as long as that isn't more than about twice as far. It changes from one path to the next where they cross or come closest, and the climb between two at different heights is in its length. With no such path it goes round walls and scenery where it can. Reshape it as you like: the circuit takes its length.
 
 Choosing it again draws only what is missing. Deleting a circuit leaves its cable. Long HDMI and DisplayPort runs usually need active or fibre cables, which aren't checked.
 
@@ -182,8 +184,8 @@ A screen linked to a device in the diagram takes its sources in the **Video Sign
 ## Limits
 
 - Network video takes the way with the fewest circuits. Multicast NDI and spare paths aren't worked out.
-- Rack items are full width, and depth isn't checked.
-- An estimate knows nothing of walls or doors; draw the cable where that matters. A circuit takes one cable path at most, and the way to and from it isn't taken round walls.
+- In a crowded diagram some circuits still lie on each other, or cross a device that leaves no way round.
+- An estimate knows nothing of walls or doors; draw the cable where that matters. A circuit takes each cable path once at most, and the way to, between and from them isn't taken round walls.
 - In a `.vwx` export the diagram and racks go out as plain drawing.
 
 ---

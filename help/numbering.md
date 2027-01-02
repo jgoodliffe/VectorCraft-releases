@@ -91,7 +91,9 @@ suffix and sequence. **Remove** takes a field out (there is always at least one)
   dimmer, circuit or address are numbered straight after their device. See
   [Lighting devices](lighting-devices.md).
 - **Number each cell of multi-cell devices**: after the device itself, each of its cells
-  takes its own channel, dimmer or circuit. A cell with a DMX address of its own, outside
+  takes its own channel, dimmer or circuit. With **12, 13, 14…** they are the run's next
+  numbers; with **12.1, 12.2…** or **12A, 12B…** they are named after their device, which
+  then counts on by one however many cells there are. A cell with a DMX address of its own, outside
   the device's block, is patched too; one inside the block keeps following the device.
 
 ## Save a numbering scheme

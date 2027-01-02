@@ -57,9 +57,9 @@ The tools are described set by set in [Basic tools](tools-basic.md),
 
 With several objects selected, Shape offers a **Class** pop-up that changes them all,
 and for lighting devices the device fields, where an edit applies to every selected
-device. When they are all the same kind, such as LED walls, projectors, decks, drapes, stands,
-trusses or loudspeakers, Shape shows the first one's rows, and what you change is set on all
-of them in one undo step. Each keeps its own place, name, number and address, so those rows
+device. When they are all the same kind, such as symbols, LED walls, projectors, decks, drapes, stands,
+trusses, loudspeakers, cables, rigging points or dimensions, Shape shows the first one's rows, and what you change is set on all
+of them in one undo step. Each keeps its own place, name, number and address, and what it is joined to, so those rows
 change nothing here, and a button in the rows acts on the first object alone. With nothing
 selected, Shape says **No selection** and counts the drawing's
 objects and lighting devices.
@@ -152,6 +152,12 @@ To add a command, tick **On the menu** beside it in the **Scripts** window and s
 **Scripts…** at the foot of the palette opens that window. The palette always floats. Drag
 it by its title; its place is kept, and is saved with a workspace. See
 [Scripts](scripts.md#commands-on-the-menu).
+
+For a palette with only the scripts you choose, pick **Palettes ▾ ▸ New Palette** at the
+foot. Its **Edit ▾** menu has its name, a tick for each script, and **Delete Palette**. The
+buttons are in the order you tick them. To show or hide one, tick it under **Palettes ▾**
+or in **Window ▸ Palette Options…**. Your palettes are in every drawing; one shows only the
+scripts the drawing or your library has. Workspaces save them too.
 
 ## Arrange the palettes
 

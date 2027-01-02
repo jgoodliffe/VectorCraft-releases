@@ -173,10 +173,12 @@ Choose **Production ▸ Event ▸ Create Room…**. If a closed shape is selecte
 
 - **Room name**: names the walls (“Room Wall 1”…) and the floor.
 - **Walls**: **Plain wall** with a **Thickness**, or a Wall Style from the file.
+- **Walls stand**: **On the line** (their middles on the shape), **Inside the line** (the shape is the outside of the room) or **Outside the line** (the shape is the clear floor inside).
 - **Ceiling height**: the walls' height (4000 by default).
 - **Floor slab**: tick **Add** for a slab of **Slab thickness** (100 by default), its top level with the layer.
+- **Ceiling**: tick **Add** for one of **Ceiling thickness** on top of the walls. Hide its class to see into the room from above.
 
-The walls go in the class **Event-Room** and join at the corners; the slab goes in **Event-Room Floor**. Add doors to the walls with the Door tool (see [Walls, doors and windows](walls.md)): the exit check counts them.
+The walls go in the class **Event-Room** and join at the corners; the slab goes in **Event-Room Floor** and the ceiling in **Event-Room Ceiling**. Add doors to the walls with the Door tool (see [Walls, doors and windows](walls.md)): the exit check counts them.
 
 ### Create Stage…
 
@@ -186,7 +188,9 @@ Fills the selected closed shape (or a typed size) with stage decks.
 - **Unit size**: 2000 × 1000, 2440 × 1220 (8′ × 4′), 1220 × 1220 (4′ × 4′) or 1000 × 1000.
 - **Skirt**: skirted decks, or decks on legs.
 
-Whole units are used, with the last row and column cut to fit. On a shape that isn't a rectangle, a unit is kept where its centre falls inside. See [Stage decks](stage-decks.md).
+- **Cut units to the shape**: units over the edge of an irregular shape are cut to it, each a [shaped deck](stage-decks.md). Untick it for whole units only, where their middles are inside. Pieces under 0.01 m² are left out.
+
+Whole units are used, with the last row and column cut to fit. See [Stage decks](stage-decks.md).
 
 ### Create Stair…
 

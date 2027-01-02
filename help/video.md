@@ -57,7 +57,7 @@ to the chord on one side (see
 [Loads to one side of a truss](rigging.md#loads-to-one-side-of-a-truss)).
 
 **Power** is the mains draw in watts. An LED wall uses its tiles at full power until
-you type a figure. When there is power, set the **Circuit Name** and **Circuit
+you type a figure, and a library projector brings its own, for each one stacked on the picture. When there is power, set the **Circuit Name** and **Circuit
 Number** so the screen counts in the power reports (see
 [Cables and power](cables-power.md)).
 
@@ -113,10 +113,37 @@ sets the **Edge blend** of both projectors, and of any others the picture runs o
 so that their light adds to one. Pictures one over the other to add their light up are left as they
 are. This takes each picture as landing at its own throw, so set the throws to the surface first.
 
+**Lens Shift** moves the picture **up** (+) or down as a share of its height, and **across** to the projector's right (+)
+or left as a share of its width, without turning the projector. 50% up puts the bottom of the picture level with the lens.
+
 Object Info says what the picture **Lands On**, with the share of it on each thing, and the
 **Light There** in lux, for the distance and slant of each surface. It counts what is shown, and
 the floor where nothing is drawn. When something straight ahead is nearer or farther than the
 throw, **Meets At** gives the distance and **Set Throw** takes it.
+
+### Blend several projectors on one screen
+
+1. Select a projection screen. In Object Info, beside **Projectors**, click **Blend Several…**.
+2. Choose the **Projector** from the library (**▾**) and its **Throw Ratio**.
+3. Set how many go **Across** and **Up**, and the **Least Overlap** between their pictures.
+4. Tick **Picture: Divide among them** to give each projector its part of one picture. It starts ticked when the screen has a picture.
+5. Check the throw, the overlap, the lens shift and the brightness, and change the **Lens Height** if the projectors hang elsewhere.
+6. Click **Add Projectors**.
+
+![Three projectors blended on a wide screen, with the overlaps marked](../images/new-blend-projectors.png)
+
+Each picture is as large as covers the screen. Where the pictures are then taller or wider than the screen, **Past the
+Screen** says by how much. Projectors for a second row go above those of the first. The lenses point straight at the
+screen and the lens shift does the rest, so check it against the range the maker gives for the lens.
+
+A divided picture goes on a [media canvas](media-video.md#one-picture-across-several-screens-media-canvas) named after the screen,
+pixel for pixel, with the same picture on both sides of each overlap and black past the edge of the screen. From behind, each part is
+mirrored so that it reads the right way from the front. Change the picture on any of the projectors, or the parts in
+**Production ▸ Visualization ▸ Content Maps…**. A screen that is already on a content map gives its place there to the projectors.
+A picture with a mask can't be divided. Lit views show a rear-projected picture on the back of the screen only.
+
+The projectors are separate objects that you can hang, patch for power and give a picture each. The screen then has no
+projector of its own: **Use Its Own** in its Object Info gives it back.
 
 Tick **Show Coverage** to see the space the light crosses in 3D views, stopping at whatever it
 meets. The edge of the picture is drawn where it lands, in plan and in 3D. A projection screen has
@@ -176,7 +203,7 @@ Longer lists, and devices for the signal flow diagram, can be written as files. 
 `%APPDATA%\VectorCraft\Local Libraries`; elsewhere `~/.local/share/VectorCraft/Local Libraries`)
 and put a `video.json` in it, in the same format as the built-in file: `tiles` with
 `manufacturer`, `model`, `pitch` (mm), `tile_w`, `tile_h` (mm), and optionally `weight` (kg),
-`power` (W) and `pixels` (across and up, such as `[192, 192]`); `projectors` with `manufacturer`, `model`, `lumens`, `resolution`,
+`power` (W) and `pixels` (across and up, such as `[192, 192]`); `projectors` with `manufacturer`, `model`, `lumens`, `resolution`, `power` (W), `voltage` (such as `200-240`),
 `weight`, `throw_min` and `throw_max`; `devices` for the signal flow diagram with `manufacturer`, `model`, `kind`
 and `ports` (each with `name`, `count`, `dir`, `signal` and optionally `connector` and `speed`), and optionally
 `rack_units`, `weight` and `power`. An LED processor can have `led` with its limits at 60 Hz: `pixels` in all,
@@ -281,7 +308,8 @@ the drawing changes; see [Paperwork](paperwork.md) for editing and placing repor
   Unnamed screens are called Screen 1, Screen 2 and so on.
 - **Projector Schedule**: one row per projector, on its own or with a screen, with Model, Lens,
   Lumens, where its lens is, Turn and Tilt, Throw, Throw Ratio (with the lens's range), Image,
-  Lens Shift and Keystone for a screen's projector, what it Lands On, and Lux.
+  Lens Shift and Keystone for a screen's projector, what it Lands On, Lux, and the pipe or truss
+  it is Hung On.
 - **Video Signal Flow**: one row per media source, with the Signal kind, the Screen it
   feeds, its Kind, Resolution, where it is Hung On, and its Circuit. A screen with no
   sources shows "(none set)". A screen linked to a device in the

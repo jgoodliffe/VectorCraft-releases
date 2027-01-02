@@ -192,6 +192,8 @@ For these CEE 125 A, Powerlock and Cam Lock types, connector names identify the 
 | Bundle | The bundle it runs in. |
 | Breakout | **None**, **Socapex → 6× 16A Breakout**, **Socapex → 6× TRUE1 Breakout**, **Harting → 6× 16A Breakout**, **3-way Power Splitter** or **4-way DMX Opto-Splitter**, or a breakout from your [kit list](power-planner.md). Drawn fanned out at the end and counted in the report. |
 | Tail Length | How far the breakout's own tails reach (with a breakout only). That much less cable is needed; voltage drop still counts the tails. |
+| Way 1, Way 2… | The light each way of the breakout feeds, with its circuit. Its tail is drawn to it, dashed. A warning shows when it is further than **Tail Length**, or when another cable's breakout feeds it too. |
+| Fill Ways | Link the free ways to the lights on the position the cable goes to, by circuit then unit number. Lights sharing a circuit take one way, as they are looped. |
 | From, To | What each end plugs into. |
 | Run Height, Start Height, End Height | Changing the run height detaches the cable from a shared path, shifts its profile and leaves both connection heights fixed. Changing only a connection height keeps the link. |
 | Route Vertex, Vertex Height | Choose a point along the run and set its height above the layer. Adding a point interpolates its height. Changing a vertex height releases only the shared stretch containing that vertex. Lead and bridge edits keep the links. **Level at Run Height** releases guides at different heights. |
@@ -204,7 +206,7 @@ For these CEE 125 A, Powerlock and Cam Lock types, connector names identify the 
 | Plan Length, With Rises, Needed | The lengths, in metres. |
 | Stock | The pieces to pull, such as "25+10 m". |
 | Weight | Stock length × weight per metre, plus any breakout. |
-| Conductor | Power cables: cross-section in mm² (2.5 for 16 A and multicore, 6 for 32 A, 16 for 63 A by default). |
+| Conductor | Power cables: cross-section in mm² (2.5 for 16 A and multicore, 6 for 32 A, 16 for 63 A by default), or an American size typed as `12 AWG`, `2/0` or `250 kcmil`. |
 | Voltage Drop | Power cables plugged into a load: volts and percentage at the load's current, with a warning over 5%. It uses the same resistances as the [Power Planner](power-planner.md), for conductors at 70 °C. |
 
 In a worksheet database row, `=LENGTH` gives **Plan Length** and `=ROUTELENGTH` gives **With Rises**. The latter includes sloping runs, vertical segments and both connection tails before slack. Use the **Cable Route Length** data tag to show that distance in the drawing.
@@ -243,9 +245,21 @@ Instead of drawing each cable:
 1. Select the lighting devices (and the distributor, if you want a particular one).
 2. Choose **Production ▸ Cable/Power Planning ▸ Run Cables from Distributor** and then:
    - **One Cable per Selected Device**: a 16 A cable to each device, across the floor to it, or for a device on a hanging position, to the position's nearer end and along it.
-   - **One Multicore per Position**: a multicore with a Socapex → 6× 16A breakout to the nearer end of each hanging position the devices hang on.
+   - **One Multicore per Position**: a multicore with a Socapex → 6× 16A breakout to the nearer end of each hanging position the devices hang on. **Fill Ways** in its Object Info links its six ways to the lights there. Draw another multicore for more.
 
 The distributor is the selected one, or else the one the devices' Circuit Name names, or the nearest. If some devices are on that distributor's circuits, only those are cabled. Devices or positions that already have a cable from it are skipped. The status bar says how many cables were made and the metres of stock, and the new cables are selected.
+
+## Link multicores to their lights
+
+These work on the selected multicores, or on every cable with a breakout when none is selected:
+
+1. Choose **Production ▸ Cable/Power Planning ▸ Link Multicores to Lights**. Each free way is linked to a light on the position the cable goes to, as **Fill Ways** does. The status bar says how many lights need another multicore.
+2. Choose **Number Circuits from Multicores** to put those lights on the distributor each multicore comes from, one output to a way. Lights that have a circuit number keep it. A multicore with none takes the first run of outputs that are all free.
+3. Place the **Multicore Schedule** from **Production ▸ Lighting Reports ▸ Place Report on Layer** to list what each way feeds.
+
+![A multicore on the front-of-house truss, with the light on each way in Object Info](../images/new-multicores.png)
+
+A drawing with linked ways can't be opened in VectorCraft 0.9.50 or earlier. **File ▸ Save a Copy for Earlier Version…** leaves the links out.
 
 ## Bundle cables
 

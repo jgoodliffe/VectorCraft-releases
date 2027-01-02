@@ -33,7 +33,9 @@ No preferences dialog.
 
 ### Scale by Handles
 
-In this mode a box with eight handles stands round the selected objects in Top/Plan, in place of their reshape handles. Drag a corner or side to scale about the opposite one. Hold `⇧` to keep the proportions, or `⌥` to scale about the centre. Nothing changes until you let go; until then the result is drawn in blue, and the whole drag is one undo step. `Esc` cancels it.
+In this mode a box with eight handles stands round the selected objects, in place of their reshape handles. Drag a corner or side to scale about the opposite one. Hold `⇧` to keep the proportions, or `⌥` to scale about the centre. Nothing changes until you let go; until then the result is drawn in blue, and the whole drag is one undo step. `Esc` cancels it.
+
+In a 3D view the box lies level at the foot of what is selected, and the handles change its width and depth. Heights stay as they are: change those in **Object Info**. The data bar shows the depth as **D**. Looking straight along the floor, as from the front, only the handles that go across the screen show, and only that way is scaled.
 
 The [data bar](data-bar.md) shows the width, height and factors while you drag. Between drags, type a new **W** or **H**, or a factor in **X ×** or **Y ×**, and press `Return` (`Tab` moves to the first field). A factor wins over a size. The side opposite the handle you last pressed stays put, or else the centre. With `⇧` held as you press `Return`, the one figure you typed applies both ways.
 
@@ -99,7 +101,13 @@ Click to place the active symbol. Pick the symbol in the pop-up on the Tool bar 
 
 ## Line (`2`)
 
-Click the start, then the end. No modes or preferences.
+Click the start, then the end.
+
+| Group | Modes |
+|---|---|
+| 1 | From one end · From the middle (click the middle, then one end: a length typed is half the line's) |
+
+No preferences dialog.
 
 ## Double Line (`⌥2`)
 
@@ -222,7 +230,7 @@ Measures between points. Click the first point, the second, then where the dimen
 |---|---|
 | 1 | Constrained · Unconstrained · Chain · Baseline · Ordinate · Angular · Radial · Diameter · Arc Length |
 
-Constrained is horizontal or vertical, depending on where you place the line. The preferences dialog only reminds you that markers and text size are set in **File ▸ Document Settings ▸ Document Preferences**. See [Dimensions and notes](dimensions-notes.md).
+Constrained is horizontal or vertical, depending on where you place the line. **Settings…** opens the markers, text size and standard, which are kept in [Document Preferences](preferences.md#document-preferences). See [Dimensions and notes](dimensions-notes.md).
 
 ## Tape Measure
 
@@ -310,7 +318,17 @@ No preferences dialog.
 
 ## Split (`L`)
 
-Click a line, arc or outline where it should be split. No modes or preferences.
+Click a line, arc or outline where it should be split.
+
+| Group | Modes |
+|---|---|
+| 1 | At a point · Along a line (click the two ends of a cutting line) |
+
+**Along a line** cuts the selected shapes the line crosses, or any on the active layer when nothing is selected. A
+rectangle, circle or other closed shape comes apart into closed pieces: the cut is carried on right through it, even
+where the line stops inside. One undo puts them all back.
+
+No preferences dialog.
 
 ## Connect/Combine (`⌥L`)
 
@@ -332,13 +350,36 @@ Click the part of a line, arc, circle or outline to cut away; other objects must
 
 No preferences dialog. **Modify ▸ Trim** does the same from the menu.
 
+## Clip
+
+![The Clip tool cutting a circle out of a stage plan](../images/tools-basic-clip.png)
+
+Cuts the selected lines and drawn shapes with an outline. Select them first, then draw the outline.
+
+| Group | Modes |
+|---|---|
+| 1 | Cut away inside · Cut away outside · Split along the edge (keeps both parts) |
+| 2 | Rectangle (two corners) · Polygon (click each corner; click the first point, double-click or press `Enter` to cut) · Circle (centre, then radius) |
+
+Circles and rounded corners stay true arcs, and a shape cut out of the middle of another leaves a hole. Symbols, lights,
+text and other objects are left as they are. No preferences dialog. **Modify ▸ Clip Surface** does the same with a shape
+already drawn.
+
 ## Fillet (`7`)
 
-Rounds a corner. Click a polyline's corner, or the first line or arc on the part to keep, then the second. No mode groups. Preferences: **Radius**.
+Rounds a corner. Click a polyline's corner, or the first line or arc on the part to keep, then the second.
+
+| Group | Modes |
+|---|---|
+| 1 | Trim the lines to the corner · Split the lines (keeps the ends as pieces of their own) · Leave the lines |
+
+Preferences: **Radius**.
 
 ## Chamfer (`⌥7`)
 
-Cuts a corner off square, clicked as for Fillet. No mode groups. Preferences: **Distance**.
+Cuts a corner off straight, clicked as for Fillet and with the same modes. Preferences: **Distance**, and **Second
+Distance** to cut further back along the second line (0 uses the first distance). On a polyline or rectangle, the first
+distance is along the side you click.
 
 ## Offset (`⇧-`)
 

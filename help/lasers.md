@@ -35,6 +35,8 @@ There are two ways.
 Either way it is one undo step. In plan the laser draws with its scan edges dashed. In 3D it
 is a small body with the scan cone.
 
+A laser on a pipe or truss goes with it once you [attach it](hanging-positions.md#tie-tape-lasers-and-effects-to-it).
+
 ## Set it up in Object Info
 
 Select the laser. Object Info shows:

@@ -190,7 +190,7 @@ copied to another height without its position comes off it, so it stays at that 
 | Command | Key | What it does |
 | --- | --- | --- |
 | **Add Surface** | ⌥⇧⌘A | Merges two or more overlapping closed shapes into one (the bottom-most keeps its attributes). |
-| **Clip Surface** | ⌥⇧⌘C | Cuts the top-most selected shape out of the others, leaving holes where it was inside them. |
+| **Clip Surface** | ⌥⇧⌘C | Cuts the top-most selected shape out of the others, leaving holes where it was inside them. The [Clip tool](tools-basic.md#clip) cuts with an outline you draw. |
 | **Intersect Surface** | ⌥⇧⌘I | Makes a new shape where all the selected shapes overlap. |
 | **Combine Into Surface** | | Makes a polygon from the region that three or more selected lines close off. |
 | **Compose** | ⌥⇧⌘P | Joins selected lines, arcs and open polylines whose ends touch into polylines (closed when they come back to the start). |

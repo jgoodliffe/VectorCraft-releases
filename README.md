@@ -11,7 +11,7 @@ Exchange files in `.vwx`, DWG, MVR and GDTF formats.
 [Release notes](https://github.com/jgoodliffe/VectorCraft-releases/releases) ·
 [Report a problem](https://github.com/jgoodliffe/VectorCraft-releases/issues)
 
-> **Status: 0.9.50, early and under heavy development.** A lot works, and a lot is still
+> **Status: 0.9.51, early and under heavy development.** A lot works, and a lot is still
 > rough or missing ([Known limits](#known-limits)). Keep copies of anything that matters.
 
 ## Install
@@ -42,8 +42,8 @@ layout together with your keyboard shortcuts.
 
 The Resource Browser shows everything in the file and in the libraries as thumbnails:
 symbols, hatches, gradients, line types, materials, text styles, wall styles and more.
-The built-in libraries have 2,435 lighting fixtures, 1,148 colour filters, 103 truss types,
-74 chain hoists, stage decks, 227 loudspeakers, 93 LED tiles and 59 projectors.
+The built-in libraries have more than 2,800 lighting fixtures, 1,148 colour filters, 103 truss types,
+74 chain hoists, stage decks, 227 loudspeakers, 108 LED tiles and 59 projectors.
 
 ![The Resource Browser](images/resource-browser.png)
 

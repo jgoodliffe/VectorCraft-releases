@@ -9,7 +9,8 @@ is, and lets you type an exact length and angle for the next point instead of cl
 
 The data bar appears next to the cursor when a drawing or editing tool is active in
 Top/Plan and the cursor is over the drawing. It does not appear with the Selection,
-Pan, Flyover, Reshape or Eyedropper tools, or in 3D views.
+Pan, Flyover, Reshape or Eyedropper tools, or in 3D views, except for the sizes of
+[Scale by Handles](tools-basic.md#scale-by-handles).
 
 - **Before the first click** it shows the cursor's **X** and **Y**.
 - **After the first click** it shows **L** (the length from the last point to the
@@ -101,7 +102,7 @@ both in the greyed value and in what you type. The status bar shows the rotation
 - The X and Y fields before the first click only show the position; you can't type a
   starting point there. Click the first point (snapping helps; see
   [Snapping](snapping.md)).
-- No data bar in 3D views.
+- No data bar in 3D views, other than for Scale by Handles.
 
 ## See also
 

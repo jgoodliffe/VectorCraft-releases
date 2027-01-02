@@ -59,6 +59,7 @@ and tools. If you know the Vectorworks name, this table gives ours.
 | Fixture library, Capture library, fixture profile | **GDTF fixture types**: **File ▸ Import ▸ GDTF Fixture Types…** and **Production ▸ GDTF ▸ From GDTF Share…** | [GDTF and MVR](gdtf-mvr.md) |
 | Lighting Instrument Symbol, Symbol library | **Fixture Types** and **Add Fixture Library** in the Resource Manager | [Lighting devices](lighting-devices.md) |
 | Label Legend | **Label legends** (**Production ▸ Lighting ▸ Label Legend Manager…**) | [Label legends](label-legends.md) |
+| Replace Symbol | **Symbol** in Object Info, for one or several | [Symbols](symbols.md#move-turn-and-change-instances) |
 | Replace instrument, Swap fixture | **Production ▸ Lighting ▸ Replace Lighting Device…** | [Lighting devices](lighting-devices.md) |
 | Photometric grid, Photometer | **Photometric Grid** and **Photometer** tools | [Photometrics](photometrics.md) |
 | Instrument Summary, Instrument Schedule | **Production ▸ Lighting Reports ▸ Instrument Summary & Patch Check…** and **Instrument Schedule…** | [Paperwork](paperwork.md) |
@@ -81,6 +82,7 @@ and tools. If you know the Vectorworks name, this table gives ours.
 | Load, Point load, Distributed load | **Insert Load** tool; **Add Point Load at Selection…** | [Truss, rigging and hoists](rigging.md#add-loads) |
 | Braceworks, Rigging analysis | **Structural Analysis**, **Rigging Report**, **Load Overview**, truss span checks | [Structural analysis](rigging.md#structural-analysis) |
 | Bridle, Reversed bridle | **Bridle** tool (Rigging set), and **Manage Bridle Parts…** | [Truss, rigging and hoists](rigging.md#bridles) |
+| Clip tool, Split by line | **Clip** and **Split** tools in **Basic** | [Basic tools](tools-basic.md#clip) |
 | Change trim | **Production ▸ Rigging ▸ Change Trim Height of System…** | [Hanging positions](hanging-positions.md#change-trim-height-of-system) |
 | Truss inventory, Hoist report | **Truss Inventory** and **Hoist Report** (Place Report on Layer) | [Truss, rigging and hoists](rigging.md#truss-inventory-and-hire-prices) |
 | Line set, Counterweight | **Fly-System Lineset** and **Line-Set Schedule** | [Truss, rigging and hoists](rigging.md#linesets-fly-system) |

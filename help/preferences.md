@@ -152,6 +152,8 @@ is one undo step.
 
 ### Document Preferences…
 
+**Display**:
+
 | Setting | Does |
 |---|---|
 | **Grid spacing** | The grid drawn on design layers, and its snap |
@@ -161,7 +163,7 @@ is one undo step.
 | **Show drop shadows** | The [shadows](attributes.md#drop-shadows) given to plan shapes and text, on screen and in print |
 | **Use layer colours** | Each design layer's objects in the layer's own pen and fill colours. When on, a table lists the design layers: tick **Pen** or **Fill** and pick the colour |
 
-**Dimensions** sets how dimensions look. Sizes are as printed; the layer scale enlarges
+**Dimensions** sets how dimensions look, and **Settings…** on the Dimension tool's bar opens it too. Sizes are as printed; the layer scale enlarges
 them on the drawing.
 
 | Setting | Does |
@@ -228,8 +230,9 @@ objects, design and sheet layers, classes, symbols and lighting devices it has.
 ### Purge…
 
 **Tools ▸ Purge…** lists what nothing in the drawing uses: classes, symbol definitions,
-record formats, empty design layers and fixture types no light has, each with its names. Untick any group to keep it,
-then click **Purge**. One undo step.
+record formats, empty design layers, fixture types, fills, line types, materials and styles. Tick
+what should go, then click **Purge**. One undo step. See
+[Resource Manager](resource-manager.md#purge-unused-resources).
 
 ### Optimise Models
 

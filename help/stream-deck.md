@@ -72,7 +72,7 @@ state holds the active `tool` (and `tool_id`, a menu command id), the `view`, th
 name, fade progress), `cue_count`, every layer and class with `visible` and `active`, the
 saved views and the cues. It also has the `zoom` in percent, how many objects and lights are
 `selected` and `selected_lights`, the `file` name, whether there are `unsaved` changes, and
-`busy`, the reason commands are waiting, if they are. `kinds` lists the kinds of object drawn and whether each is
+`busy`, the reason commands are waiting, if they are. `suits` lists up to 16 menu commands that suit the selection, each with its `id` and a short `label`, the likeliest first. `kinds` lists the kinds of object drawn and whether each is
 `visible`, and `last` is how the last command went, whichever program sent it. Ask `state` with an `id` to get that menu command's `enabled`, `checked` and
 `label` too.
 
@@ -145,7 +145,21 @@ This is a **beta**: it hasn't been tried on a real Stream Deck yet. Please
 | **Toggle Layer** | key | Shows or hides a layer or class. Lit while it's visible. |
 | **Playback** | key | Plays, pauses or rewinds the Visualiser. |
 | **Selected** | key | How many objects or lights are selected. Press to zoom to them, or to clear the selection. |
+| **For Selection** | key | Turns into a command that suits what's selected. Put several side by side and each takes the next one. |
 | **Dial** | dial | Zooms, moves the view, or steps through layers, standard views or cues. Press it, or tap the strip, for what the strip says. |
+
+### Keys that follow the selection
+
+Drag **For Selection** onto as many keys as you like. Select some lights and they become **Edit Light**, **Focus**,
+**Select by Type** and so on. Select a truss and the first is **Change Trim Height**. With nothing selected they offer
+**Undo**, **Select All** and the like.
+
+![For Selection keys with lights selected](../images/streamdeck-suits.png)
+
+- They fill along each row of the page. To keep a key to one place in the list, choose it under **Command** in the key's settings.
+- In a mixed selection, the commands are for whatever there is most of.
+- A key does what it says on it. It never becomes **Cut** or **Delete**.
+- They need VectorCraft 0.9.51 or newer. With an older one they stay blank.
 
 Each key takes your own title and its own colour when lit. A key that can't do its job turns red for three
 seconds and says why. **offline** means VectorCraft isn't open, or **Remote Control** isn't ticked.

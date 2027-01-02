@@ -151,7 +151,7 @@ changes. Its document tab shows a ● before the name.
 ### A copy for an earlier version
 
 A drawing that uses nothing new opens in earlier versions as it is: **File ▸ File Info** says from which. For one that does, choose
-**File ▸ Save a Copy for Earlier Version…** and the version, 0.9.48 or 0.9.49. Before you save, it lists the objects that version doesn't
+**File ▸ Save a Copy for Earlier Version…** and the version, from 0.9.48 on. Before you save, it lists the objects that version doesn't
 have, which are left out, and those that stay but lose newer settings. Your own drawing isn't changed.
 
 ![What an earlier version would lose, before the copy is saved](../images/older-copy.png)

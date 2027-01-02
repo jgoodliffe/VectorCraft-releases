@@ -78,6 +78,10 @@ shows:
 | **Scale X**, **Scale Y** | Its scale each way (negative mirrors it) |
 | **Edit Symbol** | Opens the definition for editing |
 
+**Replace several at once.** Select the symbols and choose another under **Symbol**. It reads **Various** when they
+differ. Each one keeps its place, turn and scale, and one undo puts them all back. Type a **Z**, **Rotation** or
+**Scale** to set it on all of them.
+
 ## Edit a symbol
 
 Open the definition in any of these ways:
@@ -200,9 +204,9 @@ front toward the bottom of the drawing. On a face symbol the insertion point is 
   another design layer is found when **View ▸ Layer Options** lets you snap to it (**Gray/Snap**,
   **Show/Snap** or **Show/Snap/Modify Others**). The symbol is then put on the wall's layer,
   not the active one, because an opening only cuts a wall on its own layer; the status line
-  names the layer. It is left selected only if that layer can be changed. Moving a symbol
-  already placed finds walls on its own layer only. In a shared project, only walls on layers
-  you have checked out are found.
+  names the layer. It is left selected only if that layer can be changed. Dragging, nudging or
+  moving a symbol already placed does the same. Taken out of the wall again, it stays on the
+  wall's layer. In a shared project, only walls on layers you have checked out are found.
 - **Moving**: drag or move it along the wall and it slides. Move it more than 250 mm clear of
   the wall and it comes out, leaving the wall whole. Move it up to a wall and it goes in.
 - **The wall**: it follows when the wall is moved, turned or curved. As with doors and windows,
@@ -236,9 +240,6 @@ Manager adds VectorCraft's generic fixture outlines as editable symbols. See
 
 ## Limits
 
-- Instances are replaced one at a time, with **Symbol** in Object Info. With several
-  objects selected, Object Info shows only their class, and there is no Replace Symbol
-  command for a whole selection.
 - Lighting devices and other Spotlight objects can't go inside a symbol. If you draw
   one while editing, it is removed when you exit (the status bar says how many).
 

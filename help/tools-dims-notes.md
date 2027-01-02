@@ -68,7 +68,7 @@ No preferences dialog.
 
 ## General Notes
 
-A titled list of standing notes, such as "All dimensions are in millimetres". Click where its top-left corner goes, then write the notes in Object Info. On the Tool bar: **Title**, **In Use ▾** (once the drawing has some, to place the same notes again) and **Width** in mm on paper.
+A titled list of standing notes, such as "All dimensions are in millimetres". Click where its top-left corner goes, then write the notes in Object Info. On the Tool bar: **Title**, **In Use ▾** (once the drawing has some, to place the same notes again), **Your Lists ▾** (lists you keep for every drawing), **Width** of a column in mm on paper, and **Columns**.
 
 | Group | Modes |
 |---|---|

@@ -76,7 +76,7 @@ the cells keep their other settings.
 | Font | **Table font**, or any installed font. It is used where the worksheet is placed on a drawing and in the PDF |
 | Size | Text size as a percentage of the table's text size |
 | Fill, Text | Cell fill and text colours. ✕ clears either one |
-| Borders | **Outline**, **All Edges** or **None**. Borders are drawn heavy |
+| Borders | **Outline**, **All Edges** or **None**. Borders are drawn heavy, in the colour beside the button. ✕ clears the colour |
 | Merge, Unmerge | **Merge** shows the selected block as one cell, filled with the top-left cell's contents; the other cells in the block are cleared. Cells in a database row can't be merged |
 | Column width | In characters. **Auto** (0) fits the column to its text. You can also drag the right edge of a column heading |
 | Row height | In usual rows, so 2 is twice as tall. **Auto** (0) is the usual height, or taller where turned text needs it |
@@ -168,6 +168,7 @@ lights, distributors, network and signal devices: change those in Object Info.
 2. Turn on **Row N is a database row**.
 3. Set the criteria. An object must match all of them:
    - **Record**: objects with this record format attached;
+   - **On**: what is on design layers, or what is on sheet layers (viewports, title blocks, notes and so on);
    - **Class**, **Layer**: objects in this class or on this layer;
    - **Type**: the object type, as Object Info names it ("Hoist", "Lighting Device"…).
    - **Symbol**: placed instances of this symbol.
@@ -188,8 +189,8 @@ lights, distributors, network and signal devices: change those in Object Info.
 7. Type formulas into the row's cells.
 
 A line under the criteria says how many objects (or groups) the row lists. Database rows
-read every object on design layers, including objects inside groups. Data tags and plain
-groups are left out.
+read every object on design layers (or on sheet layers, as chosen in **On**), including objects
+inside groups. Data tags, plain groups and a viewport's annotations are left out.
 
 In a database row, a formula is worked out for each object. It can use these object
 functions:
@@ -203,6 +204,7 @@ functions:
 | `ROUTELENGTH` | Cable length in 3D with both connection tails, before slack. Use `=ROUTELENGTH(T="Cable")` outside the database to total all runs. |
 | `WEIGHT`, `WATTS`, `MODEL` | What a light, screen, projector, loudspeaker or signal device weighs (kg, or lb in a drawing in feet), draws and is. Cables and structures have a weight too. Empty where it isn't known |
 | `WIDTH`, `HEIGHT`, `X`, `Y` | Its plan size and insertion point |
+| `SHEETNUMBER` | The number of the sheet it is on. Empty on a design layer |
 | `COUNT` (no arguments) | 1 for each object, so a total counts them |
 | `'Record'.'Field'` | A record field, for example `'Rigging Hire'.'Day Rate'`. Lighting device fields work the same way: `'Lighting Device'.'Channel'` |
 | `VOLUME`, `SURFACEAREA` | Volume and surface area of a 3D object |
@@ -210,7 +212,7 @@ functions:
 | `STYLENAME`, `SYMBOLNAME` | A wall's style; a symbol's name |
 | `WALLTHICKNESS`, `WALLHEIGHT`, `WALLAREA_GROSS`, `WALLAREA_NET` | Wall data |
 | `IFCENTITY` | The IFC entity the object exports as |
-| `PLUGINNAME`, `PARAM(name)` | The plug-in an object is (or was when imported), and one of its parameters |
+| `PLUGINNAME`, `PARAM(name)` | The plug-in an object is (or was when imported), and one of its parameters. Also [one figure of a piece of equipment](#equipment-figures) |
 | `IMAGE` | The object's plan graphics, fitted to the cell where the worksheet is placed on a drawing. Lists and exports show "Image" |
 
 Conditions can also use `ISTYPE(type)`, `HASRECORD(record)`, `HASMATERIAL(name)`,
@@ -218,6 +220,47 @@ Conditions can also use `ISTYPE(type)`, `HASRECORD(record)`, `HASMATERIAL(name)`
 
 A plug-in object's parameters read like a record named after its script, so
 `'Riser'.'Width'` works for a plug-in called Riser (see [Scripts](scripts.md)).
+
+### Equipment figures
+
+`PARAM` reads these too. **Create Report…** lists the ones your objects have under **Equipment figures**. Lengths are in mm,
+weights in kg and power in watts, and a figure that isn't known is empty.
+
+| Object | Names |
+|---|---|
+| Screen | `Kind`, `Model`, `Image width`, `Image height`, `Bottom`, `Position`, `Weight`, `Power` |
+| LED wall, as well | `Tiles`, `Tiles across`, `Tiles up`, `Pixels across`, `Pixels up`, `Pitch`, `Nits` |
+| Projection screen, as well | `Throw`, `Throw ratio`, `Lumens`, `Projectors`, `Lux` |
+| Projector | `Model`, `Lens`, `Lumens`, `Lens height`, `Throw`, `Throw ratio`, `Lens shift up` and `Lens shift across` (%), `Image width`, `Image height`, `Lux`, `Position`, `Weight`, `Power` |
+| Camera | `Number`, `Type`, `Support`, `Lens`, `Focal length`, `Distance`, `Eye height`, `Pan`, `Tilt` and [the rest](tools-audio-video.md) |
+| Loudspeaker | `Kind`, `Model`, `Boxes`, `Height`, `Tilt`, `Horizontal coverage`, `Vertical coverage`, `Maximum SPL`, `Weight`, `Flown weight`, `Power` |
+| Hoist | `Name`, `Hoist ID`, `Model`, `Function`, `Capacity`, `Hook height`, `Lift`, `Speed`, `Position`, `Point`, `Weight`, `Chain weight per metre`; with a rigging origin, `Origin`, `Offset across`, `Offset upstage` |
+| Rigging point | `Name`, `Kind`, `Capacity`, `Height` |
+| Viewport | `Drawing title`, `Drawing number`, `Scale`, `View` |
+| Pipe or truss | `Name`, `Kind`, `Length`, `Height`, `Weight per metre`, `Weight` |
+| Soft goods | `Kind`, `Fabric`, `Width`, `Height`, `Bottom`, `Fullness`, `Position`, `Weight` |
+| LED tape | `Label`, `Type`, `Length`, `Height`, `Runs`, `Feeds`, `Channel`, `Power` |
+| Festoon | `Length`, `Lamps`, `Posts`, `Sag`, `Lowest point`, `Weight`, `Power` |
+| Mirror ball | `Diameter`, `Height`, `Position`, `Weight`, `Power` |
+| Laser | `Model`, `Height`, `Output` (W of light), `Channel`, `Power` |
+| Effects machine | `Kind`, `Model`, `Channel`, `Power` |
+| Distributor | `Name`, `Phases`, `Voltage`, `Feed`, `Outputs`, `Output rating`, `Inlet`, `Location`, `Weight` |
+| Stage deck | `Kind`, `Model`, `Width`, `Depth`, `Height`, `Full decks`, `Cut decks`, `Smaller decks`, `Triangular decks`, `Area` (m²), `Rated load` (kg/m²), `Weight` |
+| Cable | `Kind`, `Label`, `Length`, `Length needed` (with slack), `Cores`, `Conductor` (mm²), `Bundle`, `Weight` |
+| Signal device | `Name`, `Kind`, `Maker`, `Model`, `Ports`, `Location`, `Rack units`, `Weight`, `Power` |
+| Network device | `Name`, `Kind`, `Maker`, `Model`, `Ports`, `Location`, `Weight`, `Power` |
+| Rack | `Name`, `Rack units`, `Devices`, `Depth`, `Weight`, `Capacity` |
+| LED driver | `Name`, `Model`, `Outputs`, `Load` (W), `Power` |
+| Microphone | `Label`, `Height`, `Kind`, `Mount`, `Source`, `Channel`, `Stage box`, `Input` |
+| Stage box | `Label`, `Height`, `Inputs`, `Outputs` |
+| Seating | `Rows`, `Seats`, `Wheelchair spaces`, `Row spacing`, `Rise` |
+| Table and chairs | `Table number`, `Kind`, `Width`, `Depth`, `Height`, `Chairs`, `Guests` |
+
+Whatever draws power has `Circuit name` and `Circuit number`.
+
+Stages, scaffolds, truss arrays, stands, tracks, grip, moving arrays, site equipment and building
+parts have figures of their own. **Create Report…** lists them under each object's type, with the
+unit in the heading where it isn't mm, kg or W.
 
 Within one sub-row, a reference to another cell of the same database row means that
 object's value. In the sample, `=C2*D2` multiplies each hoist's day rate by its days.
@@ -238,7 +281,8 @@ report show under the steps as you choose, and you can go back to any step.
 1. **What to list**: all objects, a type of object, a family of equipment (Lighting, Video, Rigging…), a symbol (its placed instances), a record
    format (the objects carrying it) or what a search finds. A search takes the same conditions
    as **Tools ▸ Custom Selection…**, and **Use a Saved Selection** copies one of those. You can
-   also keep to one class or layer.
+   also keep to one class or layer. In a drawing with sheets, **On sheet layers** lists what is on
+   them instead, such as every viewport with its sheet, title and scale.
 2. **Columns**: tick fields from those the listed objects have: name, quantity, type, class,
    layer, size and place, lighting device fields, record fields and plug-in parameters. **Up**
    and **Down** set their order. **Add Formula…** makes a column of a formula you type, such

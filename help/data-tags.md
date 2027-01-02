@@ -90,6 +90,8 @@ A template is ordinary text with fields between `#` signs. Each line of the temp
 | `#Model#`, `#Weight#`, `#Power#`, `#Circuit#`, `#Position#` | Of a screen, projector, loudspeaker, light or signal device. |
 | `#Resolution#`, `#Total Pixels#`, `#Cabinets#`, `#Pixel Pitch#` | Of an LED wall. |
 | `#Screen Size#`, `#Aspect Ratio#` | Of any screen. |
+| `#Capacity#`, `#Hook Height#` | Of a hoist or rigging point. |
+| `#Origin#`, `#Up / Down Stage#`, `#Left / Right#` | The [rigging origin](rigging.md#rigging-origins) a hoist or rigging point is measured from, and how far it is from it. |
 | `#Channel#`, `#Unit Number#`, `#DMX Address#` … | Any lighting device field, by its label as in Object Info. |
 | `#Record.Field#` | A record field, such as `#Rigging Hire.Asset No#`. See [Records](records.md). |
 | `#Plug-in.Parameter#` | For a plug-in object, a parameter of its script by name (its own value or the script's default). |
@@ -99,6 +101,8 @@ Field names are not case-sensitive. A few rules help:
 - A line whose fields are all empty is left out, so a device with no colour drops a `#Color#` line instead of showing a blank one.
 - A field the tag doesn't know stays as typed (`#Chanel#`), so a typing mistake shows on the drawing.
 - A tag with nothing to show draws `-`. A tag whose object has gone draws `?`.
+
+The **Hoist Floor Mark** preset gives a hoist's name, its capacity and where to mark it on the floor.
 
 The Area and Area and Perimeter presets make live area labels for rooms and zones drawn as closed shapes.
 

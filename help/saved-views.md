@@ -12,7 +12,7 @@ A saved view remembers where you are looking and what is showing, so you can get
 2. Choose **View ▸ Save View…** (or **Save View…** on the View bar's **Saved Views**
    button, or in the Navigation palette's **Saved Views** tab).
 3. Type a **Name**.
-4. Under **Save:**, untick anything the view should leave alone (all are ticked to start):
+4. Under **Save:**, untick anything the view should leave alone (all but **Class options** are ticked to start):
 
    | Option | What it keeps |
    |---|---|
@@ -21,6 +21,7 @@ A saved view remembers where you are looking and what is showing, so you can get
    | Layer visibility | Each design layer shown or hidden, and which layers are drawn grey. |
    | Class visibility | Each class visible, invisible or gray. |
    | Layer options | The Layer Options mode (Active Only, Gray Others…). |
+   | Class options | The Class Options mode and the active class. VectorCraft 0.9.50 and earlier can't open a drawing that has a view saved with this. |
    | Data Visualization | Which visualization is on. |
 
 5. Click **OK**.
@@ -92,7 +93,6 @@ ends the show. You need at least one saved view.
 
 ## Limits
 
-- Class Options isn't part of a saved view; only Layer Options is.
 - There is no key for Save View….
 
 ## See also

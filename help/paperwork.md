@@ -64,11 +64,12 @@ away in Object Info. Drag it like any other object.
 | Power & Data Schematic | A block diagram of distributors, phase loads, circuits, cables and DMX universes. |
 | Line-Set Schedule | Fly-system line sets: plaster distance, use, trims, batten load, arbor weight, balance. |
 | Hoist Report | One row per hoist: ID, function, position, model, rating, load, use, heights, chain out, power. |
+| Boom Check | Every side arm's clamp, and every boom's bending and base, against the ratings typed in for them. |
 | Truss Inventory | Truss sections, corner blocks and connecting hardware to pull. |
 | Event Seating | Tables by kind with their seats, plus theatre seating capacity. |
 | Seating Report | Every row of the seating layouts, with its seats and their numbers. |
 | Video Report | Every video screen: image size, projector, brightness, LED tiles and power. |
-| Projector Schedule | Every projector: model, lens, position, throw, image, lens shift, what it lands on and lux. |
+| Projector Schedule | Every projector: model, lens, position, throw, image, lens shift, what it lands on, lux and what it hangs on. |
 | Piece Schedule | Every section, deck or cabinet of the trusses, stages and LED walls whose [pieces](pieces.md) have IDs or notes: size, weight, ID and note. |
 | LED Wall Schedule | Every LED wall: tiles, spares, size, resolution, weight, power and runs, then the tiles of each kind to send. |
 | LED Data Ports | Every LED wall's data runs by processor and port: tiles, first and last tile, pixels, load, backup port, and any clash. |
@@ -91,6 +92,7 @@ away in Object Info. Drag it like any other object.
 | IP Schedule | Every network port that has an address, by VLAN |
 | Switch Port Schedule | Every port of every switch: medium, speed, VLANs, what is plugged in and its PoE load |
 | Network Cable Schedule | Every network cable: medium, both ends, speed and length |
+| Multicore Schedule | Each way of every [breakout](cables-power.md): the light it feeds, with any looped to it on the same circuit, its channel and circuit, and tails that don't reach |
 | Electrical Kit List | Distributors, breakouts, mains cables and feeders to send, with what is owned and what is short |
 | Network Universes | Every universe with its address, and the node ports it comes out of |
 | Reference Distribution | Each reference generator, and what it feeds in turn |

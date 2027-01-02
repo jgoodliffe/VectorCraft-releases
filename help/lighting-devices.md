@@ -154,7 +154,7 @@ Then come the data fields:
 |---|---|
 | Identity | Inst Type, Unit Number, Position (read only: it comes from the hanging position), Purpose, Mode, Notes |
 | Control | Channel, Dimmer, Address (universe.address), Universe, DMX Address, DMX Footprint, System |
-| Power | Circuit Name, Circuit Number, Wattage, Lamp |
+| Power | Circuit Name, Circuit Number, Wattage, Voltage, Lamp |
 | Look | Color, Gobo 1, Gobo 2, Gobo Rotation, Color Temperature, Frame Size, Accessories |
 | Optics | Zoom, Beam Angle, Falloff, Beam Angle 2, Beam Turn, Iris Closed (see [Beam and lens settings](#beam-and-lens-settings)) |
 | Aim | Focus, Pan, Tilt, Z, Level (%) |
@@ -165,6 +165,11 @@ Then come the data fields:
 
 Notes on some fields:
 
+- **Voltage** is the mains voltage the light is made for: one voltage (`230`), a range (`100-240`)
+  or a choice (`120/240`). A GDTF fixture that gives it fills it in, and a single voltage goes to
+  and from Vectorworks files, which have no room for a range. The [Power Planner](power-planner.md)
+  warns when a light is on a distributor that doesn't give that voltage. Left empty, the
+  library's figure is used where it has one; otherwise nothing is checked.
 - **Shutter Top, Bottom, Left** and **Right** are the framing shutter cuts, named as seen
   from the light. Each has how deep the blade is in (0 to 100 percent) and how far it is
   turned (-45 to 45 degrees). Typed as one value, as in a schedule or Find and Modify,
@@ -426,8 +431,9 @@ address.
 
 1. Select the device and set **Cells** in Object Info to the number of cells.
 2. Set the **Footprint** of each cell.
-3. Fill in the device's own Channel, Circuit Number and Address, then click **Number
-   Cells**: channels and circuits count on from the unit's, and addresses follow on from
+3. Fill in the device's own Channel, Circuit Number and Address, choose how the cells of a
+   unit on 12 are numbered (**12, 13, 14…**, **12.1, 12.2…** or **12A, 12B…**), then click
+   **Number Cells**: channels and circuits follow that, and addresses follow on from
    the unit's, one footprint apart. Cells that exceed a universe’s usable slots
    start at address 1 of the next universe with room. If there is no room for
    the entire run, the existing cell numbers and patch stay in place.

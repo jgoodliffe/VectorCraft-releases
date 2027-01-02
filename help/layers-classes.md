@@ -232,7 +232,7 @@ classes takes their objects out of the selection.
 ## Tidy up
 
 - **Tools ▸ Purge…** lists classes, symbol definitions, record formats, empty design
-  layers and fixture types that nothing uses. Untick what to keep and click **Purge** (one undo step).
+  layers, fixture types, fills and styles that nothing uses. Tick what should go and click **Purge** (one undo step).
 - **Tools ▸ Batch Rename…** renames classes, design layers, sheet layers, symbol
   definitions or saved views in one go: find and replace, change case, add a prefix or
   suffix, and number them (`#` in the prefix or suffix numbers the names in order, from

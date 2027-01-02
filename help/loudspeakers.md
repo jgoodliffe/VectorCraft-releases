@@ -64,7 +64,7 @@ Select a speaker to see and change it in the **Object Info** palette.
 | Max SPL (1 m) | The box's maximum level at 1 m |
 | Weight per Box (kg) | One box's weight |
 | Coverage Range | How far the coverage wedge is drawn |
-| Power per Box | Mains draw of a self-powered box; 0 for a passive one |
+| Power per Box | Mains draw of a self-powered box; 0 for a passive one. Most self-powered models in the library bring their own |
 | Circuit Name, Circuit Number | Shown when Power per Box is above 0 |
 | Line, Impedance, Power RMS / Peak, Tap | Electrical spec; see below |
 

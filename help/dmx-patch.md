@@ -68,8 +68,13 @@ position and unit. Filters use each row's own address.
 2. Choose **Address**, **Channel** or **Both**. For addresses, set the starting
    universe, address and gap in slots. For channels, set the first number and
    the increment. An increment of zero assigns the same number to every row.
-3. Click **Patch** to assign values in list order or **Unpatch** to clear just
+3. Check the **After** column. It shows what each chosen row will get, and changes as
+   you change the start, the gap or the ticks. Rows **In the way** have an address you
+   are asking for. **Not enough room** means nothing would be patched.
+4. Click **Patch** to assign values in list order or **Unpatch** to clear just
    the chosen fields. Each batch is one undo step.
+
+![The After column in the DMX Patch window](../images/dmx-patch-after.png)
 
 Addressing advances by footprint plus gap. A block that would exceed the usable
 slots starts at 1 in the next universe with enough room. Ticks on hidden rows are

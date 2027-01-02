@@ -29,6 +29,8 @@ Either way is one undo step. The tool's bar sets the **Type**, which side it is 
 (Centred on the path, or Left or Right of the way it runs, with its edge on the path) and the
 **Feed**.
 
+Tape on a pipe or truss goes with it once you [attach it](hanging-positions.md#tie-tape-lasers-and-effects-to-it).
+
 ## Make it climb
 
 ![Tape round a doorway, up a ramp and on a post](../images/led-tape-climb.png)

@@ -111,7 +111,14 @@ What comes in:
 - MVR layers as design layers of the same names.
 
 Importing an MVR that came back from a console updates the plot rather than adding a
-second copy, because objects are matched by UUID.
+second copy, because objects are matched by UUID. What the file doesn't carry stays as it is in the drawing: a truss's
+numbering and hire price, a hoist's rigging origin and house point, a focus point's notes.
+
+A light with **On Surface** goes out at its real height, deck included, and comes back onto its deck. In a new drawing
+it has that height with On Surface off.
+
+If the other program left out VectorCraft's own data, trusses, bridles, stands and LED tape stay where they are. The
+status bar says when a truss is somewhere else in the file; move it in the drawing if that is where it belongs.
 
 ### Fixtures without their GDTF
 

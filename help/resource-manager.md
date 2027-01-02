@@ -235,15 +235,27 @@ subfolders) is listed, plus files you add by hand. The folder is
 2. Type in **Search** to narrow the list.
 3. Click a resource to import it. Or click **Import All** for everything except layers.
 
-What can be imported: symbols (with the symbols nested in them, and the classes, record
-formats, fills and line types they use), fixture types (with their plan symbol), label
-legends, Data Visualizations, record formats, classes (with their attributes), tag
-styles, worksheets, and design or sheet layers (as new layers, with everything on them).
+What can be imported:
+
+- Symbols, with the symbols nested in them and the classes, record formats, fills, line
+  types and materials they use.
+- Fixture types, with their plan symbol.
+- Hatches, gradients, line types, image fills, tiles and materials.
+- Text styles, wall styles, and door and window styles.
+- Classes (with their attributes), record formats, label legends, tag styles, title block
+  styles, Data Visualizations, worksheets, report layouts and scripts.
+- Design or sheet layers, as new layers with everything on them.
+
 A row says when the resource is already in this file. An imported symbol is ready to
 place; an imported fixture type is ready to draw devices with; an imported label legend
 becomes the active one.
 
-**Make a library file.** **Save This File's Resources to the Folder…** saves a new file
+**Copy chosen resources to a library.** In the Resource Browser, right-click a resource of
+this file (or several picked with ⌘-click), open **Copy to Library** and choose a library
+file, or **New Library File…**. If the library already has one of that name, choose
+**Replace** or **Keep Both**. Undo doesn't take it back out of the library.
+
+**Make a library file from a whole drawing.** **Save This File's Resources to the Folder…** saves a new file
 holding this drawing's resources (everything except its layers) in the library folder,
 named after the drawing. It is then listed here in every drawing.
 
@@ -255,10 +267,21 @@ libraries and imports symbols, fills, line types and record formats from them. S
 
 ## Purge unused resources
 
-**Tools ▸ Purge…** lists what nothing in the drawing uses: **Classes**, **Symbol
-definitions**, **Record formats**, **Empty design layers** and **Fixture types** no light has,
-each with the names. Untick any group to keep it, then click **Purge**. Undo puts them back.
-A fixture type's own plan symbol goes with it when nothing else draws it.
+**Tools ▸ Purge…** lists what nothing in the drawing uses, by kind. Tick a whole kind or
+single items, then click **Purge**. Undo puts them back.
+
+- **Classes**, **Symbol definitions**, **Record formats**, **Empty design layers** and
+  **Fixture types** start ticked. A fixture type's own plan symbol goes with it when nothing
+  else draws it.
+- **Hatches**, **Gradients**, **Line types**, **Image fills**, **Tiles**, **Materials**,
+  **Text styles**, **Wall styles** and **Door and window styles** start unticked, as a new
+  drawing comes with some that you may still want.
+- **Tag styles**, **Title block styles** and **Worksheets not on the drawing** start unticked
+  too. A worksheet is left out of the list when it is placed, in a publish set, linked to an
+  Excel workbook, or named by another worksheet or a script.
+
+Something used only by an item you leave unticked is kept: a tile's picture, or an empty
+class's hatch.
 
 The None and Dimension classes, the active class and the classes the Spotlight objects
 are set to use are never purged, nor the last design layer or a layer a viewport or
@@ -266,12 +289,15 @@ reference uses.
 
 ## Limits
 
-- Purge doesn't remove unused hatches, gradients, line types, image fills, tiles,
-  materials or styles; delete those yourself.
+- Purge doesn't list report layouts or scripts, as nothing in a drawing refers to them;
+  delete those yourself.
+- The symbol that draws a title block style's box is kept while the style is there. Purge the
+  style first, then open Purge again for the symbol.
 - Image fills, tiles and door and window styles are only in the docked Resource Manager,
   not the Resource Browser.
 - Only symbols can be dragged out of the Resource Browser. Resources can't be dragged
   between open files; use Other Files or copy and paste.
+- **Copy to Library** can't change a file that is open or a shared project.
 - Fixture types, report layouts and scripts can't be renamed in the Resource Browser.
 
 ## See also

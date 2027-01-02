@@ -104,7 +104,14 @@ Lights hang on both as on any other position, and each has its own name in paper
 A **side arm** stays clamped to its boom. Move, turn or mirror the boom and its arms and their lights go
 with it; an arm dragged away goes back. Drag the handle at its free end to change its length and
 direction. In Object Info, **Clamped To** moves it to another boom, **Height (Z)** slides it up or down (as far as the
-boom goes), and **Moment at Clamp** estimates how hard the arm and its lights turn on the clamp.
+boom goes), and **Load on Clamp** and **Moment at Clamp** estimate what the arm and its lights put on the clamp.
+
+**Check a boom.** Type the clamp maker's figures in the arm's two **Clamp Rating** boxes, and the pipe maker's in the boom's
+**Bending Rating**. Each figure then shows how much of its rating it uses, in red when it is over or a light has no weight.
+Without a rating it says "not rated". **Bending** is the most the arms and lights bend the boom (point at the word to see how high up): arms that
+balance across the boom at one height don't bend it. **Production ▸ Rigging Reports ▸ Boom Check** places a table of every clamp,
+every boom's bending and its **Tip Check**, where the rating is what the base holds and the pull includes the safety factor.
+VectorCraft supplies no ratings of its own.
 
 A **pipe ladder** is an upright position with rungs, and a light on it hangs on one of them. Object Info sets the **Width**, the number of **Rungs**, how
 far the **Lowest Rung** is above the foot and how far the top one is below the top (**Top Rung Down**). Its weight is estimated from
@@ -131,6 +138,18 @@ Position** (over the whole run).
 A hung device follows its position when the position moves, is reshaped or changes
 height. **Select Lighting Devices on This Position** (Production ▸ Lighting, or the
 right-click menu) selects everything on the same position.
+
+## Tie tape, lasers and effects to it
+
+Lights, screens, projectors, racks and hoists hang on a position by themselves. For anything else at it, select the pipe or
+truss and choose **Attach** beside **Equipment** in Object Info. LED tape along it, and LED drivers, lasers, effects machines
+and cameras at it, then move, turn, mirror and change height with it. **Release** lets them go. The row is there when there is
+something to attach.
+
+To tie one thing, or a festoon, flown frame, symbol, solid or group, select that and pick the position under **Goes With**.
+Making the position longer or shorter moves nothing tied to it. Something tied with no weight of its own gets
+a **Weight** in its Object Info, which then counts in the position's load: LED tape evenly along it, the rest where it is.
+Until you type one, the load reports list it with no weight. A festoon or flown frame is weighed already.
 
 ## Position Summary
 
@@ -196,7 +215,7 @@ Select a schematic view to change the same options in Object Info, turn it, or c
 
 ## Limits
 
-- A side arm's clamp isn't checked against a rating, and the boom's own bending isn't worked out.
+- **Bending** counts side arms and lights, not wind, a boom that leans, or anything else fixed to it. How far it bends isn't worked out.
 - New positions and focus points aren't prompted for a name; rename them in Object Info.
 - Load figures are planning estimates, including those of
   [Structural Analysis](rigging.md#structural-analysis).

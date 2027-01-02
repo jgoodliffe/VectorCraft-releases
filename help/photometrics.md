@@ -27,10 +27,28 @@ The light is then:
 
 - dimmed by the device's level: its **Level** field, or its channel's level in the cue
   chosen in **Levels** (see [Cues](#use-a-cue)), through any non-linear dimmer curve;
-- cut by the transmission of its gel (Rosco, Lee, GAM and Apollo numbers are known);
+- cut by what its gel passes of its own lamp's light (Rosco, Lee, GAM and Apollo numbers
+  are known; see [Gels and lamps](#gels-and-lamps));
 - left out if the device is turned off.
 
 Only devices on visible design layers count. Light reflected off surfaces is not added.
+
+## Gels and lamps
+
+A gel's colour and how much it keeps back depend on the light that goes into it. For a
+filter given by its number, VectorCraft takes the lamp's spectrum through the filter's
+transmission curve, in 3D views, renders and light levels:
+
+- **A tungsten lamp** is warmer as it dims, so a blue gel on a dimmed PAR loses blue and
+  the whole light turns duller and redder, and deep blues show their red.
+- **A white LED or a discharge lamp** has its own spectrum, so the same gel looks different
+  on it. Which kind a lamp is comes from its fixture type and **Lamp** field.
+- Two gels in one frame (`L201+L026`) filter one after the other.
+
+**The curves are estimates.** They are worked out from each filter's swatch colour and
+published transmission, or for colour correction filters from the shift their names state,
+not copied from any maker's measurements. A colour typed as `#RRGGBB` or in words stays as
+typed.
 
 ## Attach an IES or EULUMDAT file
 

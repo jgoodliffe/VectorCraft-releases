@@ -231,6 +231,7 @@ The dialog's **Format** line shows the version written: "Vectorworks 2027 (VW32)
   cameras and focus points, as their Vectorworks plug-in objects.
 - Walls, wall styles and their components, and doors and windows (in walls or standing
   alone).
+- The legs of a hoist's bridle, as a 3D shape beside the hoist. The hoist itself doesn't know of them in Vectorworks.
 - Slabs, roofs, columns, projectors, lasers, tables, site objects and other objects
   Vectorworks has no match for, as symbols with their plan drawing and their 3D shape.
   They are in the **VectorCraft Objects** folder. Seating, distributors and cables go

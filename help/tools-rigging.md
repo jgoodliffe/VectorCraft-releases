@@ -74,16 +74,23 @@ Lays a truss grid, which riggers call a mother grid: main trusses one way, cross
 
 | Group | Modes |
 |---|---|
-| 1 | Two Corners · By Size |
-| 2 | Mains Across · Mains Up the Page |
-| 3 | Cross on Top · Cross Hung Under |
+| 1 | Straight · Round |
+| 2 | Two Corners (Centre and Edge when round) · By Size |
+| 3 | Mains Across · Mains Up the Page (straight only) |
+| 4 | Cross on Top · Cross Hung Under |
 
 - **Two Corners:** click two opposite corners. They are on the centrelines of the outer trusses.
 - **By Size:** click once for the lower left corner; the grid is **Width** × **Depth**.
+- **Turn** turns the whole grid to suit a stage or roof that isn't square to the page. **Cross lean** sets the cross trusses up to 60° from square to the mains, for a skewed grid.
+- **Round:** rings of curved truss with straight cross trusses out from an opening in the middle. Click the centre, then the edge; or set a **Diameter** and click the centre. Set the **Opening radius** and **Rings every**. **Cross every** is measured at the edge, and a small opening has only as many cross trusses as fit round it. Each ring is two half circles, or four quarters on a large one. Each of those has at least three hoists, set in from its ends and evenly spaced round the ring, so it hangs level on its own.
+
+![A round truss grid beside a skewed one](../images/new-truss-grids.png)
 
 Preferences: **Mains every**, **Cross every** and **Hoists every** (the furthest apart each may be: the trusses and hoists are spread evenly, with one at each end), **Rated load**, **Z** (the mains' height) and a **truss type** from the library. The hoist model is the one last chosen for the Hoist tool from the library, when its rated load still matches.
 
-The grid is made in one undo step as ordinary truss runs, named Grid 1 Main 1, Grid 1 Cross 1…, and ordinary hoists, so each can be moved, retyped or deleted afterwards. Each cross truss rests or hangs on every main (see [Trusses that rest or hang on one another](rigging.md#trusses-that-rest-or-hang-on-one-another)), so its load reaches the hoists. The cross trusses are a truss width above or below the mains. A hoist placed under a rigging point hangs from it.
+To keep a grid's settings for next time, save them by name with **Presets** in its preferences ([tool settings](tools-basic.md)).
+
+The grid is made in one undo step as ordinary truss runs, named Grid 1 Main 1 (Grid 1 Ring 1.1 when round), Grid 1 Cross 1…, and ordinary hoists, so each can be moved, retyped or deleted afterwards. Each cross truss rests or hangs on every main (see [Trusses that rest or hang on one another](rigging.md#trusses-that-rest-or-hang-on-one-another)), so its load reaches the hoists. The cross trusses are a truss width above or below the mains. A hoist placed under a rigging point hangs from it.
 
 The grid is a planning layout: check the trusses, their joints and every load with a qualified rigger.
 
@@ -98,7 +105,7 @@ Hangs a pipe or truss from a chain hoist.
 - **Single:** click on a pipe or truss to put a hoist there.
 - **Distributed:** click where the first and last hoist go; the rest go evenly between.
 
-A hoist placed under a rigging point hangs from it. Preferences:
+A hoist placed under a rigging point hangs from it. Where trusses lie over one another, it picks up one below its hook height. Preferences:
 
 - Distributed mode: **Hoists to insert** (2–100).
 - **Rated load (kg)**.

@@ -53,7 +53,7 @@ In Object Info, change **Tiles Across**, **Tiles High** and **Turn per Column** 
 
 ## Projector
 
-Places a projector on its own. Click where the lens is, then where it throws its image: the throw distance is how far that is, and the projector turns to face it. Set the **Aspect**, **Throw ratio** (throw distance ÷ image width), **Lens height** and **Lumens** in the Tool bar; tilt, zoom range, weight and the picture it throws are in Object Info. See [Video](video.md#a-projector-on-its-own).
+Places a projector on its own. Click where the lens is, then where it throws its image: the throw distance is how far that is, and the projector turns to face it. Set the **Aspect**, **Throw ratio** (throw distance ÷ image width), **Lens height** and **Lumens** in the Tool bar; tilt, zoom range, weight and the picture it throws are in Object Info. A **Model** from the library also brings its weight and, for most, its power. See [Video](video.md#a-projector-on-its-own).
 
 In a 3D view the projector is a body with the frame of its image and four rays out to it. Give it a picture (Object Info ▸ Media) and the **Lit** view, **Render Image** and the Visualiser all light the scenery with it, landing on any wall, floor or set piece in its path.
 
